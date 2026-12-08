@@ -24334,6 +24334,10 @@
     "DBLP::https://dblp.org/db/journals/iandc/iandc313.html": {
       "name": "IANDC2026",
       "ts": "2026-11-28T10:09:55"
+    },
+    "DBLP::https://dblp.org/db/conf/miccai/doctoral2025.html": {
+      "name": "MICCAI2025",
+      "ts": "2026-12-08T14:17:40"
     }
   }
 }
