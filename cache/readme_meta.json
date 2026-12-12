@@ -6,27 +6,32 @@
     {
       "conf": "MICCAI2025",
       "updated_at": "2026-12-08",
-      "paper_count": 1860
-    },
-    {
-      "conf": "IANDC2026",
-      "updated_at": "2026-11-28",
-      "paper_count": 50
+      "new_papers": 28,
+      "paper_count": 1888
     },
     {
       "conf": "ICLR2026",
       "updated_at": "2026-11-28",
-      "paper_count": 5351
+      "new_papers": 58,
+      "paper_count": 5409
+    },
+    {
+      "conf": "IANDC2026",
+      "updated_at": "2026-11-28",
+      "new_papers": 19,
+      "paper_count": 69
     },
     {
       "conf": "CEUS2026",
       "updated_at": "2026-11-17",
+      "new_papers": 15,
       "paper_count": 98
     },
     {
-      "conf": "IJCAI2026",
-      "updated_at": "2026-11-17",
-      "paper_count": 972
+      "conf": "AI2026",
+      "updated_at": "2026-11-12",
+      "new_papers": 23,
+      "paper_count": 105
     }
   ]
 }

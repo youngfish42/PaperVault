@@ -1,6 +1,8 @@
 import json
 import re
 
+import pytest
+
 import maintain
 
 
@@ -63,3 +65,38 @@ def test_stats_html_contains_code_metrics_and_filtered_years(tmp_path, monkeypat
     assert "barGap: '-100%'" in html
     assert year_data["years"] == ["2000", "2001", "2002"]
     assert all(series["data"][1] == 0 for series in year_data["series"])
+
+
+def test_svg_charts_are_deterministic_and_omit_generation_dates(tmp_path, monkeypatch):
+    monkeypatch.setattr(maintain, "stats_dir", str(tmp_path))
+    monkeypatch.setattr(maintain, "_ensure_chinese_font", lambda: None)
+    stats = maintain.compute_stats(_sample_cache())
+
+    maintain.generate_charts_svg(stats)
+    first = {path.name: path.read_bytes() for path in tmp_path.glob("*.svg")}
+    assert set(first) == {
+        "papers_by_category.svg",
+        "papers_by_year.svg",
+        "stats_overview.svg",
+    }
+
+    maintain.generate_charts_svg(stats)
+    second = {path.name: path.read_bytes() for path in tmp_path.glob("*.svg")}
+
+    assert second == first
+    assert all(b"<dc:date>" not in content for content in second.values())
+
+
+@pytest.mark.skipif(maintain.WordCloud is None, reason="wordcloud is optional")
+def test_wordcloud_svg_is_deterministic_and_omits_generation_date(tmp_path, monkeypatch):
+    monkeypatch.setattr(maintain, "stats_dir", str(tmp_path))
+    monkeypatch.setattr(maintain, "_ensure_chinese_font", lambda: None)
+    stats = maintain.compute_stats(_sample_cache())
+    output = tmp_path / "wordcloud.svg"
+
+    maintain.generate_wordcloud_svg(stats)
+    first = output.read_bytes()
+    maintain.generate_wordcloud_svg(stats)
+
+    assert output.read_bytes() == first
+    assert b"<dc:date>" not in first

@@ -168,6 +168,20 @@ test('splitForBackend: mixed AU + SO + PY hoists all three backend params', () =
   assert.equal(split.q, null)
 })
 
+test('splitForBackend: recent-publication deep link hoists series and exact year', () => {
+  const split = splitForBackend(parseDsl('SO=MICCAI AND PY=2025'))
+  assert.deepEqual(split.conf, ['MICCAI'])
+  assert.equal(split.since, 2025)
+  assert.equal(split.until, 2025)
+  assert.equal(split.q, null)
+  assert.equal(split.residual.kind, 'empty')
+
+  const spaced = splitForBackend(parseDsl('SO="Workshop W00" AND PY=2000'))
+  assert.deepEqual(spaced.conf, ['Workshop W00'])
+  assert.equal(spaced.since, 2000)
+  assert.equal(spaced.until, 2000)
+})
+
 test('splitForBackend: topic + author keeps topic in q AND author param', () => {
   const split = splitForBackend(parseDsl('federated AU="Yang Liu"'))
   assert.equal(split.q, 'federated')

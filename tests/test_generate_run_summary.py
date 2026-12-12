@@ -224,6 +224,12 @@ def test_workflows_commit_artifacts_directly_with_isolated_locks_and_summaries()
     assert '- cron: "20 0 * * *"' in readme_text
     assert "workflow_dispatch:" in readme_text
 
+    collect_text = (ROOT / ".github/workflows/collect_papers.yml").read_text(
+        encoding="utf-8"
+    )
+    assert "scripts/collect_commit_gate.py" in collect_text
+    assert 'if [ "$current_count" -gt "$baseline_count" ]' not in collect_text
+
 
 def test_hf_writer_workflows_share_external_lock_and_backfill_skips_stats():
     import yaml

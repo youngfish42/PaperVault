@@ -6,11 +6,12 @@ import json
 import re
 from datetime import datetime
 from collections import defaultdict
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.hashsalt"] = "papervault"
 import matplotlib.font_manager as fm
 import matplotlib.pyplot as plt
 
@@ -689,7 +690,7 @@ def generate_charts_svg(stats: dict):
     ax.set_axisbelow(True)
     ax.grid(axis="x", color="#D8D8D8", linestyle="-", linewidth=0.5, alpha=0.55)
     fig.tight_layout()
-    fig.savefig(os.path.join(stats_dir, "papers_by_category.svg"), format="svg", bbox_inches="tight", facecolor="white")
+    fig.savefig(os.path.join(stats_dir, "papers_by_category.svg"), format="svg", bbox_inches="tight", facecolor="white", metadata={"Date": None})
     plt.close(fig)
 
     # ---------- Chart 2: Papers by Year (stacked vertical bar) ----------
@@ -724,7 +725,7 @@ def generate_charts_svg(stats: dict):
     ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1), frameon=False, fontsize=9)
     ax.grid(axis="y", linestyle="--", linewidth=0.4, alpha=0.5)
     fig.tight_layout()
-    fig.savefig(os.path.join(stats_dir, "papers_by_year.svg"), format="svg", bbox_inches="tight", facecolor="white")
+    fig.savefig(os.path.join(stats_dir, "papers_by_year.svg"), format="svg", bbox_inches="tight", facecolor="white", metadata={"Date": None})
     plt.close(fig)
 
     # ---------- Chart 3: Overview Infographic (big numbers) ----------
@@ -775,7 +776,7 @@ def generate_overview_svg(stats: dict, metrics=None):
             ax.plot([x + col_width / 2, x + col_width / 2], [0.25, 1.85], color="#DDDDDD", linewidth=0.8)
 
     fig.tight_layout()
-    fig.savefig(os.path.join(stats_dir, "stats_overview.svg"), format="svg", bbox_inches="tight", facecolor="white")
+    fig.savefig(os.path.join(stats_dir, "stats_overview.svg"), format="svg", bbox_inches="tight", facecolor="white", metadata={"Date": None})
     plt.close(fig)
 
 
@@ -814,7 +815,7 @@ def generate_wordcloud_svg(stats: dict):
     ax.imshow(wc, interpolation="bilinear")
     ax.axis("off")
     fig.tight_layout(pad=0)
-    fig.savefig(os.path.join(stats_dir, "wordcloud.svg"), format="svg", bbox_inches="tight", facecolor="white")
+    fig.savefig(os.path.join(stats_dir, "wordcloud.svg"), format="svg", bbox_inches="tight", facecolor="white", metadata={"Date": None})
     plt.close(fig)
 
 
@@ -940,6 +941,7 @@ def _recent_update_meta(before: dict, after: dict, previous_meta=None) -> dict:
             {
                 "conf": conf_key,
                 "updated_at": last_update,
+                "new_papers": new_papers_by_conf[conf_key],
                 "paper_count": len(after[conf_key]),
             }
         )
@@ -965,6 +967,18 @@ def _recent_update_meta(before: dict, after: dict, previous_meta=None) -> dict:
     }
 
 
+def build_publication_search_query(conf: str) -> str:
+    """Translate a cache conf/year key into the backend's series/year filters."""
+    conf = conf.strip()
+    match = re.fullmatch(r"(.+?)(\d{4})", conf)
+    if match is None:
+        return f"SO={conf}"
+    series = match.group(1).strip()
+    if re.search(r"\s", series):
+        series = f'"{series}"'
+    return f"SO={series} AND PY={match.group(2)}"
+
+
 def build_recent_publications(meta: dict, lang: str = "zh") -> str:
     """Render the five most recently updated conference/year editions."""
     entries = [
@@ -981,20 +995,23 @@ def build_recent_publications(meta: dict, lang: str = "zh") -> str:
         lines = [
             "> 每日自动同步最新数据；按最近一次新增论文的时间排序。",
             "",
-            "| 刊物 | 最近更新 | 累计收录 |",
-            "|---|---|---:|",
+            "| 刊物 | 最近更新 | 当次新增 | 累计收录 |",
+            "|---|---|---:|---:|",
         ]
     else:
         lines = [
             "> Synced daily with the latest data; ordered by the most recent addition of new papers.",
             "",
-            "| Publication | Last updated | Papers indexed |",
-            "|---|---|---:|",
+            "| Publication | Last updated | New papers | Papers indexed |",
+            "|---|---|---:|---:|",
         ]
 
     for entry in entries:
         conf = str(entry["conf"])
-        query = urlencode({"q": f"SO={conf}", "run": "1"})
+        query = urlencode(
+            {"q": build_publication_search_query(conf), "run": "1"},
+            quote_via=quote,
+        )
         url = f"https://papervault.top/#/advanced?{query}"
         updated_at = str(entry.get("updated_at") or meta.get("last_update") or "-")
         try:
@@ -1002,10 +1019,17 @@ def build_recent_publications(meta: dict, lang: str = "zh") -> str:
         except (TypeError, ValueError):
             paper_count = 0
         count = f"{paper_count:,}"
+        new_papers_value = entry.get("new_papers")
+        try:
+            new_count = f"{max(0, int(new_papers_value)):,}"
+        except (TypeError, ValueError):
+            new_count = "—"
         if lang == "zh":
             count += " 篇"
+            if new_count != "—":
+                new_count += " 篇"
         label = conf.replace("|", "\\|")
-        lines.append(f"| [`{label}`]({url}) | {updated_at} | {count} |")
+        lines.append(f"| [`{label}`]({url}) | {updated_at} | {new_count} | {count} |")
     return "\n".join(lines)
 
 

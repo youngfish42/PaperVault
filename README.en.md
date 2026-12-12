@@ -18,13 +18,13 @@
 
 > Synced daily with the latest data; ordered by the most recent addition of new papers.
 
-| Publication | Last updated | Papers indexed |
-|---|---|---:|
-| [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI2025&run=1) | 2026-12-08 | 1,860 |
-| [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC2026&run=1) | 2026-11-28 | 50 |
-| [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR2026&run=1) | 2026-11-28 | 5,351 |
-| [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS2026&run=1) | 2026-11-17 | 98 |
-| [`IJCAI2026`](https://papervault.top/#/advanced?q=SO%3DIJCAI2026&run=1) | 2026-11-17 | 972 |
+| Publication | Last updated | New papers | Papers indexed |
+|---|---|---:|---:|
+| [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI%20AND%20PY%3D2025&run=1) | 2026-12-08 | 28 | 1,888 |
+| [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR%20AND%20PY%3D2026&run=1) | 2026-11-28 | 58 | 5,409 |
+| [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC%20AND%20PY%3D2026&run=1) | 2026-11-28 | 19 | 69 |
+| [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2026&run=1) | 2026-11-17 | 15 | 98 |
+| [`AI2026`](https://papervault.top/#/advanced?q=SO%3DAI%20AND%20PY%3D2026&run=1) | 2026-11-12 | 23 | 105 |
 
 <!-- recent-publications-end -->
 

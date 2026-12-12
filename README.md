@@ -18,13 +18,13 @@
 
 > 每日自动同步最新数据；按最近一次新增论文的时间排序。
 
-| 刊物 | 最近更新 | 累计收录 |
-|---|---|---:|
-| [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI2025&run=1) | 2026-12-08 | 1,860 篇 |
-| [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC2026&run=1) | 2026-11-28 | 50 篇 |
-| [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR2026&run=1) | 2026-11-28 | 5,351 篇 |
-| [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS2026&run=1) | 2026-11-17 | 98 篇 |
-| [`IJCAI2026`](https://papervault.top/#/advanced?q=SO%3DIJCAI2026&run=1) | 2026-11-17 | 972 篇 |
+| 刊物 | 最近更新 | 当次新增 | 累计收录 |
+|---|---|---:|---:|
+| [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI%20AND%20PY%3D2025&run=1) | 2026-12-08 | 28 篇 | 1,888 篇 |
+| [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR%20AND%20PY%3D2026&run=1) | 2026-11-28 | 58 篇 | 5,409 篇 |
+| [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC%20AND%20PY%3D2026&run=1) | 2026-11-28 | 19 篇 | 69 篇 |
+| [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2026&run=1) | 2026-11-17 | 15 篇 | 98 篇 |
+| [`AI2026`](https://papervault.top/#/advanced?q=SO%3DAI%20AND%20PY%3D2026&run=1) | 2026-11-12 | 23 篇 | 105 篇 |
 
 <!-- recent-publications-end -->
 
