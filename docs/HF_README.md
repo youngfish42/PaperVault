@@ -145,7 +145,7 @@ huggingface-cli download youngfish42/PaperVault \
 |---|---|---|
 | `collect_papers` | 每月 15 号 16:00 UTC + 手动触发 · 15th of every month at 16:00 UTC + `workflow_dispatch` | 增量抓取新发现的会议/年份组合 · Incremental crawl of newly-discovered conference/year combinations |
 | `backfill_abstracts` | 每月 1 号 00:00 UTC + 手动触发 · 1st of every month at 00:00 UTC + `workflow_dispatch` | 为已有论文回填 `paper_abstract` · Adds `paper_abstract` for papers that were collected without one |
-| `update_readme` | 仅手动触发 (`workflow_dispatch`) · Manual only (`workflow_dispatch`) | 默认仅刷新 README 与统计；当输入参数 `mode=force` 时执行全量重建 · Refreshes the README and statistics by default; performs a full rebuild only when invoked with `mode=force` |
+| `update_readme` | 每天 00:20 UTC + 手动触发 · Daily at 00:20 UTC + `workflow_dispatch` | 每日从最新 HF 缓存刷新 GitHub 中英文 README 与统计，并同步 HF README；当输入参数 `mode=force` 时执行全量重建 · Refreshes both GitHub READMEs and statistics from the latest HF cache every day, then syncs the HF README; performs a full rebuild only when invoked with `mode=force` |
 
 每次推送都使用 Hugging Face 的 `parent_commit` 乐观锁机制，避免并发覆盖。Each push uses Hugging Face's `parent_commit` optimistic-lock mechanism to avoid silently overwriting concurrent updates.
 

@@ -6,6 +6,7 @@ import json
 import re
 from datetime import datetime
 from collections import defaultdict
+from urllib.parse import urlencode
 
 import numpy as np
 import matplotlib
@@ -27,6 +28,9 @@ COMMENT_STATS_START = "<!-- stats-start -->"
 COMMENT_STATS_END = "<!-- stats-end -->"
 COMMENT_RECENT_UPDATE_START = "<!-- recent-update-start -->"
 COMMENT_RECENT_UPDATE_END = "<!-- recent-update-end -->"
+COMMENT_RECENT_PUBLICATIONS_START = "<!-- recent-publications-start -->"
+COMMENT_RECENT_PUBLICATIONS_END = "<!-- recent-publications-end -->"
+RECENT_PUBLICATIONS_LIMIT = 5
 
 cache_path = os.path.join(os.path.dirname(__file__), "cache", "cache.jsonl.gz")
 readme_path = "README.md"
@@ -893,7 +897,7 @@ def _paper_identity_keys(cache_data: dict) -> set:
     return keys
 
 
-def _recent_update_meta(before: dict, after: dict) -> dict:
+def _recent_update_meta(before: dict, after: dict, previous_meta=None) -> dict:
     """Build the readme_meta snapshot for the README recent-update brief.
 
     `new_papers` counts records whose (conf, paper_url) identity did not exist
@@ -904,15 +908,105 @@ def _recent_update_meta(before: dict, after: dict) -> dict:
     library is new. Either bogus value would persist: cache/readme_meta.json is
     committed to git and replayed by every later readme-only `python maintain.py`
     run.
+
+    The five most recently changed conference/year editions are retained alongside
+    the brief. Only editions with genuinely new paper identities enter the list.
     """
     before_keys = _paper_identity_keys(before)
-    new_papers = sum(1 for key in _paper_identity_keys(after) if key not in before_keys)
+    new_papers_by_conf = {}
+    for conf_key, papers in after.items():
+        identities = {
+            p.get("paper_url") or p.get("paper_name")
+            for p in papers
+            if p.get("paper_url") or p.get("paper_name")
+        }
+        new_count = sum(
+            1 for identity in identities if (conf_key, identity) not in before_keys
+        )
+        if new_count:
+            new_papers_by_conf[conf_key] = new_count
+
+    new_papers = sum(new_papers_by_conf.values())
     new_confs = set(after.keys()) - set(before.keys())
+    last_update = datetime.now().strftime("%Y-%m-%d")
+
+    recent_publications = []
+    seen_confs = set()
+    for conf_key in sorted(
+        new_papers_by_conf,
+        key=lambda name: (-new_papers_by_conf[name], name),
+    ):
+        recent_publications.append(
+            {
+                "conf": conf_key,
+                "updated_at": last_update,
+                "paper_count": len(after[conf_key]),
+            }
+        )
+        seen_confs.add(conf_key)
+
+    previous = previous_meta if isinstance(previous_meta, dict) else {}
+    for entry in previous.get("recent_publications", []):
+        if not isinstance(entry, dict):
+            continue
+        conf_key = entry.get("conf")
+        if not conf_key or conf_key in seen_confs or conf_key not in after:
+            continue
+        retained = dict(entry)
+        retained["paper_count"] = len(after[conf_key])
+        recent_publications.append(retained)
+        seen_confs.add(conf_key)
+
     return {
-        "last_update": datetime.now().strftime("%Y-%m-%d"),
+        "last_update": last_update,
         "new_papers": new_papers,
         "new_conferences": len(new_confs),
+        "recent_publications": recent_publications[:RECENT_PUBLICATIONS_LIMIT],
     }
+
+
+def build_recent_publications(meta: dict, lang: str = "zh") -> str:
+    """Render the five most recently updated conference/year editions."""
+    entries = [
+        entry
+        for entry in meta.get("recent_publications", [])
+        if isinstance(entry, dict) and entry.get("conf")
+    ][:RECENT_PUBLICATIONS_LIMIT]
+    if not entries:
+        if lang == "zh":
+            return "_下次采集到新增论文后，这里会展示最近更新的刊物。_"
+        return "_The latest updated publications will appear after new papers are collected._"
+
+    if lang == "zh":
+        lines = [
+            "> 每日自动同步最新数据；按最近一次新增论文的时间排序。",
+            "",
+            "| 刊物 | 最近更新 | 累计收录 |",
+            "|---|---|---:|",
+        ]
+    else:
+        lines = [
+            "> Synced daily with the latest data; ordered by the most recent addition of new papers.",
+            "",
+            "| Publication | Last updated | Papers indexed |",
+            "|---|---|---:|",
+        ]
+
+    for entry in entries:
+        conf = str(entry["conf"])
+        query = urlencode({"q": f"SO={conf}", "run": "1"})
+        url = f"https://papervault.top/#/advanced?{query}"
+        updated_at = str(entry.get("updated_at") or meta.get("last_update") or "-")
+        try:
+            paper_count = max(0, int(entry.get("paper_count", 0)))
+        except (TypeError, ValueError):
+            paper_count = 0
+        count = f"{paper_count:,}"
+        if lang == "zh":
+            count += " 篇"
+        label = conf.replace("|", "\\|")
+        lines.append(f"| [`{label}`]({url}) | {updated_at} | {count} |")
+    return "\n".join(lines)
 
 
 def build_recent_update_brief(meta: dict, stats: dict):
@@ -1009,6 +1103,14 @@ def _update_single_readme(path: str, lang: str, stats: dict, meta: dict):
         brief_md = build_recent_update_brief_en(meta, stats)
     src = generate_new_readme(src, brief_md, COMMENT_RECENT_UPDATE_START, COMMENT_RECENT_UPDATE_END)
 
+    publications_md = build_recent_publications(meta, lang)
+    src = generate_new_readme(
+        src,
+        publications_md,
+        COMMENT_RECENT_PUBLICATIONS_START,
+        COMMENT_RECENT_PUBLICATIONS_END,
+    )
+
     # Update stats section
     if lang == "zh":
         stats_md = build_stats_section(stats)
@@ -1063,7 +1165,7 @@ def force_update():
         cache_path=cache_path,
         commit_message="Update PaperVault data artifacts after force rebuild",
     )
-    _write_meta(_recent_update_meta(before, res))
+    _write_meta(_recent_update_meta(before, res, _read_meta()))
     update_readme()
 
 
@@ -1091,7 +1193,7 @@ def incremental_update(soft_timeout=None):
         commit_message="Update PaperVault data artifacts after incremental collect",
     )
 
-    meta = _recent_update_meta(before, res)
+    meta = _recent_update_meta(before, res, _read_meta())
     new_confs = set(res.keys()) - before_confs
     print(f"[+] Collected {meta['new_papers']} new papers across {len(new_confs)} new conference(s).")
     if new_confs:

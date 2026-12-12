@@ -1,5 +1,32 @@
 {
   "last_update": "2026-12-08",
   "new_papers": 28,
-  "new_conferences": 0
+  "new_conferences": 0,
+  "recent_publications": [
+    {
+      "conf": "MICCAI2025",
+      "updated_at": "2026-12-08",
+      "paper_count": 1860
+    },
+    {
+      "conf": "IANDC2026",
+      "updated_at": "2026-11-28",
+      "paper_count": 50
+    },
+    {
+      "conf": "ICLR2026",
+      "updated_at": "2026-11-28",
+      "paper_count": 5351
+    },
+    {
+      "conf": "CEUS2026",
+      "updated_at": "2026-11-17",
+      "paper_count": 98
+    },
+    {
+      "conf": "IJCAI2026",
+      "updated_at": "2026-11-17",
+      "paper_count": 972
+    }
+  ]
 }
