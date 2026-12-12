@@ -67,6 +67,17 @@ def test_search_year_range_excludes_outliers(repository_with_sample):
     assert all(2023 <= int(p.year) <= 2024 for p in items)
 
 
+def test_recent_publication_filters_select_exact_series_and_year(repository_with_sample):
+    items, total = search_papers(
+        repository_with_sample,
+        _criteria(confs=["ACL"], since=2024, until=2024),
+    )
+
+    assert total == 1
+    assert items[0].conf == "ACL"
+    assert items[0].year == "2024"
+
+
 def test_search_query_hash_means_match_all(repository_with_sample):
     # '#' is the documented "match all" sentinel used by the legacy UI;
     # the service should still honour it.

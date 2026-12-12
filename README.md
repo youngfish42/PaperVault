@@ -12,6 +12,22 @@
   <a href="https://papervault.top"><img src="./pics/screenshot/web.jpg" alt="PaperVault Web 检索界面" width="850" /></a>
 </p>
 
+## :new: 最近更新的 5 个刊物
+
+<!-- recent-publications-start -->
+
+> 每日自动同步最新数据；按最近一次新增论文的时间排序。
+
+| 刊物 | 最近更新 | 当次新增 | 累计收录 |
+|---|---|---:|---:|
+| [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI%20AND%20PY%3D2025&run=1) | 2026-12-08 | 28 篇 | 1,888 篇 |
+| [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR%20AND%20PY%3D2026&run=1) | 2026-11-28 | 58 篇 | 5,409 篇 |
+| [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC%20AND%20PY%3D2026&run=1) | 2026-11-28 | 19 篇 | 69 篇 |
+| [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2026&run=1) | 2026-11-17 | 15 篇 | 98 篇 |
+| [`AI2026`](https://papervault.top/#/advanced?q=SO%3DAI%20AND%20PY%3D2026&run=1) | 2026-11-12 | 23 篇 | 105 篇 |
+
+<!-- recent-publications-end -->
+
 ## :jack_o_lantern: 项目简介
 
 PaperVault 把分散在 ACL Anthology、OpenReview、CVF Open Access、NeurIPS Proceedings、DBLP 等渠道的顶级会议与期刊论文元数据，汇总成一份**持续自动更新**的统一数据库，并在其上提供一个开箱即用的 Web 检索网站。你可以把它当作研究用的论文数据集直接下载，也可以作为论文检索网站的参考实现进行二次开发。

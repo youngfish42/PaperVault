@@ -145,15 +145,11 @@ jobs:
 
       - name: Check for changes
         id: check_changes
-        # Two gates must both hold for a direct main commit to be created:
-        #   1. cache.jsonl.gz gained at least one new record (real new papers),
-        #   2. at least one tracked progress/README file changed.
-        # The first gate is the important one: it prevents bandwidth-wasting
-        # commits like #77 where progress JSON timestamps moved but zero new
-        # papers were added to the authoritative cache on Hugging Face.
-        # Force-mode runs (manual workflow_dispatch with mode=force) bypass
-        # the cache-count gate because a full rebuild legitimately wants to
-        # refresh the README/stats artefacts regardless of net record delta.
+        # A tracked-artifact diff is required together with at least one real
+        # collection signal: net cache growth, genuinely new paper identities,
+        # or force mode. The identity signal keeps readme_meta.json and the
+        # recent-publication history commit-eligible when additions are offset
+        # by removals and the cache does not grow.
         run: |
           : > "$RUNNER_TEMP/collect_current.sha256"
           for file in ${{ env.AUTO_COLLECT_FILES }}; do
@@ -190,33 +186,32 @@ jobs:
           baseline_count=$(cat "$RUNNER_TEMP/cache_baseline.count" | tr -d '[:space:]')
           current_count=$(cat "$RUNNER_TEMP/cache_current.count" | tr -d '[:space:]')
           # Defensive defaults: if either snapshot file was unreadable
-          # (HF outage, disk full, etc.) treat the count as 0 so the
-          # bash arithmetic test below cannot blow up with "unary
-          # operator expected" and abort the workflow before we have a
-          # chance to print a useful skip message.
+          # (HF outage, disk full, etc.) pass zero to the gate script so its
+          # integer arguments remain valid and the failure is visible in logs.
           baseline_count=${baseline_count:-0}
           current_count=${current_count:-0}
           echo "baseline_count=$baseline_count current_count=$current_count"
-
-          cache_changed=false
-          if [ "$current_count" -gt "$baseline_count" ]; then
-            cache_changed=true
-          fi
 
           force_mode=false
           if [ "${{ github.event.inputs.mode }}" = "force" ]; then
             force_mode=true
           fi
 
-          echo "progress_changed=$progress_changed cache_changed=$cache_changed force_mode=$force_mode"
+          gate_args=(
+            --baseline "$baseline_count"
+            --current "$current_count"
+            --meta cache/readme_meta.json
+            --progress-changed "$progress_changed"
+          )
+          if [ "$force_mode" = "true" ]; then
+            gate_args+=(--force)
+          fi
+          changed=$(python scripts/collect_commit_gate.py "${gate_args[@]}")
 
-          if [ "$progress_changed" = "true" ] && { [ "$cache_changed" = "true" ] || [ "$force_mode" = "true" ]; }; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            if [ "$cache_changed" != "true" ] && [ "$force_mode" != "true" ]; then
-              echo "[*] cache.jsonl.gz gained no new records; skipping direct commit to save bandwidth."
-            fi
+          echo "changed=$changed"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          if [ "$changed" != "true" ]; then
+            echo "[*] No cache growth or new paper identities; skipping direct commit."
           fi
 
       - name: Setup GIT user
@@ -244,7 +239,8 @@ jobs:
       - name: Commit and push to main
         if: steps.check_changes.outputs.changed == 'true'
         # The large cache stays on Hugging Face. readme_meta.json must remain
-        # whitelisted with the rendered README to preserve its recent-update brief.
+        # whitelisted with the rendered README to preserve both the recent-update
+        # brief and the recent-publication history.
         run: |
           python scripts/commit_automated_changes.py \
             --message "chore(auto): collect papers for new conferences" \

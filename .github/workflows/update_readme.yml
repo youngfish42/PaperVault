@@ -1,9 +1,12 @@
-name: Force Rebuild Cache and Update README
+name: Update GitHub and HF README
 
 env:
   PYTHON_VERSION: "3.10"
 
 on:
+  schedule:
+    # 每天北京时间 08:20 (UTC 00:20) 从最新 HF 缓存刷新 GitHub README。
+    - cron: "20 0 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -120,7 +123,7 @@ jobs:
         # eligible for the direct main commit.
         run: |
           python scripts/commit_automated_changes.py \
-            --message "chore(auto): force rebuild cache and update README" \
+            --message "chore(auto): update README and statistics" \
             --paths \
               README.md \
               README.en.md \

@@ -12,6 +12,22 @@
   <a href="https://papervault.top"><img src="./pics/screenshot/web.en.jpg" alt="PaperVault web search UI" width="850" /></a>
 </p>
 
+## :new: 5 Most Recently Updated Publications
+
+<!-- recent-publications-start -->
+
+> Synced daily with the latest data; ordered by the most recent addition of new papers.
+
+| Publication | Last updated | New papers | Papers indexed |
+|---|---|---:|---:|
+| [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI%20AND%20PY%3D2025&run=1) | 2026-12-08 | 28 | 1,888 |
+| [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR%20AND%20PY%3D2026&run=1) | 2026-11-28 | 58 | 5,409 |
+| [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC%20AND%20PY%3D2026&run=1) | 2026-11-28 | 19 | 69 |
+| [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2026&run=1) | 2026-11-17 | 15 | 98 |
+| [`AI2026`](https://papervault.top/#/advanced?q=SO%3DAI%20AND%20PY%3D2026&run=1) | 2026-11-12 | 23 | 105 |
+
+<!-- recent-publications-end -->
+
 ## :jack_o_lantern: Project Introduction
 
 PaperVault aggregates paper metadata from top-tier conferences and journals scattered across ACL Anthology, OpenReview, CVF Open Access, NeurIPS Proceedings, DBLP and other venues into a single, **continuously and automatically updated** corpus, and ships a ready-to-use web search site on top of it. You can use it as a research-grade paper dataset to download directly, or as a reference implementation to fork your own paper search site from.
