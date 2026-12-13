@@ -78,7 +78,7 @@ PaperVault/
 │   │       ├── admin.py          # `GET /api/v1/admin/config` behind `require_admin` (admin session or `PAPERVAULT_ADMIN_USERS` whitelist)
 │   │       └── saved_queries.py  # Saved search queries (favorites): `GET|POST /saved_queries`, `PATCH|DELETE /saved_queries/<id>` behind `require_user`
 │   ├── templates/
-│   │   └── publications.html     # Bilingual, server-rendered, semantic publication table with filters and JSON-LD
+│   │   └── publications.html     # Bilingual, server-rendered, semantic publication table with filters, JSON-LD and unified search/official action links
 │   └── services/
 │       ├── __init__.py
 │       ├── papers.py             # `PaperRepository` (startup JSONL.gz → SQLite/FTS5 materialisation, read-only queries, atomic rebuild) + `search_papers` / `SearchCriteria`; per-series paper/code/year aggregation
