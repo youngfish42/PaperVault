@@ -93,3 +93,34 @@ def test_catalog_page_supports_chinese_and_sitemap(client_with_sample):
     assert sitemap.status_code == 200
     assert sitemap.mimetype == "application/xml"
     assert "/publications" in sitemap.get_data(as_text=True)
+
+
+def test_repaired_homepages_use_stable_verified_official_entries():
+    expected = {
+        "FAST": "https://www.usenix.org/conferences",
+        "ATC": "https://www.usenix.org/conferences",
+        "NSDI": "https://www.usenix.org/conferences",
+        "USS": "https://www.usenix.org/conferences",
+        "OSDI": "https://www.usenix.org/conferences",
+        "EUROCRYPT": "https://iacr.org/conferences/",
+        "CRYPTO": "https://iacr.org/conferences/",
+        "FSE": "https://www2.sigsoft.org/event/",
+        "SOSP": "https://www.sigops.org/",
+        "STOC": "https://www.sigact.org/",
+        "UAI": "https://www.auai.org/",
+        "ISCA": "https://iscaconf.org/",
+        "HPDC": "https://hpdc.sci.utah.edu/",
+        "ASE": "https://conf.researchr.org/home/ase-2026",
+        "WWW": "https://thewebconf.org/",
+        "CAV": "https://d30vxygbb7t252.cloudfront.net/",
+        "ICME": "https://ieeeicme.org/",
+        "ICASSP": "https://ieeeicassp.org/",
+        "ISWC": "https://iswc2026.semanticweb.org/",
+        "IGARSS": "https://www.grss-ieee.org/",
+        "INFOCOM": "https://infocom2026.ieee-infocom.org/",
+    }
+    data = _registry()["series"]
+
+    assert data["ECIR"]["homepage"].startswith("https://www.bcs.org/")
+    for name, homepage in expected.items():
+        assert data[name]["homepage"] == homepage
