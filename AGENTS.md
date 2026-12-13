@@ -63,22 +63,26 @@ PaperVault/
 │   ├── config.py                 # `Settings` `@dataclass(frozen=True)` (env-driven, rebuilt per `get_settings()` call)
 │   ├── errors.py                 # `ApiError` + JSON error-envelope handlers (HTTPException + generic 500)
 │   ├── logging.py                # `configure_logging` + `install_request_id` (X-Request-ID middleware)
-│   ├── schemas.py                # Pydantic v2 models: `PaperOut`, `ConfOut`, `PageMeta`, `PaperSearchParams`, `SuggestRequest`/`SuggestResponse`, `RerankRequest`/`RerankResponse`/`RerankEntry`
+│   ├── schemas.py                # Pydantic v2 models: `PaperOut`, `ConfOut`, `PublicationOut`, `PageMeta`, `PaperSearchParams`, `SuggestRequest`/`SuggestResponse`, `RerankRequest`/`RerankResponse`/`RerankEntry`
 │   ├── api/
 │   │   ├── __init__.py
 │   │   └── v1/                   # All v1 blueprints (each mounted with `url_prefix="/api/v1"` via `register_blueprints`)
-│   │       ├── __init__.py       # Re-exports `health_bp`, `confs_bp`, `papers_bp`, `suggest_bp`, `ai_bp`, `auth_bp`, `admin_bp`, `saved_queries_bp`
+│   │       ├── __init__.py       # Re-exports `health_bp`, `confs_bp`, `papers_bp`, `publications_bp`, `publication_pages_bp`, `suggest_bp`, `ai_bp`, `auth_bp`, `admin_bp`, `saved_queries_bp`
 │   │       ├── health.py         # `GET /api/v1/healthz`
 │   │       ├── confs.py          # `GET /api/v1/confs`
 │   │       ├── papers.py         # `GET /api/v1/papers` (Pydantic-validated; `q` is a plain substring filter — DSL splitting happens client-side)
+│   │       ├── publications.py   # `GET /api/v1/publications` + server-rendered `/publications` GEO catalog and `/sitemap.xml`
 │   │       ├── suggest.py        # `POST /api/v1/suggest` + `GET /api/v1/ai/providers` (catalog list)
 │   │       ├── ai.py             # `POST /api/v1/ai/rerank` (LLM-driven result re-ranking)
 │   │       ├── auth.py           # Session auth: `GET /auth/me`, `POST /auth/login|logout`, OAuth `GET /auth/oauth/<github|zhihu>` + callback (GitHub/Zhihu)
 │   │       ├── admin.py          # `GET /api/v1/admin/config` behind `require_admin` (admin session or `PAPERVAULT_ADMIN_USERS` whitelist)
 │   │       └── saved_queries.py  # Saved search queries (favorites): `GET|POST /saved_queries`, `PATCH|DELETE /saved_queries/<id>` behind `require_user`
+│   ├── templates/
+│   │   └── publications.html     # Bilingual, server-rendered, semantic publication table with filters and JSON-LD
 │   └── services/
 │       ├── __init__.py
-│       ├── papers.py             # `PaperRepository` (startup JSONL.gz → SQLite/FTS5 materialisation, read-only queries, atomic rebuild) + `search_papers` / `SearchCriteria`
+│       ├── papers.py             # `PaperRepository` (startup JSONL.gz → SQLite/FTS5 materialisation, read-only queries, atomic rebuild) + `search_papers` / `SearchCriteria`; per-series paper/code/year aggregation
+│       ├── publication_catalog.py # Shared publication registry loader, category maps, metadata fallback and stats enrichment
 │       ├── user_store.py         # `UserStore` (per-user saved queries in a dedicated `users.sqlite3`, WAL, lazily mounted on `app.extensions["user_store"]`)
 │       ├── suggest.py            # `suggest_keywords` (multi-provider dispatch, provider resolution)
 │       ├── rerank.py             # `rank_papers` (LLM relevance scoring; JSON output parsing, score normalisation)
@@ -139,6 +143,7 @@ PaperVault/
 │   ├── nips_conf.json            # NeurIPS & MLSys proceedings
 │   ├── miccai_conf.json          # MICCAI main-conference Open Access sources (2024 onward on the current site)
 │   ├── ijcai_conf.json           # IJCAI main-proceedings sources from all_proceedings (historical split volumes included; special tracks excluded)
+│   ├── publication_series.json   # Shared publication categories, official full names and homepages for README, API and GEO catalog
 │   └── thecvf_conf.json          # Confirmed CVF Open Access main conferences (CVPR, ICCV, WACV, CVF-hosted ECCV2018)
 ├── discovery/                    # Auto-discovery of new conference editions
 │   ├── base.py                   # Discovery base class & shared HTTP utilities (DBLP requests are routed through the shared Anubis solver session)
@@ -174,6 +179,7 @@ PaperVault/
 │   ├── commit_automated_changes.py   # Whitelisted direct-main commits with fetch/rebase/push retry and conflict-safe failure
 │   ├── collect_commit_gate.py        # Testable collection commit decision: artifact diff + net growth / genuinely new identities / force mode
 │   ├── generate_run_summary.py       # Shared concise per-run Actions summary renderer (bounded details/body length)
+│   ├── check_publication_links.py    # Concurrent publication homepage checker with broken / blocked / transient classification
 │   └── capture_screenshot.py         # Playwright-driven README hero screenshot regenerator (1280x540 @ 2x; assumes backend :5001 + Vite :8080)
 ├── docs/                         # Auxiliary docs & generated reports
 │   ├── refactor-plan.md          # Design notes for the `papervault/` package + `/api/v1` REST refactor (referenced by `app.py`)
@@ -207,7 +213,7 @@ PaperVault/
 │   │   │   ├── AdvancedSearchView.vue    # Visual query builder ⇄ live editable expression panel (two-way sync via `parseDslToRows`); runs searches in place via shared `useHomeSearch` (builder folds into a summary bar with 收藏此检索式 next to the results); saved-query favorites drawer
 │   │   │   └── SettingsView.vue          # AI provider settings page (P2-C shell + P2-D `AiSuggestSection`)
 │   │   ├── components/
-│   │   │   ├── MainNavBar.vue            # Top navigation bar shared across Home / Advanced / Settings
+│   │   │   ├── MainNavBar.vue            # Top navigation bar shared across Home / Advanced / Settings / Docs, with the server-rendered Publications catalog link
 │   │   │   ├── SearchResultList.vue      # Results display with pagination / export
 │   │   │   ├── ConfsTree.vue             # Conference / year filter tree
 │   │   │   ├── AiSearchDialog.vue        # Hero "AI search" dialog: LLM keyword suggestion + OR-merge into search box + optional rerank
@@ -238,7 +244,8 @@ PaperVault/
 │       ├── docker-publish.yml        # Build/publish the production image and deploy on push
 │       ├── collect_papers.yml        # Weekly incremental paper collection
 │       ├── backfill_abstracts.yml    # Periodic abstract backfill (every 6h)
-│       └── update_readme.yml         # Daily GitHub/HF README refresh (plus manual force rebuild)
+│       ├── update_readme.yml         # Daily GitHub/HF README refresh (plus manual force rebuild)
+│       └── publication_links.yml     # Weekly publication homepage link health check
 ├── pics/                         # Icons, screenshots, profile images, generated stats charts
 ├── README.md / README.en.md      # Auto-maintained README (CN / EN); recent publication updates, coverage and corpus numbers live in `<!-- recent-publications-* -->` / `<!-- recent-update-* -->` / `<!-- stats-* -->` blocks rendered by `maintain.py`
 ├── TECHNICAL.md                  # Technical design notes
@@ -448,6 +455,7 @@ Other frontend scripts:
 
 - **Python**: Follow PEP 8. Use type hints where practical. Prefer module-level constants and `pathlib.Path` for filesystem operations (see `data_artifacts.py`).
 - **Backend layout**: New endpoints **must** be added as Flask blueprints under `papervault/api/v1/*`, mounted in `papervault/api/v1/__init__.py:register_blueprints` (**not** in `create_app` directly). Validate inputs with **Pydantic v2** schemas in `papervault/schemas.py`; raise `papervault.errors.ApiError` (or let `werkzeug.exceptions.HTTPException` propagate) so the unified JSON envelope handler picks it up — never `return jsonify({"error": ...}), 400` ad hoc. Read settings via `current_app.extensions["settings"]` or `get_settings()`; do **not** import `os.environ` inside handlers.
+- **Publication metadata**: `conf/publication_series.json` is the single source of truth for category ordering, official full names and homepages, shared by `maintain.py`, `/api/v1/publications` and the server-rendered `/publications` catalog. Add newly discovered series here; runtime fallback to the acronym and “其他 / Others” keeps collection unblocked. Preserve the registry in the production Docker image and the coverage tests in `tests/test_publication_catalog.py`. `scripts/check_publication_links.py` and the weekly `publication_links.yml` workflow check homepage health: HTTP 404/410 and TLS failures are broken; 401/403/429 are anti-bot blocks; 5xx/timeouts/connection errors are transient and do not fail the run.
 - **AI / LLM code**: Vendor SDK calls live in `papervault/services/ai_clients.py` only. Adding a new provider is a *catalog* change (`papervault/services/ai_providers.py`) — do not introduce a third dispatcher. When adding a preset, mirror it in `web-vue/src/constants/aiProviders.ts` (camelCase) and update `normalizeProviderPreset` in `web-vue/src/api/ai.ts` only if the wire schema itself grows.
 - **Abstract fetchers**: Adding a new publisher = one new module under `papervault/services/abstract_fetchers/<host>.py` that subclasses `Fetcher`, declares its `allowed_hosts` / `source`, and is registered in `abstract_fetchers/__init__.py:FETCHER_REGISTRY`. Do **not** open a second dispatcher or bypass the registry. Any "Abstract" label stripping (heading + inline label) **must** go through `_http.strip_abstract_label` (first-match by default, `all_matches=True` when the template emits duplicates) — do not open-code `re.sub` / lambdas per fetcher. Every new fetcher **must** ship at least one real-page fixture under `tests/fixtures/abstract_fetchers/` and one regression case in `tests/test_abstract_fetchers.py`; layout variants (modern vs legacy, short-modern → legacy fallback, meta-only pages, non-article path guards) each get their own fixture so a template change fails a specific test rather than the whole suite.
 - **Vue/TypeScript**: Use Composition API with `<script setup>` syntax. Component names use PascalCase. Element Plus components and icons are auto-imported (no manual imports needed for most usage). `auto-imports.d.ts` and `components.d.ts` are generated by `unplugin-*` and **must not** be hand-edited.
@@ -466,6 +474,7 @@ All endpoints are mounted under `/api/v1` by `papervault/app.py:create_app` (via
 |---------------|---------|---------|----------|
 | `GET /api/v1/healthz` | `papervault/api/v1/health.py` | — | `{ "status": "ok", "papers": int, "confs": int }` (forces `PaperRepository.ensure_loaded()`) |
 | `GET /api/v1/confs` | `papervault/api/v1/confs.py` | — | `{ "items": ConfOut[], "total": int }` with `ConfOut = { name, total, years: [{year, count}] }` |
+| `GET /api/v1/publications` | `papervault/api/v1/publications.py` | — | `{ "items": PublicationOut[], "total": int }`; each item contains `name`, `full_name`, `category_zh`, `category_en`, `homepage`, `paper_count`, `code_count`, `years`. The same service powers the server-rendered bilingual `/publications` catalog with semantic HTML and JSON-LD |
 | `GET /api/v1/papers` | `papervault/api/v1/papers.py` | Query params validated by `PaperSearchParams` (Pydantic v2): `q?`, `field?∈{title,author,any}` (default `title`), `conf?` (repeatable / comma-separated), `since?`, `until?` (1900–2100), `author?`, `sort?∈{±year,±conf,±title}` (default `-year`), `page?≥1`, `size?≥1` (capped at `settings.max_page_size`, default `50`). **The backend does NOT parse the DSL**: `q` is an AND-ed substring filter over title/abstract, so DSL text must first be split client-side — `splitForBackend` (main search) or `dslToCoarseParams` (count-only callers such as the saved-query preview) hoist `q`/`author`/`conf`/`since`/`until`, and residual OR/NOT/NEAR clauses are evaluated client-side | `{ "items": PaperOut[], "meta": PageMeta }` |
 | `POST /api/v1/suggest` | `papervault/api/v1/suggest.py` | JSON body validated by `SuggestRequest`: `{ "query": str (1–200), "provider"?, "base_url"?, "model"?, "api_key"?, "protocol"?∈{openai-compatible,anthropic}, "temperature"?∈[0,2], "max_keywords"?∈[1,50], "max_tokens"?∈[1,4096] }` | `SuggestResponse = { keywords: string[], timecost_ms: float, model: str, provider: str, protocol: str }` |
 | `GET /api/v1/ai/providers` | `papervault/api/v1/suggest.py:list_providers` | — | `{ "items": ProviderPreset[] }` — the shipped catalog: `openai`, `deepseek`, `anthropic`, `qwen`, `glm`, `stepfun`, `custom` |
@@ -535,13 +544,14 @@ A further offline enrichment source is the archived Papers with Code snapshot on
 | `ci.yml` | Push / PR on application, frontend, dependency, and container-build files / Manual | Three parallel jobs: **backend** runs `pytest -q` with `PAPERVAULT_OFFLINE=1`; **frontend** runs `npm run type-check` + `npm run lint:check` on Node 20.19.0; **docker** builds the production image. The only quality gate that fails PRs |
 | `discover_and_update.yml` | Daily schedule / Manual | Auto-discovers conference configs, commits them directly to `main`, then explicitly dispatches collection when configs changed |
 | `docker-publish.yml` | Push to `main` on application/container paths, version tags / Manual | Builds and publishes multi-architecture images to GHCR; pushes also deploy over SSH |
-| `collect_papers.yml` | Monthly (15th 16:00 UTC) / Manual / Push on `conf/**` / Explicit dispatch from Discovery | Incrementally collects papers with per-URL progress tracking and soft-timeout graceful save; commits progress and rendered artifacts directly to `main` |
+| `collect_papers.yml` | Monthly (15th 16:00 UTC) / Manual / Push on `conf/*_conf.json` / Explicit dispatch from Discovery | Incrementally collects papers with per-URL progress tracking and soft-timeout graceful save; commits progress and rendered artifacts directly to `main` |
 | `backfill_abstracts.yml` | Every 6 hours (UTC 01:00/07:00/13:00/19:00) / Manual | Backfills missing abstracts (main pass ≤220 minutes; 345-minute step budget plus a 15-minute overhead reserve), runs dedicated CVF (≤20 minutes) and all-series ACL Anthology-ID (≤20 minutes, no PDF) passes, runs a bounded online PWC abstract + repository pass (≤5000 papers / 15 minutes, based on the first production run's 1000 papers in 171 seconds), re-scans GitHub code links, and commits only the progress report directly to `main` (statistics are regenerated by Collect/README workflows) |
 | `update_readme.yml` | Daily (00:20 UTC) / Manual (`workflow_dispatch`) | Refreshes both GitHub READMEs and statistics from the latest HF cache every day, syncs the HF README, and commits rendered artifacts directly to `main`; manual `force` mode rebuilds the cache |
+| `publication_links.yml` | Weekly (Monday 02:37 UTC) / Manual | Checks every publication homepage with bounded concurrency and retries; fails on confirmed 404/410/TLS errors and reports anti-bot responses and transient network failures separately |
 
-There are six GitHub Actions workflows in total: one **quality-gate** workflow (`ci.yml`), four **data-mutation / maintenance** workflows, and one container publication/deployment workflow (`docker-publish.yml`). All Python jobs use **Python 3.10**. The collected `cache/cache.jsonl.gz` is **always** synced to the Hugging Face dataset repo named by `PAPERVAULT_HF_REPO_ID` (HF is now the authoritative store; Git no longer ships this file). The four maintenance workflows use separate concurrency groups so a long-running workflow cannot cancel another workflow's queued run. Collect, Backfill and README rebuilds share the `scripts/maintenance_lock.py` Git-ref lock to serialise HF snapshots; `parent_commit` optimistic locking remains the fallback for local writers. Because a `GITHUB_TOKEN` push does not trigger more workflows, Discovery explicitly dispatches Collect after changing `conf/**`.
+There are seven GitHub Actions workflows in total: one **quality-gate** workflow (`ci.yml`), four **data-mutation / maintenance** workflows, one container publication/deployment workflow (`docker-publish.yml`), and one read-only publication-link health check (`publication_links.yml`). All Python jobs use **Python 3.10**. The collected `cache/cache.jsonl.gz` is **always** synced to the Hugging Face dataset repo named by `PAPERVAULT_HF_REPO_ID` (HF is now the authoritative store; Git no longer ships this file). The four maintenance workflows use separate concurrency groups so a long-running workflow cannot cancel another workflow's queued run. Collect, Backfill and README rebuilds share the `scripts/maintenance_lock.py` Git-ref lock to serialise HF snapshots; `parent_commit` optimistic locking remains the fallback for local writers. Because a `GITHUB_TOKEN` push does not trigger more workflows, Discovery explicitly dispatches Collect after changing `conf/*_conf.json`.
 
-Every maintenance run summary is generated by `scripts/generate_run_summary.py` and appended to `$GITHUB_STEP_SUMMARY`. Summaries contain concise latest-run metrics and a workflow-run link, are capped at 8,000 characters, and limit optional details to 15 items × 120 characters. Keep these limits and the relevant run metrics in sync when changing workflow summaries or their underlying count semantics.
+Every data-mutation / maintenance run summary is generated by `scripts/generate_run_summary.py` and appended to `$GITHUB_STEP_SUMMARY`. Summaries contain concise latest-run metrics and a workflow-run link, are capped at 8,000 characters, and limit optional details to 15 items × 120 characters. Keep these limits and the relevant run metrics in sync when changing workflow summaries or their underlying count semantics.
 
 ### Retired Wayback automation and manual rollback
 

@@ -59,6 +59,12 @@ def test_confs_returns_empty_list(client):
     assert body["total"] == 0
 
 
+def test_publications_returns_empty_list(client):
+    resp = client.get("/api/v1/publications")
+    assert resp.status_code == 200
+    assert resp.get_json() == {"items": [], "total": 0}
+
+
 def test_papers_returns_paginated_empty(client):
     resp = client.get("/api/v1/papers?size=1")
     assert resp.status_code == 200

@@ -64,6 +64,7 @@ class ConferenceStats:
     name: str
     total: int
     years: Dict[str, int]
+    code_count: int = 0
 
 
 @dataclass
@@ -388,19 +389,29 @@ class PaperRepository:
 
     def conference_stats(self) -> List[ConferenceStats]:
         grouped: Dict[str, Dict[str, int]] = {}
+        code_counts: Dict[str, int] = {}
         with self._connect() as conn:
             rows = conn.execute(
                 """
-                SELECT conf, CAST(year AS TEXT) AS year, COUNT(*) AS count
+                SELECT conf, CAST(year AS TEXT) AS year, COUNT(*) AS count,
+                       SUM(CASE WHEN code IS NOT NULL AND TRIM(code) <> ''
+                                AND TRIM(code) <> '#' THEN 1 ELSE 0 END) AS code_count
                 FROM papers
                 GROUP BY conf, year
                 ORDER BY conf, year
                 """
             )
             for row in rows:
-                grouped.setdefault(row["conf"], {})[row["year"]] = row["count"]
+                name = row["conf"]
+                grouped.setdefault(name, {})[row["year"]] = row["count"]
+                code_counts[name] = code_counts.get(name, 0) + row["code_count"]
         return [
-            ConferenceStats(name=name, total=sum(years.values()), years=years)
+            ConferenceStats(
+                name=name,
+                total=sum(years.values()),
+                years=years,
+                code_count=code_counts.get(name, 0),
+            )
             for name, years in grouped.items()
         ]
 

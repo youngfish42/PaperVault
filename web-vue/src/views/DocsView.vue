@@ -46,6 +46,14 @@ const copy = async (value: string): Promise<void> => {
           <div class="pv-code"><code>GET /api/v1/papers</code></div>
         </article>
         <article class="pv-docs-card">
+          <h2>{{ t('docs.publications') }}</h2>
+          <p>{{ t('docs.publicationsText') }}</p>
+          <div class="pv-code">
+            <code>GET /api/v1/publications</code><br />
+            <a href="/publications">/publications ↗</a>
+          </div>
+        </article>
+        <article class="pv-docs-card">
           <h2>{{ t('docs.dsl') }}</h2>
           <p>{{ t('docs.dslText') }}</p>
           <div class="pv-docs-tags">

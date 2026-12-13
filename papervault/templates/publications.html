@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="{{ 'zh-CN' if lang == 'zh' else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ copy.title }}</title>
+  <meta name="description" content="{{ copy.intro }}">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" hreflang="zh" href="{{ zh_url }}">
+  <link rel="alternate" hreflang="en" href="{{ en_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ en_url }}">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <script type="application/ld+json">{{ structured_data|tojson }}</script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --text: #202230;
+      --muted: #6c7180;
+      --line: #e4e7ef;
+      --primary: #6254c7;
+      --primary-soft: #efedff;
+      --shadow: 0 8px 28px rgba(32, 34, 48, .06);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .nav-inner { max-width: 1440px; min-height: 58px; margin: auto; padding: 0 28px; display: flex; align-items: center; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 9px; margin-right: 12px; color: var(--text); font-size: 19px; font-weight: 750; }
+    .brand img { width: 32px; height: 32px; }
+    .nav-link { color: var(--muted); font-size: 14px; padding: 20px 0 17px; border-bottom: 2px solid transparent; }
+    .nav-link.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 650; }
+    .languages { margin-left: auto; display: flex; gap: 10px; font-size: 13px; }
+    .languages span { color: var(--line); }
+    .container { max-width: 1440px; margin: auto; padding: 46px 28px 64px; }
+    .eyebrow { margin: 0 0 10px; color: var(--primary); font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 44px); letter-spacing: -.035em; }
+    .intro { max-width: 850px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 30px 0; }
+    .metric { padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+    .metric-value { display: block; font-size: 28px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .metric-label { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .catalog { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+    .toolbar { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .toolbar input, .toolbar select { min-height: 40px; padding: 0 12px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+    .toolbar input { flex: 1; min-width: 180px; }
+    .toolbar select { min-width: 230px; }
+    .result-count { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; min-width: 1120px; border-collapse: collapse; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #fafaff; color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .02em; white-space: nowrap; }
+    td { font-size: 14px; line-height: 1.55; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fbfaff; }
+    .full-name { display: inline-block; max-width: 490px; color: var(--text); font-weight: 600; }
+    a.full-name:hover { color: var(--primary); }
+    .acronym { font-weight: 700; white-space: nowrap; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .years { white-space: nowrap; }
+    .empty { display: none; margin: 0; padding: 34px; color: var(--muted); text-align: center; }
+    .footer { margin-top: 22px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 760px) {
+      .nav-inner { padding: 0 16px; gap: 14px; }
+      .nav-link:not(.active) { display: none; }
+      .brand span { display: none; }
+      .container { padding: 30px 16px 44px; }
+      .metrics { grid-template-columns: 1fr; gap: 10px; }
+      .metric { padding: 15px 18px; }
+      .toolbar { flex-wrap: wrap; padding: 14px; }
+      .toolbar input, .toolbar select { width: 100%; min-width: 0; }
+      .result-count { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="PaperVault">
+    <div class="nav-inner">
+      <a class="brand" href="/"><img src="/papervault-icon.png" alt=""><span>PaperVault</span></a>
+      <a class="nav-link" href="/">{{ copy.home }}</a>
+      <a class="nav-link" href="/#/advanced">{{ copy.advanced }}</a>
+      <a class="nav-link active" href="/publications" aria-current="page">{{ copy.heading }}</a>
+      <a class="nav-link" href="/#/docs">{{ copy.docs }}</a>
+      <div class="languages" aria-label="Language">
+        <a href="?lang=zh" {% if lang == 'zh' %}aria-current="true"{% endif %}>中文</a><span>|</span><a href="?lang=en" {% if lang == 'en' %}aria-current="true"{% endif %}>English</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header>
+      <p class="eyebrow">PaperVault Publications</p>
+      <h1>{{ copy.heading }}</h1>
+      <p class="intro">{{ copy.intro }}</p>
+    </header>
+
+    <section class="metrics" aria-label="PaperVault statistics">
+      <div class="metric"><span class="metric-value">{{ "{:,}".format(total_series) }}</span><span class="metric-label">{{ copy.series }}</span></div>
+      <div class="metric"><span class="metric-value">{{ "{:,}".format(total_papers) }}</span><span class="metric-label">{{ copy.papers }}</span></div>
+      <div class="metric"><span class="metric-value">{{ "{:,}".format(total_code) }}</span><span class="metric-label">{{ copy.code }}</span></div>
+    </section>
+
+    <section class="catalog" aria-label="{{ copy.heading }}">
+      <div class="toolbar">
+        <input id="catalog-search" type="search" placeholder="{{ copy.search }}" aria-label="{{ copy.search }}">
+        <select id="catalog-category" aria-label="{{ copy.category }}">
+          <option value="">{{ copy.all_categories }}</option>
+          {% for category in categories %}<option value="{{ category.value }}">{{ category.label }}</option>{% endfor %}
+        </select>
+        <span class="result-count"><span id="result-count">{{ total_series }}</span> {{ copy.matching }}</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>{{ copy.name }}</th><th>Acronym</th><th>{{ copy.category }}</th><th class="number">{{ copy.paper_count }}</th><th class="number">{{ copy.code_count }}</th><th>{{ copy.years }}</th><th>{{ copy.official }}</th></tr></thead>
+          <tbody id="catalog-rows">
+          {% for row in rows %}
+            <tr data-search="{{ row.full_name|lower }} {{ row.name|lower }}" data-category="{{ row.category_en }}">
+              <td>{% if row.homepage %}<a class="full-name" href="{{ row.homepage }}" target="_blank" rel="noopener noreferrer">{{ row.full_name }}</a>{% else %}<span class="full-name">{{ row.full_name }}</span>{% endif %}</td>
+              <td><a class="acronym" href="{{ row.search_url }}">{{ row.name }}</a></td>
+              <td>{{ row.category }}</td>
+              <td class="number">{{ "{:,}".format(row.paper_count) }}</td>
+              <td class="number">{{ "{:,}".format(row.code_count) }}</td>
+              <td class="years">{{ row.year_range }}</td>
+              <td>{% if row.homepage %}<a href="{{ row.homepage }}" target="_blank" rel="noopener noreferrer">{{ copy.official }} ↗</a>{% else %}—{% endif %}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="empty" id="catalog-empty">—</p>
+    </section>
+    <p class="footer">PaperVault · <a href="/api/v1/publications">JSON API</a> · <a href="https://github.com/youngfish42/PaperVault" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </main>
+
+  <script>
+    (() => {
+      const input = document.getElementById('catalog-search');
+      const select = document.getElementById('catalog-category');
+      const rows = Array.from(document.querySelectorAll('#catalog-rows tr'));
+      const count = document.getElementById('result-count');
+      const empty = document.getElementById('catalog-empty');
+      const filter = () => {
+        const query = input.value.trim().toLowerCase();
+        const category = select.value;
+        let visible = 0;
+        for (const row of rows) {
+          const matches = (!query || row.dataset.search.includes(query)) && (!category || row.dataset.category === category);
+          row.hidden = !matches;
+          if (matches) visible += 1;
+        }
+        count.textContent = String(visible);
+        empty.style.display = visible ? 'none' : 'block';
+      };
+      input.addEventListener('input', filter);
+      select.addEventListener('change', filter);
+    })();
+  </script>
+</body>
+</html>

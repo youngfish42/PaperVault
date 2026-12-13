@@ -150,10 +150,12 @@ def test_recent_publications_render_bilingual_tables_and_search_links():
     zh = build_recent_publications(meta, "zh")
     en = build_recent_publications(meta, "en")
 
-    assert "| 刊物 | 最近更新 | 当次新增 | 累计收录 |" in zh
+    assert "| 刊物 | 分类 | 最近更新 | 最近新增 | 累计收录 |" in zh
+    assert "计算机图形学与多媒体" in zh
     assert "28 篇" in zh
     assert "1,860 篇" in zh
-    assert "| Publication | Last updated | New papers | Papers indexed |" in en
+    assert "| Publication | Category | Last updated | Recently added | Papers indexed |" in en
+    assert "Computer Graphics & Multimedia" in en
     assert (
         "https://papervault.top/#/advanced?"
         "q=SO%3DMICCAI%20AND%20PY%3D2025&run=1"
@@ -213,7 +215,7 @@ def test_update_single_readme_replaces_publications_idempotently(tmp_path, monke
     assert path.read_text(encoding="utf-8") == first
     assert "old publications" not in first
     assert "q=SO%3DMICCAI%20AND%20PY%3D2025&run=1" in first
-    assert "| 2026-12-08 | 28 篇 | 1,860 篇 |" in first
+    assert "| 计算机图形学与多媒体 | 2026-12-08 | 28 篇 | 1,860 篇 |" in first
 
 
 def test_seeded_recent_publications_are_complete_and_have_new_paper_evidence():
@@ -227,3 +229,16 @@ def test_seeded_recent_publications_are_complete_and_have_new_paper_evidence():
     assert all(entry["paper_count"] >= entry["new_papers"] for entry in entries)
     dates = [entry["updated_at"] for entry in entries]
     assert dates == sorted(dates, reverse=True)
+
+
+def test_readme_recent_publication_headings_and_columns():
+    root = Path(__file__).resolve().parents[1]
+    zh = (root / "README.md").read_text(encoding="utf-8")
+    en = (root / "README.en.md").read_text(encoding="utf-8")
+
+    assert "## :new: 最近更新刊物" in zh
+    assert "最近更新的 5 个刊物" not in zh
+    assert "| 刊物 | 分类 | 最近更新 | 最近新增 | 累计收录 |" in zh
+    assert "## :new: Recently Updated Publications" in en
+    assert "5 Most Recently Updated Publications" not in en
+    assert "| Publication | Category | Last updated | Recently added | Papers indexed |" in en

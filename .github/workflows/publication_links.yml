@@ -1,0 +1,40 @@
+name: Check Publication Links
+
+on:
+  schedule:
+    # 每周一北京时间 10:37 (UTC 02:37) 检查刊物官网链接。
+    - cron: "37 2 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: papervault-publication-links
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check_links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Check publication homepages
+        run: |
+          set -o pipefail
+          python -m pip install --quiet requests
+          python scripts/check_publication_links.py | tee "$RUNNER_TEMP/publication-links.log"
+
+      - name: Publish link check summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/publication-links.log" ]; then
+            cat "$RUNNER_TEMP/publication-links.log" >> "$GITHUB_STEP_SUMMARY"
+          fi

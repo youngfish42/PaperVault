@@ -24,7 +24,7 @@ on:
     branches:
       - main
     paths:
-      - "conf/**"
+      - "conf/*_conf.json"
 
 concurrency:
   # Serialise duplicate collection runs without allowing another maintenance

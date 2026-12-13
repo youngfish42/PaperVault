@@ -12,19 +12,19 @@
   <a href="https://papervault.top"><img src="./pics/screenshot/web.en.jpg" alt="PaperVault web search UI" width="850" /></a>
 </p>
 
-## :new: 5 Most Recently Updated Publications
+## :new: Recently Updated Publications
 
 <!-- recent-publications-start -->
 
 > Synced daily with the latest data; ordered by the most recent addition of new papers.
 
-| Publication | Last updated | New papers | Papers indexed |
-|---|---|---:|---:|
-| [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI%20AND%20PY%3D2025&run=1) | 2026-12-08 | 28 | 1,888 |
-| [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR%20AND%20PY%3D2026&run=1) | 2026-11-28 | 58 | 5,409 |
-| [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC%20AND%20PY%3D2026&run=1) | 2026-11-28 | 19 | 69 |
-| [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2026&run=1) | 2026-11-17 | 15 | 98 |
-| [`AI2026`](https://papervault.top/#/advanced?q=SO%3DAI%20AND%20PY%3D2026&run=1) | 2026-11-12 | 23 | 105 |
+| Publication | Category | Last updated | Recently added | Papers indexed |
+|---|---|---|---:|---:|
+| [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI%20AND%20PY%3D2025&run=1) | Computer Graphics & Multimedia | 2026-12-08 | 28 | 1,888 |
+| [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR%20AND%20PY%3D2026&run=1) | Artificial Intelligence | 2026-11-28 | 58 | 5,409 |
+| [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC%20AND%20PY%3D2026&run=1) | Theoretical Computer Science | 2026-11-28 | 19 | 69 |
+| [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2026&run=1) | Others | 2026-11-17 | 15 | 98 |
+| [`AI2026`](https://papervault.top/#/advanced?q=SO%3DAI%20AND%20PY%3D2026&run=1) | Artificial Intelligence | 2026-11-12 | 23 | 105 |
 
 <!-- recent-publications-end -->
 

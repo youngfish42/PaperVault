@@ -16,6 +16,16 @@ curl -G 'https://papervault.top/api/v1/papers' \\
 
 `q` 使用 WoS 风格 DSL。字段包括 `TS`（主题）、`TI`（标题）、`AB`（摘要）、`AU`（作者）、`SO`（会议）和 `PY`（年份）。支持 `AND`、`OR`、`NOT`、`NEAR/x`、括号、引号短语、逗号多值和年份范围。
 
+## 刊物目录
+
+`GET /api/v1/publications` 返回全部刊物系列的简称、官方英文全称、中英文分类、官网、论文数、代码数和年度分布，无需登录或 API key。响应包含 `items` 数组和 `total`（刊物系列数量）。
+
+```bash
+curl 'https://papervault.top/api/v1/publications'
+```
+
+浏览器和生成式引擎也可直接读取服务端渲染的双语目录 [`https://papervault.top/publications`](https://papervault.top/publications)，页面包含完整语义化 HTML 和 JSON-LD，无需执行 JavaScript。
+
 ## 响应
 
 成功响应为 `{ "items": [...], "meta": { "page": 1, "page_size": 20, "total": 123 } }`。页码从 1 开始，`page_size` 受服务端上限约束。错误统一返回 `error`、`message` 和 `request_id`，可据此重试或定位日志。

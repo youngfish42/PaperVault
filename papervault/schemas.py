@@ -37,6 +37,17 @@ class ConfOut(BaseModel):
     years: List[ConfYear]
 
 
+class PublicationOut(BaseModel):
+    name: str
+    full_name: str
+    category_zh: str
+    category_en: str
+    homepage: Optional[str] = None
+    paper_count: int
+    code_count: int
+    years: List[ConfYear]
+
+
 class PaperSearchParams(BaseModel):
     q: Optional[str] = Field(default=None, description="Free-text query against title (or author when field=author).")
     field: str = Field(default="title", pattern="^(title|author|any)$")

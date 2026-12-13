@@ -33,6 +33,7 @@ RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin papervault
 COPY --chown=papervault:papervault app.py data_artifacts.py gunicorn.conf.py ./
 COPY --chown=papervault:papervault papervault/ ./papervault/
 COPY --chown=papervault:papervault collector/ ./collector/
+COPY --chown=papervault:papervault conf/ ./conf/
 COPY --from=frontend --chown=papervault:papervault /build/static/dist ./static/dist
 COPY --chown=papervault:papervault docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh

@@ -229,6 +229,17 @@ def test_workflows_commit_artifacts_directly_with_isolated_locks_and_summaries()
     )
     assert "scripts/collect_commit_gate.py" in collect_text
     assert 'if [ "$current_count" -gt "$baseline_count" ]' not in collect_text
+    assert '- "conf/*_conf.json"' in collect_text
+    assert '- "conf/**"' not in collect_text
+
+    ci_text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert '- "maintain.py"' in ci_text
+    assert '- "conf/publication_series.json"' in ci_text
+
+    docker_text = (ROOT / ".github/workflows/docker-publish.yml").read_text(
+        encoding="utf-8"
+    )
+    assert '- "conf/publication_series.json"' in docker_text
 
 
 def test_hf_writer_workflows_share_external_lock_and_backfill_skips_stats():
