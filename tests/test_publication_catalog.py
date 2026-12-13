@@ -99,6 +99,11 @@ def test_catalog_page_supports_chinese_and_sitemap(client_with_sample):
     assert "刊物缩写" in html
     assert "<th>操作</th>" in html
     assert "检索论文" in html
+    assert "刊物官网" in html
+    assert 'aria-label="检索论文： ACL"' in html
+    assert 'aria-label="访问刊物官网： ACL"' in html
+    assert "检索以下刊物的论文" not in html
+    assert "访问以下刊物的官方网站" not in html
     assert "人工智能" in html
 
     sitemap = client_with_sample.get("/sitemap.xml")
