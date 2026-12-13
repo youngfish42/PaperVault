@@ -76,6 +76,14 @@ def test_catalog_page_is_complete_server_rendered_html(client_with_sample):
     assert "Publication Catalog" in html
     assert "Annual Meeting of the Association for Computational Linguistics" in html
     assert "https://aclanthology.org/venues/acl/" in html
+    assert '<span class="full-name">Annual Meeting of the Association for Computational Linguistics</span>' in html
+    assert '<a class="full-name"' not in html
+    assert '<a class="acronym"' not in html
+    assert "<th>Full name</th><th>Acronym</th>" in html
+    assert 'class="action-primary"' in html
+    assert 'class="action-external"' in html
+    assert 'aria-label="Search papers for ACL"' in html
+    assert 'aria-label="Visit the official website of ACL"' in html
     assert '"@type": "CollectionPage"' in html
     assert '"@type": "ItemList"' in html
     assert 'rel="canonical" href="http://localhost/publications?lang=en"' in html
@@ -87,6 +95,15 @@ def test_catalog_page_supports_chinese_and_sitemap(client_with_sample):
     response = client_with_sample.get("/publications?lang=zh")
     html = response.get_data(as_text=True)
     assert "刊物目录" in html
+    assert "刊物全称" in html
+    assert "刊物缩写" in html
+    assert "<th>操作</th>" in html
+    assert "检索论文" in html
+    assert "刊物官网" in html
+    assert 'aria-label="检索论文： ACL"' in html
+    assert 'aria-label="访问刊物官网： ACL"' in html
+    assert "检索以下刊物的论文" not in html
+    assert "访问以下刊物的官方网站" not in html
     assert "人工智能" in html
 
     sitemap = client_with_sample.get("/sitemap.xml")

@@ -58,7 +58,10 @@
     tbody tr:last-child td { border-bottom: 0; }
     tbody tr:hover { background: #fbfaff; }
     .full-name { display: inline-block; max-width: 490px; color: var(--text); font-weight: 600; }
-    a.full-name:hover { color: var(--primary); }
+    .actions { white-space: nowrap; }
+    .action-primary { display: inline-flex; align-items: center; margin-right: 12px; padding: 6px 11px; color: #fff; background: var(--primary); border-radius: 7px; font-size: 13px; font-weight: 650; }
+    .action-primary:hover { color: #fff; background: #4e41ad; text-decoration: none; }
+    .action-external { font-size: 13px; white-space: nowrap; }
     .acronym { font-weight: 700; white-space: nowrap; }
     .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .years { white-space: nowrap; }
@@ -115,17 +118,20 @@
       </div>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>{{ copy.name }}</th><th>Acronym</th><th>{{ copy.category }}</th><th class="number">{{ copy.paper_count }}</th><th class="number">{{ copy.code_count }}</th><th>{{ copy.years }}</th><th>{{ copy.official }}</th></tr></thead>
+          <thead><tr><th>{{ copy.name }}</th><th>{{ copy.acronym }}</th><th>{{ copy.category }}</th><th class="number">{{ copy.paper_count }}</th><th class="number">{{ copy.code_count }}</th><th>{{ copy.years }}</th><th>{{ copy.actions }}</th></tr></thead>
           <tbody id="catalog-rows">
           {% for row in rows %}
             <tr data-search="{{ row.full_name|lower }} {{ row.name|lower }}" data-category="{{ row.category_en }}">
-              <td>{% if row.homepage %}<a class="full-name" href="{{ row.homepage }}" target="_blank" rel="noopener noreferrer">{{ row.full_name }}</a>{% else %}<span class="full-name">{{ row.full_name }}</span>{% endif %}</td>
-              <td><a class="acronym" href="{{ row.search_url }}">{{ row.name }}</a></td>
+              <td><span class="full-name">{{ row.full_name }}</span></td>
+              <td><span class="acronym">{{ row.name }}</span></td>
               <td>{{ row.category }}</td>
               <td class="number">{{ "{:,}".format(row.paper_count) }}</td>
               <td class="number">{{ "{:,}".format(row.code_count) }}</td>
               <td class="years">{{ row.year_range }}</td>
-              <td>{% if row.homepage %}<a href="{{ row.homepage }}" target="_blank" rel="noopener noreferrer">{{ copy.official }} ↗</a>{% else %}—{% endif %}</td>
+              <td class="actions">
+                <a class="action-primary" href="{{ row.search_url }}" aria-label="{{ copy.search_aria }} {{ row.name }}">{{ copy.search_results }}</a>
+                {% if row.homepage %}<a class="action-external" href="{{ row.homepage }}" target="_blank" rel="noopener noreferrer" aria-label="{{ copy.official_aria }} {{ row.name }}">{{ copy.official }} ↗</a>{% endif %}
+              </td>
             </tr>
           {% endfor %}
           </tbody>
