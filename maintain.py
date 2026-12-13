@@ -17,6 +17,7 @@ import matplotlib.pyplot as plt
 
 from collector import collect, save_cache, load_cache, COLLECT_FAILURES_FILE
 from data_artifacts import ensure_cache_local, sync_cache_artifacts
+from papervault.services.publication_catalog import category_maps, publication_metadata
 
 try:
     from wordcloud import WordCloud
@@ -55,99 +56,7 @@ NATURE_COLORS = [
 ]
 
 # 按 CCF 第七版推荐目录分类（A 类为核心，同时包含项目已收录的其他会议/期刊）
-CATEGORY_MAP = {
-    "计算机体系结构/高性能计算/存储系统": [
-        "TOCS", "TOS", "TCAD", "TC", "TPDS", "TACO",
-        "PPOPP", "FAST", "DAC", "HPCA", "MICRO", "SC", "ASPLOS", "ISCA", "ATC", "EUROSYS", "HPDC",
-    ],
-    "计算机网络": [
-        "JSAC", "TMC", "TON",
-        "SIGCOMM", "MOBICOM", "INFOCOM", "NSDI",
-    ],
-    "网络与信息安全": [
-        "TDSC", "TIFS", "JOC",
-        "CCS", "EUROCRYPT", "SP", "CRYPTO", "USS", "NDSS",
-    ],
-    "软件工程/系统软件/程序设计语言": [
-        "TOPLAS", "TOSEM", "TSE", "TSC",
-        "PLDI", "POPL", "FSE", "SOSP", "OOPSLA", "ASE", "ICSE", "ISSTA", "OSDI", "FM",
-    ],
-    "数据库/数据挖掘/内容检索": [
-        "TODS", "TOIS", "TKDE", "VLDBJ",
-        "SIGMOD", "KDD", "ICDE", "SIGIR", "VLDB", "CIKM", "WSDM", "WWW", "ECIR", "ICDM", "RECSYS",
-    ],
-    "计算机科学理论": [
-        "TIT", "IANDC", "SICOMP",
-        "STOC", "SODA", "CAV", "FOCS", "LICS", "COLT", "ALT",
-    ],
-    "计算机图形学与多媒体": [
-        "TOG", "TIP", "TVCG", "TMM",
-        "MM", "SIGGRAPH", "VR", "IEEEVIS", "BMVC", "MICCAI", "ICME",
-    ],
-    "人工智能": [
-        "AI", "TPAMI", "IJCV", "JMLR",
-        "AAAI", "NIPS", "ACL", "CVPR", "ICCV", "ICML", "ICLR", "AISTATS", "UAI", "TNNLS", "MLJ", "IJCAI",
-        "COLING", "EACL", "EMNLP", "NAACL", "ECCV", "WACV", "MLSYS",
-    ],
-    "人机交互与普适计算": [
-        "TOCHI", "IJHCS",
-        "CSCW", "CHI", "UBICOMP", "UIST",
-    ],
-    "语音": [
-        "ICASSP", "INTERSPEECH", "TASLP",
-    ],
-    "交叉/综合/新兴": [
-        "JACM", "PROCIEEE", "SCIS", "BIOINFORMATICS",
-        "RTSS", "ISWC",
-    ],
-}
-
-CATEGORY_MAP_EN = {
-    "Computer Architecture / HPC / Storage": [
-        "TOCS", "TOS", "TCAD", "TC", "TPDS", "TACO",
-        "PPOPP", "FAST", "DAC", "HPCA", "MICRO", "SC", "ASPLOS", "ISCA", "ATC", "EUROSYS", "HPDC",
-    ],
-    "Computer Networks": [
-        "JSAC", "TMC", "TON",
-        "SIGCOMM", "MOBICOM", "INFOCOM", "NSDI",
-    ],
-    "Network & Information Security": [
-        "TDSC", "TIFS", "JOC",
-        "CCS", "EUROCRYPT", "SP", "CRYPTO", "USS", "NDSS",
-    ],
-    "Software Engineering / Systems / PL": [
-        "TOPLAS", "TOSEM", "TSE", "TSC",
-        "PLDI", "POPL", "FSE", "SOSP", "OOPSLA", "ASE", "ICSE", "ISSTA", "OSDI", "FM",
-    ],
-    "Database / Data Mining / IR": [
-        "TODS", "TOIS", "TKDE", "VLDBJ",
-        "SIGMOD", "KDD", "ICDE", "SIGIR", "VLDB", "CIKM", "WSDM", "WWW", "ECIR", "ICDM", "RECSYS",
-    ],
-    "Theoretical Computer Science": [
-        "TIT", "IANDC", "SICOMP",
-        "STOC", "SODA", "CAV", "FOCS", "LICS", "COLT", "ALT",
-    ],
-    "Computer Graphics & Multimedia": [
-        "TOG", "TIP", "TVCG", "TMM",
-        "MM", "SIGGRAPH", "VR", "IEEEVIS", "BMVC", "MICCAI", "ICME",
-    ],
-    "Artificial Intelligence": [
-        "AI", "TPAMI", "IJCV", "JMLR",
-        "AAAI", "NIPS", "ACL", "CVPR", "ICCV", "ICML", "ICLR", "AISTATS", "UAI", "TNNLS", "MLJ", "IJCAI",
-        "COLING", "EACL", "EMNLP", "NAACL", "ECCV", "WACV", "MLSYS",
-    ],
-    "Human-Computer Interaction & Ubicomp": [
-        "TOCHI", "IJHCS",
-        "CSCW", "CHI", "UBICOMP", "UIST",
-    ],
-    "Speech": [
-        "ICASSP", "INTERSPEECH", "TASLP",
-    ],
-    "Interdisciplinary / Comprehensive / Emerging": [
-        "JACM", "PROCIEEE", "SCIS", "BIOINFORMATICS",
-        "RTSS", "ISWC",
-    ],
-}
+CATEGORY_MAP, CATEGORY_MAP_EN = category_maps()
 
 # Map each publication series to its category color for consistent theming across charts
 SERIES_COLOR_MAP = {}
@@ -995,15 +904,15 @@ def build_recent_publications(meta: dict, lang: str = "zh") -> str:
         lines = [
             "> 每日自动同步最新数据；按最近一次新增论文的时间排序。",
             "",
-            "| 刊物 | 最近更新 | 当次新增 | 累计收录 |",
-            "|---|---|---:|---:|",
+            "| 刊物 | 分类 | 最近更新 | 最近新增 | 累计收录 |",
+            "|---|---|---|---:|---:|",
         ]
     else:
         lines = [
             "> Synced daily with the latest data; ordered by the most recent addition of new papers.",
             "",
-            "| Publication | Last updated | New papers | Papers indexed |",
-            "|---|---|---:|---:|",
+            "| Publication | Category | Last updated | Recently added | Papers indexed |",
+            "|---|---|---|---:|---:|",
         ]
 
     for entry in entries:
@@ -1029,7 +938,13 @@ def build_recent_publications(meta: dict, lang: str = "zh") -> str:
             if new_count != "—":
                 new_count += " 篇"
         label = conf.replace("|", "\\|")
-        lines.append(f"| [`{label}`]({url}) | {updated_at} | {new_count} | {count} |")
+        series_match = re.fullmatch(r"(.+?)(\d{4})", conf.strip())
+        series = series_match.group(1).strip() if series_match else conf.strip()
+        metadata = publication_metadata(series)
+        category = metadata.category_zh if lang == "zh" else metadata.category_en
+        lines.append(
+            f"| [`{label}`]({url}) | {category} | {updated_at} | {new_count} | {count} |"
+        )
     return "\n".join(lines)
 
 

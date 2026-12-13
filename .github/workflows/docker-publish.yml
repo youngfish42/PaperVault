@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "papervault/**"
+      - "conf/publication_series.json"
       - "web-vue/**"
       - "app.py"
       - "Dockerfile"

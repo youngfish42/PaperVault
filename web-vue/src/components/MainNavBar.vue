@@ -34,7 +34,7 @@ const emit = defineEmits<{
 }>()
 
 const router = useRouter()
-const { t, toggle: toggleLang } = useI18n()
+const { t, toggle: toggleLang, lang } = useI18n()
 const loginVisible = ref(false)
 // Shared auth state (see composables/useAuth.ts): cached module-wide so the
 // Advanced Search page observes the same login status without re-fetching.
@@ -86,6 +86,9 @@ const goDocs = (): void => {
       >
         {{ t('search.tab.advanced') }}
       </button>
+      <a class="pv-nav-tab" :href="'/publications?lang=' + lang">
+        {{ t('toolbar.publications') }}
+      </a>
       <button
         class="pv-nav-tab"
         :class="{ 'pv-nav-tab--active': props.activeKey === 'settings' }"
@@ -358,7 +361,9 @@ const goDocs = (): void => {
 }
 .pv-nav-tab {
   position: relative;
+  display: inline-block;
   white-space: nowrap;
+  text-decoration: none;
   padding: 19px 16px 18px;
   font-size: 14px;
   font-weight: 500;

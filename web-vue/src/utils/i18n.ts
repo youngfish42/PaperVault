@@ -93,6 +93,7 @@ const messages: Record<Lang, Record<string, string>> = {
     'toolbar.lang': 'English',
     'toolbar.settings': '设置',
     'toolbar.docs': '开发者文档',
+    'toolbar.publications': '刊物目录',
     'docs.title': '搜索 SDK 文档',
     'docs.intro':
       '用 REST API 和查询 DSL 将 PaperVault 的高级搜索接入你的脚本、Notebook 或应用。',
@@ -100,6 +101,8 @@ const messages: Record<Lang, Record<string, string>> = {
     'docs.quickstartText':
       '论文搜索无需登录或 API 密钥。使用 GET 请求并传入 q、page 和 page_size 参数即可。',
     'docs.dsl': '查询 DSL',
+    'docs.publications': '刊物目录',
+    'docs.publicationsText': '获取刊物全称、分类、官网、论文数、代码数和年度分布；也可直接浏览服务端渲染目录。',
     'docs.dslText':
       '支持 TS、TI、AB、AU、SO、PY 字段，以及 AND、OR、NOT、NEAR/x 和引号短语。',
     'docs.example': 'cURL 示例',
@@ -402,6 +405,7 @@ const messages: Record<Lang, Record<string, string>> = {
     'toolbar.lang': '中文',
     'toolbar.settings': 'Settings',
     'toolbar.docs': 'Developer docs',
+    'toolbar.publications': 'Publications',
     'docs.title': 'Search SDK documentation',
     'docs.intro':
       'Connect PaperVault advanced search to scripts, notebooks, and apps with the REST API and query DSL.',
@@ -409,6 +413,8 @@ const messages: Record<Lang, Record<string, string>> = {
     'docs.quickstartText':
       'Paper search requires no login or API key. Send GET with q, page, and page_size parameters.',
     'docs.dsl': 'Query DSL',
+    'docs.publications': 'Publication catalog',
+    'docs.publicationsText': 'Get official names, categories, homepages, paper/code counts, and year coverage, or browse the server-rendered catalog.',
     'docs.dslText':
       'Use TS, TI, AB, AU, SO, and PY fields with AND, OR, NOT, NEAR/x, and quoted phrases.',
     'docs.example': 'cURL example',
