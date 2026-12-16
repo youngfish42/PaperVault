@@ -148,6 +148,45 @@ def test_render_modelscope_readme_uses_platform_specific_content():
     assert "dataset-card:hf-" not in rendered
 
 
+def test_render_modelscope_readme_accepts_legacy_hf_card():
+    legacy = """---
+license: gpl-3.0
+---
+# PaperVault Dataset
+
+| 路径 Path | 子集 Subset |
+|---|---|
+| `cache/cache.jsonl.gz` | `papers` |
+| `cache/abstract_backfill_progress.jsonl.gz` | `abstract_backfill_progress` |
+
+Hugging Face 会自动为 `cache.jsonl.gz` 生成 Parquet 视图。
+
+> 💡 Dataset Viewer 与 `datasets.load_dataset(...)`。
+
+### 📐 字段 Schema
+
+## ⬇️ 获取方式 · How to download
+
+旧版 HF 下载说明。
+
+## 🔁 更新节奏 · Update cadence
+
+旧版更新说明。
+
+## 🌐 线上服务 · Live Service
+"""
+
+    rendered = sync.render_modelscope_readme(legacy)
+
+    assert rendered.startswith("# PaperVault Dataset")
+    assert "abstract_backfill_progress" not in rendered
+    assert "datasets.load_dataset" not in rendered
+    assert "旧版 HF 下载说明" not in rendered
+    assert "旧版更新说明" not in rendered
+    assert "ms-hub download" in rendered
+    assert "Hugging Face 是权威数据源" in rendered
+
+
 @pytest.mark.parametrize("relative_path", [sync.README_PATH, sync.CACHE_PATH])
 def test_collect_local_files_requires_readme_and_cache(tmp_path, relative_path):
     _write_snapshot(tmp_path)

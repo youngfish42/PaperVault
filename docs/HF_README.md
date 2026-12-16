@@ -23,7 +23,6 @@ configs:
   - config_name: abstract_backfill_progress
     data_files: "cache/abstract_backfill_progress.jsonl.gz"
 ---
-<!-- dataset-card:hf-metadata-end -->
 
 # PaperVault Dataset · 论文元数据库
 
@@ -75,13 +74,11 @@ PaperVault 是一份**持续自动更新**的统一论文元数据库，覆盖�
 | 路径 Path | 子集 Subset | 格式 Format | 说明 Description |
 |---|---|---|---|
 | `cache/cache.jsonl.gz` | `papers`（默认 / default） | gzip-compressed JSON Lines (UTF-8) | 每行一篇论文 · One paper per line; one JSON object per line |
-<!-- dataset-card:hf-viewer-start -->
 | `cache/abstract_backfill_progress.jsonl.gz` | `abstract_backfill_progress` | gzip-compressed JSON Lines (UTF-8) | 摘要回填流水线的进度/断点记录，**不是论文元数据**；仅供工作流恢复使用 · Append-only progress log of the abstract-backfill pipeline (**not paper records**); used by the workflow to resume between runs |
 
 Hugging Face 会自动为 `cache.jsonl.gz` 生成 Parquet 视图，也可直接用 `datasets.load_dataset(...)` 读取，无需手动解压。Hugging Face also exposes an auto-generated Parquet view, so `datasets.load_dataset(...)` works out of the box.
 
 > 💡 Dataset Viewer 与 `datasets.load_dataset("youngfish42/PaperVault")` 默认展示/加载的都是 `papers` 子集（即 `cache/cache.jsonl.gz`）。如需查看回填进度，请在 Viewer 顶部下拉框切换到 `abstract_backfill_progress`，或调用 `load_dataset("youngfish42/PaperVault", name="abstract_backfill_progress")`。The Dataset Viewer and `datasets.load_dataset("youngfish42/PaperVault")` both default to the `papers` subset (`cache/cache.jsonl.gz`). To inspect backfill progress, switch the Viewer's subset dropdown to `abstract_backfill_progress` or call `load_dataset("youngfish42/PaperVault", name="abstract_backfill_progress")`.
-<!-- dataset-card:hf-viewer-end -->
 
 ### 📐 字段 Schema
 
@@ -346,7 +343,6 @@ Hugging Face 会自动为 `cache.jsonl.gz` 生成 Parquet 视图，也可直接�
 
 ---
 
-<!-- dataset-card:hf-download-start -->
 ## ⬇️ 获取方式 · How to download
 
 下面四种方式任选其一即可，**无需克隆 GitHub 仓库**。Pick any one of the four options below — **no GitHub clone is required**.
@@ -397,11 +393,9 @@ ms-hub download youngfish42/PaperVault cache/cache.jsonl.gz \
 ```
 
 > 💡 文件压缩后约 120 MB（会随数据持续增长），解压后是 GB 级 JSONL 流，请按行流式读取，不要整体载入内存。The file is ~120 MB compressed (and growing) and decompresses to a multi-GB JSONL stream. Stream it line-by-line rather than loading the whole thing into memory.
-<!-- dataset-card:hf-download-end -->
 
 ---
 
-<!-- dataset-card:hf-cadence-start -->
 ## 🔁 更新节奏 · Update cadence
 
 三个 GitHub Actions 工作流负责重建并推送到本 Hub 仓库，另一个工作流每日将发布内容镜像到 ModelScope / Three GitHub Actions workflows rebuild and push this Hub repo, while a fourth mirrors the published content to ModelScope every day：
@@ -414,7 +408,6 @@ ms-hub download youngfish42/PaperVault cache/cache.jsonl.gz \
 | `sync_modelscope` | 每天 + 手动触发 · Daily + `workflow_dispatch` | 将 README、主缓存、可选仓库配置与四张统计图镜像到 ModelScope；支持 dry-run · Mirrors the README, main cache, optional repository configuration and four charts to ModelScope, with dry-run support |
 
 每次推送到 Hugging Face 时都使用 `parent_commit` 乐观锁机制，避免并发覆盖；ModelScope 镜像从固定 HF 提交下载，并通过大小与 SHA-256 跳过未变化文件及验证上传结果。Each Hugging Face push uses the `parent_commit` optimistic-lock mechanism to avoid silently overwriting concurrent updates. The ModelScope mirror downloads a pinned HF revision and uses file size and SHA-256 to skip unchanged files and verify uploads.
-<!-- dataset-card:hf-cadence-end -->
 
 ---
 

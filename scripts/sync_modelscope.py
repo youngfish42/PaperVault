@@ -16,21 +16,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Optional, Sequence
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from scripts.sync_hf_readme import (  # noqa: E402
-    DATASET_CARD_CADENCE_END,
-    DATASET_CARD_CADENCE_START,
-    DATASET_CARD_DOWNLOAD_END,
-    DATASET_CARD_DOWNLOAD_START,
-    DATASET_CARD_METADATA_END,
-    DATASET_CARD_VIEWER_END,
-    DATASET_CARD_VIEWER_START,
-    _replace_marked_block,
-)
-
 CACHE_PATH = "cache/cache.jsonl.gz"
 README_PATH = "README.md"
 GITATTRIBUTES_PATH = ".gitattributes"
@@ -111,21 +96,39 @@ def _strip_dataset_frontmatter(content: str) -> str:
     return content[end + 5 :]
 
 
+def _replace_section(content: str, *, start: str, end: str, replacement: str) -> str:
+    start_idx = content.find(start)
+    end_idx = content.find(end, start_idx + len(start)) if start_idx != -1 else -1
+    if start_idx == -1 or end_idx == -1:
+        raise RuntimeError(f"HF README section not found: {start} -> {end}")
+    return content[:start_idx] + replacement + content[end_idx:]
+
+
 def render_modelscope_readme(content: str) -> str:
     content = _strip_dataset_frontmatter(content)
-    content = content.replace(DATASET_CARD_METADATA_END, "")
-    replacements = (
-        (DATASET_CARD_VIEWER_START, DATASET_CARD_VIEWER_END, MODELSCOPE_VIEWER_NOTE),
-        (DATASET_CARD_DOWNLOAD_START, DATASET_CARD_DOWNLOAD_END, MODELSCOPE_DOWNLOAD),
-        (DATASET_CARD_CADENCE_START, DATASET_CARD_CADENCE_END, MODELSCOPE_CADENCE),
+    content = "\n".join(
+        line
+        for line in content.splitlines()
+        if not line.startswith("| `cache/abstract_backfill_progress.jsonl.gz`")
     )
-    for start_marker, end_marker, replacement in replacements:
-        content = _replace_marked_block(
-            content,
-            start_marker=start_marker,
-            end_marker=end_marker,
-            content=replacement,
-        )
+    content = _replace_section(
+        content,
+        start="Hugging Face 会自动为",
+        end="### 📐 字段 Schema",
+        replacement=MODELSCOPE_VIEWER_NOTE + "\n\n",
+    )
+    content = _replace_section(
+        content,
+        start="## ⬇️ 获取方式 · How to download",
+        end="## 🔁 更新节奏 · Update cadence",
+        replacement=MODELSCOPE_DOWNLOAD + "\n\n---\n\n",
+    )
+    content = _replace_section(
+        content,
+        start="## 🔁 更新节奏 · Update cadence",
+        end="## 🌐 线上服务 · Live Service",
+        replacement=MODELSCOPE_CADENCE + "\n\n---\n\n",
+    )
     return content.lstrip()
 
 

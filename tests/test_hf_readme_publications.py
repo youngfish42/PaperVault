@@ -87,6 +87,11 @@ def test_render_readme_includes_geo_publication_catalog(tmp_path):
     assert "abstract_backfill_progress" in rendered
     assert "Dataset Viewer" in rendered
     assert "huggingface-cli download youngfish42/PaperVault" in rendered
+    assert "dataset-card:" not in rendered
+    assert (
+        "| `cache/cache.jsonl.gz` | `papers`（默认 / default） | gzip-compressed JSON Lines (UTF-8) | 每行一篇论文 · One paper per line; one JSON object per line |\n"
+        "| `cache/abstract_backfill_progress.jsonl.gz`"
+    ) in rendered
 
 
 def test_render_readme_requires_publication_catalog_markers(tmp_path):

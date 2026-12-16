@@ -55,13 +55,6 @@ RECENT_UPDATE_START = "<!-- hf-recent-update-start -->"
 RECENT_UPDATE_END = "<!-- hf-recent-update-end -->"
 PUBLICATION_CATALOG_START = "<!-- hf-publication-catalog-start -->"
 PUBLICATION_CATALOG_END = "<!-- hf-publication-catalog-end -->"
-DATASET_CARD_METADATA_END = "<!-- dataset-card:hf-metadata-end -->"
-DATASET_CARD_VIEWER_START = "<!-- dataset-card:hf-viewer-start -->"
-DATASET_CARD_VIEWER_END = "<!-- dataset-card:hf-viewer-end -->"
-DATASET_CARD_DOWNLOAD_START = "<!-- dataset-card:hf-download-start -->"
-DATASET_CARD_DOWNLOAD_END = "<!-- dataset-card:hf-download-end -->"
-DATASET_CARD_CADENCE_START = "<!-- dataset-card:hf-cadence-start -->"
-DATASET_CARD_CADENCE_END = "<!-- dataset-card:hf-cadence-end -->"
 HF_README_PATH_IN_REPO = "README.md"
 
 # Statistics SVGs that the HF README references via relative ``pics/stats/*.svg``
