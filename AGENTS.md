@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-PaperVault is a fully-automated web service that collects, curates and searches AI / ML research-paper **metadata** from top-tier academic conferences and journals. It aggregates ACL Anthology, OpenReview, CVF Open Access, NeurIPS Proceedings, DBLP and other sources into a single, continuously-updated corpus and exposes it both as a downloadable dataset (on Hugging Face) and as a ready-to-use search website. The exact, machine-rendered coverage and corpus scale live in `README.md` (the `<!-- recent-update-* -->` / `<!-- stats-* -->` blocks rebuilt by `maintain.py`); do **not** hard-code these numbers in this document.
+PaperVault is a fully-automated web service that collects, curates and searches AI / ML research-paper **metadata** from top-tier academic conferences and journals. It aggregates ACL Anthology, OpenReview, CVF Open Access, NeurIPS Proceedings, DBLP and other sources into a single, continuously-updated corpus and exposes it as a downloadable dataset on Hugging Face, a daily ModelScope mirror, and a ready-to-use search website. The exact, machine-rendered coverage and corpus scale live in `README.md` (the `<!-- recent-update-* -->` / `<!-- stats-* -->` blocks rebuilt by `maintain.py`); do **not** hard-code these numbers in this document.
 
 The backend has been refactored into a dedicated **`papervault/` Python package** built around a Flask application factory (`papervault.create_app`) and a versioned **`/api/v1/*`** REST surface. The legacy unversioned endpoints (`/api/search`, `/api/get_guess_you_like`) have been removed; the design notes for this refactor live in `docs/refactor-plan.md`.
 
@@ -17,7 +17,7 @@ This project was originally forked from [MLNLP-World/AI-Paper-Collector](https:/
 | **UI Framework** | Element Plus 2.14 (auto-imported via `unplugin-vue-components`), `@vueuse/core` |
 | **HTTP Client** | Axios 1.x |
 | **Data Collection** | BeautifulSoup4, Requests, PyYAML, tqdm, thefuzz / python-Levenshtein, pdfminer.six (last-resort PDF abstract extraction, lazily imported) |
-| **Data Artifacts** | huggingface_hub (dataset upload with `parent_commit` optimistic locking) |
+| **Data Artifacts** | huggingface_hub (authoritative dataset upload with `parent_commit` optimistic locking); modelscope-hub in the isolated daily mirror workflow (README/main cache/config/charts from a pinned HF revision) |
 | **AI Features** | Multi-provider LLM catalog (OpenAI, DeepSeek, Anthropic Claude, Qwen/DashScope, GLM, StepFun, custom) for keyword suggestion (`POST /api/v1/suggest`) and LLM-driven result re-ranking (`POST /api/v1/ai/rerank`). Wire formats: `openai-compatible` (via `openai` SDK) and `anthropic` (via `anthropic` SDK). Presets exposed through `GET /api/v1/ai/providers`; per-request overrides for provider / base_url / model / api_key. `tiktoken` for token counting |
 | **Stats / Visualization** | numpy, matplotlib, wordcloud |
 | **Build Tool** | Vite 8 with `vite-plugin-compression2` (gzip), `unplugin-auto-import`, `unplugin-vue-components` (auto-generated `auto-imports.d.ts` / `components.d.ts`) |
@@ -188,7 +188,7 @@ PaperVault/
 │   ├── execution_guide.md
 │   ├── source_analysis.md
 │   ├── abstract_backfill_progress.md
-│   ├── HF_README.md              # Template rendered + pushed by `scripts/sync_hf_readme.py` as the Hugging Face dataset root README
+│   ├── HF_README.md              # Dataset card rendered + pushed by `scripts/sync_hf_readme.py` to Hugging Face, then mirrored to ModelScope with the main cache and charts
 │   └── stats.html                # Generated stats page
 ├── web-vue/                      # Vue 3 frontend application
 │   ├── package.json              # Scripts: `dev`, `build` (= type-check + build-only), `type-check`, `lint`, `lint:check`, `preview`

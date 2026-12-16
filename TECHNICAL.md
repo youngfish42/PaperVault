@@ -6,7 +6,7 @@ PaperVault 采用**前后端分离**架构：
 
 - **后端**：Python Flask 3.x，基于 `papervault.create_app` **应用工厂** 装配；通过 `/api/v1/*` 蓝图对外暴露 RESTful 接口（Pydantic v2 校验 + 统一错误信封 + request-id 日志）。启动时将本地 JSONL.gz 缓存物化为 SQLite/FTS5 搜索库，运行期通过只读连接检索，不再把完整语料常驻 Python 内存。
 - **前端**：Vue 3.5 + Vite 8 + TypeScript 5 构建的单页应用（SPA），提供「智能搜索」与「高级搜索」两条路由，打包后输出为静态文件，由 Flask 直接托管。检索表达式遵循 **Web of Science 风格的 DSL**（详见 §3.4）。
-- **数据层**：`cache/cache.jsonl.gz` 是权威论文目录缓存（JSON Lines + gzip），**权威副本托管于 Hugging Face Dataset**（由 `PAPERVAULT_HF_REPO_ID` 指定），本地副本由 `data_artifacts.ensure_cache_local()` 在每个入口启动时同步拉取，并通过 `parent_commit` 乐观锁回写。Web 服务从它派生 `cache/papers.sqlite3`；SQLite 文件可随时重建，既不上传 HF 也不提交 Git。`conf/*.json` 定义需要采集的会议列表。
+- **数据层**：`cache/cache.jsonl.gz` 是权威论文目录缓存（JSON Lines + gzip），**权威副本托管于 Hugging Face Dataset**（由 `PAPERVAULT_HF_REPO_ID` 指定），本地副本由 `data_artifacts.ensure_cache_local()` 在每个入口启动时同步拉取，并通过 `parent_commit` 乐观锁回写。发布内容每天 03:37 UTC 由 `sync_modelscope.yml` 镜像到 [ModelScope Dataset](https://www.modelscope.cn/datasets/youngfish42/PaperVault)；项目运行时的权威读写仍只面向 HF。Web 服务从权威缓存派生 `cache/papers.sqlite3`；SQLite 文件可随时重建，既不上传 HF 也不提交 Git。`conf/*.json` 定义需要采集的会议列表。
 
 ```
 conf/*.json  ──►  collector.py  ──►  cache/cache.jsonl.gz
@@ -48,6 +48,7 @@ conf/*.json  ──►  collector.py  ──►  cache/cache.jsonl.gz
 | `collector.py` | 多源论文采集器 |
 | `maintain.py` | README 会议列表自动更新工具 |
 | `data_artifacts.py` | 同步 `cache/cache.jsonl.gz` 至 Hugging Face Dataset（含 `parent_commit` 乐观锁与重试） |
+| `scripts/sync_modelscope.py` | 从固定 HF 提交将 README、主缓存、可选 `.gitattributes` 与四张统计图增量镜像到 ModelScope，并回读验证 |
 
 ### 2.2 API 接口（v1）
 
@@ -269,6 +270,8 @@ cache_conf = [name for name in cache_res.keys()]
 | `HF_TOKEN` | Hugging Face 写入 token，用于上传数据产物 |
 | `PAPERVAULT_HF_REPO_ID` | Hugging Face Dataset 仓库 ID，如 `youngfish42/PaperVault`；未设置时跳过上传 |
 | `PAPERVAULT_HF_REPO_TYPE` | Hugging Face 仓库类型，默认 `dataset` |
+| `MODELSCOPE_API_TOKEN` | ModelScope 写入专用 SDK token；通过 GitHub repository secret 提供给每日镜像工作流 |
+| `MODELSCOPE_REPO_ID` | ModelScope 目标数据集 ID，默认 `youngfish42/PaperVault` |
 
 ### 6.2 生产构建流程
 
@@ -288,7 +291,7 @@ docker build -t papervault .
 docker run --rm -p 5001:5001 --env-file .env papervault
 ```
 
-### 6.3 缓存存储（Hugging Face，已替代 Git LFS）
+### 6.3 缓存存储与发布镜像（Hugging Face / ModelScope）
 
 自迁移完成后，`cache/cache.jsonl.gz` 不再由 Git 或 Git LFS 跟踪，请勿尝试 `git lfs pull`。本地副本由 `data_artifacts.ensure_cache_local()` 自动从 Hugging Face Dataset 拉取，回写时使用 `parent_commit` 乐观锁；并发写入冲突会自动重新基线并重试（受 `PAPERVAULT_HF_UPLOAD_MAX_ATTEMPTS` / `PAPERVAULT_HF_UPLOAD_RETRY_BACKOFF` 控制）。
 
@@ -303,9 +306,11 @@ export PAPERVAULT_HF_REPO_ID=<your-namespace>/<dataset-repo>
 
 详细机制与一次性迁移步骤见 `AGENTS.md` 的 "Cache Storage (Hugging Face)" 与 "One-time migration from Git LFS" 章节。
 
+ModelScope 发布镜像由 `scripts/sync_modelscope.py` 和 `sync_modelscope.yml` 实现，每天 03:37 UTC 运行，也支持手动 dry-run。每次运行先固定 HF `main` 的提交 SHA，只下载 README、主缓存、可选 `.gitattributes` 和四张 README 统计图；随后按远端大小与 SHA-256 跳过未变化文件，上传后回读 `master` 分支验证。镜像不会删除 ModelScope 上的其他文件，也不会同步摘要/PWC 进度或 Wayback 检查点。该流程只需要具有写入权限的 `MODELSCOPE_API_TOKEN`，不依赖 `whoami()`。
+
 ### 6.4 工作流并发控制
 
-四个自动维护工作流分别使用独立的 concurrency group（`papervault-discover`、`papervault-collect`、`papervault-backfill`、`papervault-readme`），避免长时间 backfill 导致其他工作流在排队时被取消。Collect、Backfill 和 README 重建还必须通过 `scripts/maintenance_lock.py` 获得同一个 Git-ref HF 写锁；等待锁在独立 job 中执行，主处理 job 保留 330 分钟上限，释放 job 使用 lease 防止误删新锁，12 小时陈旧锁可被回收。Discovery 不写 HF，无需该锁。Git 推送通过共享工具先 rebase 再重试，HF 的 `parent_commit` 乐观锁作为额外防线。
+四个 HF 自动维护工作流分别使用独立的 concurrency group（`papervault-discover`、`papervault-collect`、`papervault-backfill`、`papervault-readme`），避免长时间 backfill 导致其他工作流在排队时被取消。Collect、Backfill 和 README 重建还必须通过 `scripts/maintenance_lock.py` 获得同一个 Git-ref HF 写锁；等待锁在独立 job 中执行，主处理 job 保留 330 分钟上限，释放 job 使用 lease 防止误删新锁，12 小时陈旧锁可被回收。Discovery 不写 HF，无需该锁。ModelScope 镜像使用独立的 `papervault-modelscope-sync` 分组，只读取固定 HF 版本，因此无需加入 HF 写锁。Git 推送通过共享工具先 rebase 再重试，HF 的 `parent_commit` 乐观锁作为额外防线。
 
 ---
 
@@ -315,3 +320,4 @@ export PAPERVAULT_HF_REPO_ID=<your-namespace>/<dataset-repo>
 |--------|----------|------|
 | `discover_and_update.yml` | 每日定时 / 手动触发 | 自动发现新会议配置并直接提交到 `main`，随后显式派发收集 |
 | `update_readme.yml` | 手动触发 | 运行 `maintain.py` 或 `maintain.py force`，更新 README 会议列表并直接提交产物 |
+| `sync_modelscope.yml` | 每天 03:37 UTC / 手动 dry-run | 将 README、主缓存、可选仓库配置和四张统计图从固定 HF 提交镜像到 ModelScope，并验证远端大小与 SHA-256 |

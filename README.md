@@ -7,6 +7,9 @@
 <p align="center">
   🌐 线上访问：<a href="https://papervault.top"><strong>papervault.top</strong></a>
 </p>
+<p align="center">
+  📦 数据集：<a href="https://huggingface.co/datasets/youngfish42/PaperVault"><strong>Hugging Face</strong></a> · <a href="https://www.modelscope.cn/datasets/youngfish42/PaperVault"><strong>ModelScope</strong></a>
+</p>
 
 <p align="center">
   <a href="https://papervault.top"><img src="./pics/screenshot/web.jpg" alt="PaperVault Web 检索界面" width="850" /></a>
@@ -38,9 +41,9 @@ PaperVault 把分散在 ACL Anthology、OpenReview、CVF Open Access、NeurIPS P
 - 最新数据规模与收录范围详见下文「[数据统计](#bar_chart-数据统计)」与「[收录会议范围](#open_book-收录会议范围)」。
 
 ### 元数据库获取方法
-- 数据以 gzip 压缩的 JSON Lines 形式持续发布于 Hugging Face Dataset：[`youngfish42/PaperVault`](https://huggingface.co/datasets/youngfish42/PaperVault)。
-- 仅消费数据：可通过 `huggingface-cli` 下载 `cache/cache.jsonl.gz`，或直接使用 Hugging Face 自动生成的 Parquet 视图按需读取，不必克隆本仓库。
-- 在本项目内使用：所有入口脚本启动时会自动从 Hugging Face 拉取最新缓存并写回，开发者只需配置 `HF_TOKEN` 与 `PAPERVAULT_HF_REPO_ID` 两个环境变量即可。
+- 数据以 gzip 压缩的 JSON Lines 形式持续发布于 Hugging Face Dataset：[`youngfish42/PaperVault`](https://huggingface.co/datasets/youngfish42/PaperVault)，并每日镜像到 [ModelScope 数据集](https://www.modelscope.cn/datasets/youngfish42/PaperVault)。
+- 仅消费数据：可通过 `huggingface-cli` 或 `ms-hub` 下载 `cache/cache.jsonl.gz`，也可以直接使用 Hugging Face 自动生成的 Parquet 视图按需读取，不必克隆本仓库。
+- 在本项目内使用：所有入口脚本启动时会自动从 Hugging Face 拉取最新缓存并写回，开发者只需配置 `HF_TOKEN` 与 `PAPERVAULT_HF_REPO_ID` 两个环境变量即可；ModelScope 仅作为发布镜像，不参与项目运行时的数据读写。
 - 详细命令、代码示例与离线模式请见下文「[数据集获取](#inbox_tray-数据集获取)」章节。
 
 ### 检索服务概要
@@ -84,11 +87,13 @@ PaperVault 把分散在 ACL Anthology、OpenReview、CVF Open Access、NeurIPS P
 
 ## :inbox_tray: 数据集获取
 
-本项目的核心数据产物 `cache/cache.jsonl.gz`（论文的标题、作者、摘要、链接、代码仓库等元数据）作为伴生数据集发布在 Hugging Face：
+本项目的核心数据产物 `cache/cache.jsonl.gz`（论文的标题、作者、摘要、链接、代码仓库等元数据）作为伴生数据集发布在 Hugging Face，并每日同步到 ModelScope：
 
-> 📦 **Hugging Face Dataset：[`youngfish42/PaperVault`](https://huggingface.co/datasets/youngfish42/PaperVault)**
+> 📦 **Hugging Face Dataset（权威源）：[`youngfish42/PaperVault`](https://huggingface.co/datasets/youngfish42/PaperVault)**
 >
-> 仓库以 gzip 压缩的 JSON Lines (`cache/cache.jsonl.gz`) 形式发布；Hugging Face 会自动为该数据集生成 Parquet 视图，可直接通过其 Datasets / Parquet API 消费。
+> 📦 **ModelScope Dataset（每日镜像）：[`youngfish42/PaperVault`](https://www.modelscope.cn/datasets/youngfish42/PaperVault)**
+>
+> 两个平台均以 gzip 压缩的 JSON Lines (`cache/cache.jsonl.gz`) 形式提供主缓存，并包含 README、仓库配置与统计图。Hugging Face 还会自动生成 Parquet 视图，可直接通过其 Datasets / Parquet API 消费。镜像工作流每天运行。
 
 ### 方式 1：仅下载数据集（推荐入门）
 
@@ -99,6 +104,15 @@ pip install huggingface_hub
 
 huggingface-cli download youngfish42/PaperVault \
     cache/cache.jsonl.gz --repo-type dataset --local-dir .
+```
+
+也可以从 ModelScope 镜像下载同一文件：
+
+```bash
+pip install modelscope-hub
+
+ms-hub download youngfish42/PaperVault cache/cache.jsonl.gz \
+    --repo-type dataset --local-dir .
 ```
 
 读取示例：
