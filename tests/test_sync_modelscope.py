@@ -9,9 +9,17 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+import yaml
 
 from scripts import sync_hf_readme as hf
 from scripts import sync_modelscope as sync
+
+EXPECTED_MODELSCOPE_TASKS = [
+    "text-retrieval",
+    "text-classification",
+    "text-generation",
+    "feature-extraction",
+]
 
 
 def _write_snapshot(root: Path) -> None:
@@ -23,6 +31,7 @@ def _write_snapshot(root: Path) -> None:
         handle.write(json.dumps({"paper_name": "one"}) + "\n")
         handle.write(json.dumps({"paper_name": "two"}) + "\n")
     (root / sync.GITATTRIBUTES_PATH).write_text("*.gz filter=lfs\n", encoding="utf-8")
+    (root / sync.LOADER_PATH).write_text(sync.MODELSCOPE_LOADER, encoding="utf-8")
     for relative_path in sync.CHART_PATHS:
         path = root / relative_path
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -37,6 +46,12 @@ def _write_snapshot(root: Path) -> None:
         path = root / relative_path
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("exclude me", encoding="utf-8")
+
+
+def _modelscope_metadata(rendered: str) -> dict:
+    parts = rendered.split("---", 2)
+    assert parts[0] == ""
+    return yaml.safe_load(parts[1])
 
 
 def _local_file(tmp_path: Path, relative: str, content: bytes) -> sync.LocalFile:
@@ -99,6 +114,7 @@ def test_download_uses_pinned_revision_and_exact_allowlist(tmp_path, monkeypatch
         "cache/cache.jsonl.gz",
         ".gitattributes",
         *sync.CHART_PATHS,
+        sync.LOADER_PATH,
     }
     assert not any("progress" in path for path in snapshot["allow_patterns"])
 
@@ -136,7 +152,11 @@ def test_render_modelscope_readme_uses_platform_specific_content():
         hf.HF_README_TEMPLATE.read_text(encoding="utf-8")
     )
 
-    assert rendered.startswith("# PaperVault Dataset")
+    assert rendered.split("---", 2)[2].lstrip().startswith("# PaperVault Dataset")
+    assert _modelscope_metadata(rendered) == {
+        "tasks": EXPECTED_MODELSCOPE_TASKS,
+        "license": "GPL-3.0",
+    }
     assert "task_categories:" not in rendered
     assert "abstract_backfill_progress" not in rendered
     assert "Dataset Viewer 与" not in rendered
@@ -146,6 +166,11 @@ def test_render_modelscope_readme_uses_platform_specific_content():
     assert "Hugging Face 是权威数据源" in rendered
     assert "收录刊物清单 · Publication Catalog" in rendered
     assert "dataset-card:hf-" not in rendered
+
+
+def test_modelscope_loader_is_nonempty_valid_python():
+    assert sync.MODELSCOPE_LOADER.strip()
+    compile(sync.MODELSCOPE_LOADER, sync.LOADER_PATH, "exec")
 
 
 def test_render_modelscope_readme_accepts_legacy_hf_card():
@@ -178,7 +203,8 @@ Hugging Face 会自动为 `cache.jsonl.gz` 生成 Parquet 视图。
 
     rendered = sync.render_modelscope_readme(legacy)
 
-    assert rendered.startswith("# PaperVault Dataset")
+    assert rendered.split("---", 2)[2].lstrip().startswith("# PaperVault Dataset")
+    assert _modelscope_metadata(rendered)["license"] == "GPL-3.0"
     assert "abstract_backfill_progress" not in rendered
     assert "datasets.load_dataset" not in rendered
     assert "旧版 HF 下载说明" not in rendered
@@ -380,7 +406,10 @@ def test_main_uploads_changes_and_verifies_remote(tmp_path, monkeypatch, capsys)
     assert logging.getLogger("modelscope_hub").level == logging.CRITICAL
     staged_readme = (tmp_path / "staging" / "README.md").read_text(encoding="utf-8")
     assert "task_categories:" not in staged_readme
+    assert _modelscope_metadata(staged_readme)["tasks"] == EXPECTED_MODELSCOPE_TASKS
+    assert _modelscope_metadata(staged_readme)["license"] == "GPL-3.0"
     assert "ms-hub download" in staged_readme
+    assert (tmp_path / "staging" / sync.LOADER_PATH).read_text(encoding="utf-8") == sync.MODELSCOPE_LOADER
 
 
 def test_main_write_only_token_does_not_require_whoami(tmp_path, monkeypatch):
