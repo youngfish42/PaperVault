@@ -10,12 +10,15 @@ from types import SimpleNamespace
 
 import pytest
 
+from scripts import sync_hf_readme as hf
 from scripts import sync_modelscope as sync
 
 
 def _write_snapshot(root: Path) -> None:
     (root / "cache").mkdir(parents=True, exist_ok=True)
-    (root / sync.README_PATH).write_text("# PaperVault\n", encoding="utf-8")
+    (root / sync.README_PATH).write_text(
+        hf.HF_README_TEMPLATE.read_text(encoding="utf-8"), encoding="utf-8"
+    )
     with gzip.open(root / sync.CACHE_PATH, "wt", encoding="utf-8") as handle:
         handle.write(json.dumps({"paper_name": "one"}) + "\n")
         handle.write(json.dumps({"paper_name": "two"}) + "\n")
@@ -126,6 +129,23 @@ def test_collect_local_files_requires_every_readme_chart(tmp_path, relative_path
 
     with pytest.raises(RuntimeError, match="required HF file is missing"):
         sync.collect_local_files(tmp_path)
+
+
+def test_render_modelscope_readme_uses_platform_specific_content():
+    rendered = sync.render_modelscope_readme(
+        hf.HF_README_TEMPLATE.read_text(encoding="utf-8")
+    )
+
+    assert rendered.startswith("# PaperVault Dataset")
+    assert "task_categories:" not in rendered
+    assert "abstract_backfill_progress" not in rendered
+    assert "Dataset Viewer 与" not in rendered
+    assert "datasets.load_dataset" not in rendered
+    assert "ms-hub download youngfish42/PaperVault cache/cache.jsonl.gz" in rendered
+    assert "from modelscope_hub import HubApi" in rendered
+    assert "Hugging Face 是权威数据源" in rendered
+    assert "收录刊物清单 · Publication Catalog" in rendered
+    assert "dataset-card:hf-" not in rendered
 
 
 @pytest.mark.parametrize("relative_path", [sync.README_PATH, sync.CACHE_PATH])
@@ -319,6 +339,9 @@ def test_main_uploads_changes_and_verifies_remote(tmp_path, monkeypatch, capsys)
     assert set(api.remote) == set(sync.MIRROR_PATHS)
     assert "upload and remote verification completed" in capsys.readouterr().out
     assert logging.getLogger("modelscope_hub").level == logging.CRITICAL
+    staged_readme = (tmp_path / "staging" / "README.md").read_text(encoding="utf-8")
+    assert "task_categories:" not in staged_readme
+    assert "ms-hub download" in staged_readme
 
 
 def test_main_write_only_token_does_not_require_whoami(tmp_path, monkeypatch):
@@ -355,7 +378,14 @@ def test_main_dry_run_never_uploads(tmp_path, monkeypatch, capsys):
 def test_main_noop_does_not_create_empty_commit(tmp_path, monkeypatch, capsys):
     source = tmp_path / "source"
     _write_snapshot(source)
-    local_files, _ = sync.collect_local_files(source)
+    expected = tmp_path / "expected"
+    shutil.copytree(source, expected)
+    readme_path = expected / "README.md"
+    readme_path.write_text(
+        sync.render_modelscope_readme(readme_path.read_text(encoding="utf-8")),
+        encoding="utf-8",
+    )
+    local_files, _ = sync.collect_local_files(expected)
     api = FakeModelScopeApi({item.path: _remote(item) for item in local_files})
     _install_fake_modelscope(monkeypatch, api)
     _mock_hf_download(monkeypatch, source)

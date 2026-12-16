@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Dict, Iterable, Optional, Tuple
+from urllib.parse import quote, urlencode
 
 from .papers import ConferenceStats
 
@@ -63,6 +64,13 @@ def category_maps() -> Tuple[Dict[str, list], Dict[str, list]]:
     zh = {category["zh"]: list(category["series"]) for category in categories}
     en = {category["en"]: list(category["series"]) for category in categories}
     return zh, en
+
+
+def publication_search_url(name: str, *, base_url: str = "") -> str:
+    value = f'"{name}"' if any(char.isspace() for char in name) else name
+    return base_url.rstrip("/") + "/#/advanced?" + urlencode(
+        {"q": f"SO={value}", "run": "1"}, quote_via=quote
+    )
 
 
 def publication_metadata(name: str) -> PublicationMetadata:

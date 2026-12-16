@@ -21,7 +21,7 @@ import sys
 import time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Any, Dict, Iterable, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -39,11 +39,29 @@ from data_artifacts import (  # noqa: E402
     ensure_cache_local,
     upload_to_huggingface,
 )
+from papervault.services.papers import ConferenceStats  # noqa: E402
+from papervault.services.publication_catalog import (  # noqa: E402
+    OTHER_CATEGORY_EN,
+    OTHER_CATEGORY_ZH,
+    PublicationInfo,
+    category_maps,
+    publication_list,
+    publication_search_url,
+)
 
 
 HF_README_TEMPLATE = ROOT / "docs" / "HF_README.md"
 RECENT_UPDATE_START = "<!-- hf-recent-update-start -->"
 RECENT_UPDATE_END = "<!-- hf-recent-update-end -->"
+PUBLICATION_CATALOG_START = "<!-- hf-publication-catalog-start -->"
+PUBLICATION_CATALOG_END = "<!-- hf-publication-catalog-end -->"
+DATASET_CARD_METADATA_END = "<!-- dataset-card:hf-metadata-end -->"
+DATASET_CARD_VIEWER_START = "<!-- dataset-card:hf-viewer-start -->"
+DATASET_CARD_VIEWER_END = "<!-- dataset-card:hf-viewer-end -->"
+DATASET_CARD_DOWNLOAD_START = "<!-- dataset-card:hf-download-start -->"
+DATASET_CARD_DOWNLOAD_END = "<!-- dataset-card:hf-download-end -->"
+DATASET_CARD_CADENCE_START = "<!-- dataset-card:hf-cadence-start -->"
+DATASET_CARD_CADENCE_END = "<!-- dataset-card:hf-cadence-end -->"
 HF_README_PATH_IN_REPO = "README.md"
 
 # Statistics SVGs that the HF README references via relative ``pics/stats/*.svg``
@@ -59,36 +77,20 @@ HF_README_CHARTS = (
 )
 
 
-def _compute_stats(cache_path: Path) -> Dict[str, int]:
-    """Compute the headline numbers shown in the HF README banner.
-
-    The on-disk format is a JSON-Lines file (gzipped) where each line is one
-    paper record carrying a ``conf`` field such as ``"NeurIPS2024"``. We
-    deliberately mirror the counting rules used by ``maintain.compute_stats``
-    so the HF banner stays consistent with the GitHub README:
-
-    * ``total``           - one per non-empty line that parses as JSON.
-    * ``with_abstract``   - ``paper_abstract`` is a non-empty string.
-    * ``with_code``       - ``paper_code`` is non-empty AND not the ``"#"``
-                            placeholder that the collector writes when no
-                            code link was discovered.
-    * ``conf_series``     - number of distinct venue series, computed by
-                            stripping the trailing 4-digit year from each
-                            distinct ``conf`` value (so ``ACL2023`` and
-                            ``ACL2024`` collapse into the single ``ACL``
-                            series). Falls back to the raw key when the
-                            regex does not match.
-    """
+def _compute_stats(cache_path: Path) -> Dict[str, Any]:
+    """Compute headline and per-publication statistics in one cache scan."""
     total = 0
     with_abstract = 0
     with_code = 0
-    conf_keys: set = set()
+    grouped: Dict[str, Dict[str, int]] = {}
+    code_counts: Dict[str, int] = {}
     if not cache_path.exists():
         return {
             "total": 0,
             "with_abstract": 0,
             "with_code": 0,
             "conf_series": 0,
+            "publications": [],
         }
     with gzip.open(cache_path, "rt", encoding="utf-8") as handle:
         for line in handle:
@@ -103,23 +105,36 @@ def _compute_stats(cache_path: Path) -> Dict[str, int]:
             if (record.get("paper_abstract") or "").strip():
                 with_abstract += 1
             code_link = str(record.get("paper_code") or "").strip()
-            if code_link and code_link != "#":
+            has_code = bool(code_link and code_link != "#")
+            if has_code:
                 with_code += 1
             conf = (record.get("conf") or "").strip()
-            if conf:
-                conf_keys.add(conf)
+            if not conf:
+                continue
+            match = re.fullmatch(r"([A-Za-z]+)(\d{4})", conf)
+            name = match.group(1).upper() if match else conf
+            year = match.group(2) if match else "Unknown"
+            grouped.setdefault(name, {})
+            grouped[name][year] = grouped[name].get(year, 0) + 1
+            if has_code:
+                code_counts[name] = code_counts.get(name, 0) + 1
 
-    series: set = set()
-    series_re = re.compile(r"^([A-Za-z]+)\d{4}$")
-    for key in conf_keys:
-        match = series_re.match(key)
-        series.add(match.group(1).upper() if match else key)
-
+    conference_stats = [
+        ConferenceStats(
+            name=name,
+            total=sum(years.values()),
+            years=years,
+            code_count=code_counts.get(name, 0),
+        )
+        for name, years in grouped.items()
+    ]
+    publications = publication_list(conference_stats)
     return {
         "total": total,
         "with_abstract": with_abstract,
         "with_code": with_code,
-        "conf_series": len(series),
+        "conf_series": len(publications),
+        "publications": publications,
     }
 
 
@@ -146,23 +161,101 @@ def _render_recent_update_block(stats: Dict[str, int]) -> str:
     return "\n".join(lines)
 
 
-def _render_readme(template_text: str, stats: Dict[str, int]) -> str:
-    start_idx = template_text.find(RECENT_UPDATE_START)
-    end_idx = template_text.find(RECENT_UPDATE_END)
+def _replace_marked_block(
+    template_text: str,
+    *,
+    start_marker: str,
+    end_marker: str,
+    content: str,
+) -> str:
+    start_idx = template_text.find(start_marker)
+    end_idx = template_text.find(end_marker)
     if start_idx == -1 or end_idx == -1 or end_idx < start_idx:
-        # Defensive fallback: if markers are missing the template was edited
-        # in a way we cannot safely patch; surface a clear error rather than
-        # silently shipping an outdated HF README.
         raise RuntimeError(
             f"HF README template at {HF_README_TEMPLATE} is missing the "
-            f"'{RECENT_UPDATE_START}' / '{RECENT_UPDATE_END}' markers; "
-            "cannot inject the recent-update block."
+            f"'{start_marker}' / '{end_marker}' markers."
         )
-    end_idx_after = end_idx + len(RECENT_UPDATE_END)
+    end_idx_after = end_idx + len(end_marker)
+    return template_text[:start_idx] + content + template_text[end_idx_after:]
+
+
+def _year_range(years: Dict[str, int]) -> str:
+    numeric_years = sorted(
+        int(year) for year in years if str(year).isdigit()
+    )
+    if not numeric_years:
+        return "—"
+    if numeric_years[0] == numeric_years[-1]:
+        return str(numeric_years[0])
+    return f"{numeric_years[0]}–{numeric_years[-1]}"
+
+
+def _table_text(value: str) -> str:
+    return " ".join(value.splitlines()).replace("|", "\\|")
+
+
+def _render_publication_row(item: PublicationInfo) -> str:
+    full_name = _table_text(item.full_name)
+    if item.homepage:
+        full_name = f"[{full_name}]({item.homepage})"
+    search_url = publication_search_url(
+        item.name, base_url="https://papervault.top"
+    )
     return (
-        template_text[:start_idx]
-        + _render_recent_update_block(stats)
-        + template_text[end_idx_after:]
+        f"| {full_name} | [`{_table_text(item.name)}`]({search_url}) "
+        f"| {item.paper_count:,} | {item.code_count:,} | {_year_range(item.years)} |"
+    )
+
+
+def _render_publication_catalog(publications: Iterable[PublicationInfo]) -> str:
+    items = list(publications)
+    by_name = {item.name: item for item in items}
+    assigned: set[str] = set()
+    lines = [PUBLICATION_CATALOG_START]
+
+    def append_category(category_zh: str, category_en: str, entries: list[PublicationInfo]) -> None:
+        if not entries:
+            return
+        lines.extend(
+            [
+                "",
+                "<details>",
+                f"<summary><b>{category_zh} · {category_en}</b> ({len(entries)} 个系列 / series)</summary>",
+                "",
+                "| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |",
+                "|---|---|---:|---:|---|",
+            ]
+        )
+        for item in sorted(entries, key=lambda entry: entry.name):
+            lines.append(_render_publication_row(item))
+        lines.extend(["", "</details>", ""])
+
+    category_maps_zh, category_maps_en = category_maps()
+    for (category_zh, names), (category_en, _) in zip(
+        category_maps_zh.items(), category_maps_en.items()
+    ):
+        entries = [by_name[name] for name in names if name in by_name]
+        assigned.update(item.name for item in entries)
+        append_category(category_zh, category_en, entries)
+
+    remaining = [item for item in items if item.name not in assigned]
+    append_category(OTHER_CATEGORY_ZH, OTHER_CATEGORY_EN, remaining)
+    lines.append(PUBLICATION_CATALOG_END)
+    return "\n".join(lines)
+
+
+def _render_readme(template_text: str, stats: Dict[str, Any]) -> str:
+    rendered = _replace_marked_block(
+        template_text,
+        start_marker=RECENT_UPDATE_START,
+        end_marker=RECENT_UPDATE_END,
+        content=_render_recent_update_block(stats),
+    )
+    return _replace_marked_block(
+        rendered,
+        start_marker=PUBLICATION_CATALOG_START,
+        end_marker=PUBLICATION_CATALOG_END,
+        content=_render_publication_catalog(stats.get("publications", [])),
     )
 
 

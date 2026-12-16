@@ -9,6 +9,7 @@ from papervault.services.publication_catalog import (
     OTHER_CATEGORY_ZH,
     _registry,
     publication_metadata,
+    publication_search_url,
 )
 
 
@@ -30,6 +31,13 @@ def test_registry_covers_every_configured_publication_series():
 
     assert configured
     assert configured <= registered
+
+
+def test_publication_search_url_matches_catalog_filters():
+    assert publication_search_url("ACL") == "/#/advanced?q=SO%3DACL&run=1"
+    assert publication_search_url(
+        "Workshop W00", base_url="https://papervault.top/"
+    ) == "https://papervault.top/#/advanced?q=SO%3D%22Workshop%20W00%22&run=1"
 
 
 def test_metadata_supports_named_and_unknown_series():

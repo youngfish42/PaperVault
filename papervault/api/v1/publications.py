@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from dataclasses import asdict
 from typing import List
-from urllib.parse import quote, urlencode
 from xml.sax.saxutils import escape
 
 from flask import Blueprint, Response, current_app, jsonify, render_template, request, url_for
@@ -13,6 +12,7 @@ from ...services.publication_catalog import (
     OTHER_CATEGORY_ZH,
     category_maps,
     publication_list,
+    publication_search_url,
 )
 
 bp = Blueprint("publications_v1", __name__)
@@ -26,10 +26,7 @@ def _items():
 
 
 def _search_url(name: str) -> str:
-    value = f'"{name}"' if any(char.isspace() for char in name) else name
-    return "/#/advanced?" + urlencode(
-        {"q": f"SO={value}", "run": "1"}, quote_via=quote
-    )
+    return publication_search_url(name)
 
 
 @bp.get("/publications")
