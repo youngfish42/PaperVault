@@ -306,7 +306,7 @@ export PAPERVAULT_HF_REPO_ID=<your-namespace>/<dataset-repo>
 
 详细机制与一次性迁移步骤见 `AGENTS.md` 的 "Cache Storage (Hugging Face)" 与 "One-time migration from Git LFS" 章节。
 
-ModelScope 发布镜像由 `scripts/sync_modelscope.py` 和 `sync_modelscope.yml` 实现，每天 03:37 UTC 运行，也支持手动 dry-run。每次运行先固定 HF `main` 的提交 SHA，只下载 README、主缓存、可选 `.gitattributes` 和四张 README 统计图；随后按远端大小与 SHA-256 跳过未变化文件，上传后回读 `master` 分支验证。README 在镜像阶段生成平台专属版本：HF 保留 YAML 元数据、Dataset Viewer、Parquet 和摘要进度说明，ModelScope 移除这些内容，改用 `ms-hub` / `modelscope_hub` 下载说明及每日镜像描述，两个平台共享统计与完整刊物目录。镜像不会删除 ModelScope 上的其他文件，也不会同步摘要/PWC 进度或 Wayback 检查点。该流程只需要具有写入权限的 `MODELSCOPE_API_TOKEN`，不依赖 `whoami()`。
+ModelScope 发布镜像由 `scripts/sync_modelscope.py` 和 `sync_modelscope.yml` 实现，每天 03:37 UTC 运行，也支持手动 dry-run。每次运行先固定 HF `main` 的提交 SHA，只下载 README、主缓存、可选 `.gitattributes` 和四张 README 统计图；随后按远端大小与 SHA-256 跳过未变化文件，上传后回读 `master` 分支验证。README 在镜像阶段生成平台专属版本：HF 保留 YAML 元数据、Dataset Viewer、Parquet 和摘要进度说明；ModelScope 移除这些 HF 专属内容，写入官方用于任务搜索与可用性展示的 `tasks` / `license` YAML 字段，并改用 `ms-hub` / `modelscope_hub` 下载说明及每日镜像描述，两个平台共享统计与完整刊物目录。ModelScope 还包含同名非空 `PaperVault.py` 流式加载器，满足官方预发布文档对实质数据文件的要求。镜像不会删除 ModelScope 上的其他文件，也不会同步摘要/PWC 进度或 Wayback 检查点。该流程只需要具有写入权限的 `MODELSCOPE_API_TOKEN`，不依赖 `whoami()`。
 
 ### 6.4 工作流并发控制
 

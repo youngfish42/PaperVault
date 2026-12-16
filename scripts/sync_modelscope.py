@@ -18,6 +18,7 @@ from typing import Any, Iterable, Optional, Sequence
 
 CACHE_PATH = "cache/cache.jsonl.gz"
 README_PATH = "README.md"
+LOADER_PATH = "PaperVault.py"
 GITATTRIBUTES_PATH = ".gitattributes"
 CHART_PATHS = (
     "pics/stats/stats_overview.svg",
@@ -25,7 +26,7 @@ CHART_PATHS = (
     "pics/stats/papers_by_year.svg",
     "pics/stats/wordcloud.svg",
 )
-REQUIRED_PATHS = (README_PATH, CACHE_PATH, *CHART_PATHS)
+REQUIRED_PATHS = (README_PATH, CACHE_PATH, *CHART_PATHS, LOADER_PATH)
 OPTIONAL_PATHS = (GITATTRIBUTES_PATH,)
 MIRROR_PATHS = (*REQUIRED_PATHS, *OPTIONAL_PATHS)
 DEFAULT_TARGET_REPO = "youngfish42/PaperVault"
@@ -38,6 +39,31 @@ class LocalFile:
     size: int
     sha256: str
 
+
+MODELSCOPE_FRONTMATTER = """---
+tasks:
+  - text-retrieval
+  - text-classification
+license: GPL-3.0
+---
+
+"""
+
+MODELSCOPE_LOADER = '''"""Stream records from the PaperVault JSONL.gz main cache."""
+
+import gzip
+import json
+from pathlib import Path
+
+
+def iter_papers(cache_path):
+    """Yield one paper metadata object per JSONL record."""
+    path = Path(cache_path)
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                yield json.loads(line)
+'''
 
 MODELSCOPE_VIEWER_NOTE = """ModelScope 镜像发布论文主缓存、README、仓库配置与统计图；摘要/PWC 进度和 Wayback 检查点不属于公开镜像内容。Hugging Face 权威源另提供 Dataset Viewer、Parquet 视图及摘要回填进度。The ModelScope mirror publishes the main paper cache, README, repository configuration and charts. Abstract/PWC progress ledgers and Wayback checkpoints are not mirrored; the authoritative Hugging Face dataset additionally provides its Dataset Viewer, Parquet view and abstract-backfill progress."""
 
@@ -72,6 +98,17 @@ with gzip.open(path, "rt", encoding="utf-8") as f:
     for line in f:
         record = json.loads(line)
         # 在这里处理一条记录 · do something with the record
+```
+
+#### 方式 C · Option C — 数据集同名加载器 · `PaperVault.py`
+
+镜像同时提供非空的 `PaperVault.py`，可直接流式读取主缓存。The repository also includes the non-empty `PaperVault.py` loader for streaming the main cache.
+
+```python
+from PaperVault import iter_papers
+
+for paper in iter_papers("data/cache/cache.jsonl.gz"):
+    print(paper["paper_name"])
 ```
 
 #### 其他渠道 · Other channels
@@ -129,7 +166,7 @@ def render_modelscope_readme(content: str) -> str:
         end="## 🌐 线上服务 · Live Service",
         replacement=MODELSCOPE_CADENCE + "\n\n---\n\n",
     )
-    return content.lstrip()
+    return MODELSCOPE_FRONTMATTER + content.lstrip()
 
 
 def _sha256(path: Path) -> str:
@@ -451,6 +488,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             render_modelscope_readme(readme_path.read_text(encoding="utf-8")),
             encoding="utf-8",
         )
+        (snapshot_dir / LOADER_PATH).write_text(MODELSCOPE_LOADER, encoding="utf-8")
         files, cache_rows = collect_local_files(snapshot_dir)
         print(f"[+] HF revision {source_revision}: {len(files)} mirror files, {cache_rows} papers")
 
