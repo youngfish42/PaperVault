@@ -14,6 +14,23 @@ import yaml
 from scripts import sync_hf_readme as hf
 from scripts import sync_modelscope as sync
 
+EXPECTED_MODELSCOPE_TASKS = [
+    "text-retrieval",
+    "text-classification",
+    "token-classification",
+    "question-answering",
+    "summarization",
+    "translation",
+    "text-generation",
+    "feature-extraction",
+    "image-classification",
+    "object-detection",
+    "image-segmentation",
+    "video-classification",
+    "visual-question-answering",
+    "automatic-speech-recognition",
+]
+
 
 def _write_snapshot(root: Path) -> None:
     (root / "cache").mkdir(parents=True, exist_ok=True)
@@ -147,7 +164,7 @@ def test_render_modelscope_readme_uses_platform_specific_content():
 
     assert rendered.split("---", 2)[2].lstrip().startswith("# PaperVault Dataset")
     assert _modelscope_metadata(rendered) == {
-        "tasks": ["text-retrieval", "text-classification"],
+        "tasks": EXPECTED_MODELSCOPE_TASKS,
         "license": "GPL-3.0",
     }
     assert "task_categories:" not in rendered
@@ -399,7 +416,7 @@ def test_main_uploads_changes_and_verifies_remote(tmp_path, monkeypatch, capsys)
     assert logging.getLogger("modelscope_hub").level == logging.CRITICAL
     staged_readme = (tmp_path / "staging" / "README.md").read_text(encoding="utf-8")
     assert "task_categories:" not in staged_readme
-    assert _modelscope_metadata(staged_readme)["tasks"] == ["text-retrieval", "text-classification"]
+    assert _modelscope_metadata(staged_readme)["tasks"] == EXPECTED_MODELSCOPE_TASKS
     assert _modelscope_metadata(staged_readme)["license"] == "GPL-3.0"
     assert "ms-hub download" in staged_readme
     assert (tmp_path / "staging" / sync.LOADER_PATH).read_text(encoding="utf-8") == sync.MODELSCOPE_LOADER

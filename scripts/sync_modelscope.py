@@ -44,6 +44,18 @@ MODELSCOPE_FRONTMATTER = """---
 tasks:
   - text-retrieval
   - text-classification
+  - token-classification
+  - question-answering
+  - summarization
+  - translation
+  - text-generation
+  - feature-extraction
+  - image-classification
+  - object-detection
+  - image-segmentation
+  - video-classification
+  - visual-question-answering
+  - automatic-speech-recognition
 license: GPL-3.0
 ---
 
