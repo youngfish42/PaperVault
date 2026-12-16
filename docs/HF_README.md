@@ -95,6 +95,254 @@ Hugging Face 会自动为 `cache.jsonl.gz` 生成 Parquet 视图，也可直接�
 
 ---
 
+## 📚 收录刊物清单 · Publication Catalog
+
+以下清单按实际缓存中的刊物系列生成，包含官方全称、缩写、研究领域、论文与开源代码数量，以及收录年份。The catalog below is generated from the publication series present in the cache, with official names, acronyms, research areas, paper and code counts, and indexed years.
+
+🔎 [交互式刊物目录 · Interactive catalog](https://papervault.top/publications) · [JSON API](https://papervault.top/api/v1/publications)
+
+<!-- hf-publication-catalog-start -->
+
+<details>
+<summary><b>计算机体系结构/高性能计算/存储系统 · Computer Architecture / HPC / Storage</b> (17 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [International Conference on Architectural Support for Programming Languages and Operating Systems](https://www.asplos-conference.org/) | [`ASPLOS`](https://papervault.top/#/advanced?q=SO%3DASPLOS&run=1) | 1,765 | 98 | 2000–2026 |
+| [USENIX Annual Technical Conference](https://www.usenix.org/conferences) | [`ATC`](https://papervault.top/#/advanced?q=SO%3DATC&run=1) | 1,074 | 25 | 2007–2025 |
+| [Design Automation Conference](https://www.dac.com/) | [`DAC`](https://papervault.top/#/advanced?q=SO%3DDAC&run=1) | 6,300 | 130 | 2000–2026 |
+| [European Conference on Computer Systems](https://www.eurosys.org/) | [`EUROSYS`](https://papervault.top/#/advanced?q=SO%3DEUROSYS&run=1) | 1,469 | 49 | 2006–2026 |
+| [USENIX Conference on File and Storage Technologies](https://www.usenix.org/conferences) | [`FAST`](https://papervault.top/#/advanced?q=SO%3DFAST&run=1) | 677 | 3 | 2002–2026 |
+| [IEEE International Symposium on High-Performance Computer Architecture](https://hpca-conf.org/) | [`HPCA`](https://papervault.top/#/advanced?q=SO%3DHPCA&run=1) | 1,525 | 60 | 2000–2026 |
+| [International Symposium on High-Performance Parallel and Distributed Computing](https://hpdc.sci.utah.edu/) | [`HPDC`](https://papervault.top/#/advanced?q=SO%3DHPDC&run=1) | 1,366 | 15 | 2000–2026 |
+| [International Symposium on Computer Architecture](https://iscaconf.org/) | [`ISCA`](https://papervault.top/#/advanced?q=SO%3DISCA&run=1) | 1,859 | 55 | 2000–2026 |
+| [IEEE/ACM International Symposium on Microarchitecture](https://www.microarch.org/) | [`MICRO`](https://papervault.top/#/advanced?q=SO%3DMICRO&run=1) | 1,701 | 43 | 2000–2025 |
+| [ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming](https://www.sigplan.org/Conferences/PPoPP/) | [`PPOPP`](https://papervault.top/#/advanced?q=SO%3DPPOPP&run=1) | 1,215 | 40 | 2001–2026 |
+| [International Conference for High Performance Computing, Networking, Storage, and Analysis](https://sc-conference.org/) | [`SC`](https://papervault.top/#/advanced?q=SO%3DSC&run=1) | 3,154 | 76 | 2000–2025 |
+| [ACM Transactions on Architecture and Code Optimization](https://taco.acm.org/) | [`TACO`](https://papervault.top/#/advanced?q=SO%3DTACO&run=1) | 1,119 | 24 | 2004–2026 |
+| [IEEE Transactions on Computers](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=12) | [`TC`](https://papervault.top/#/advanced?q=SO%3DTC&run=1) | 4,831 | 55 | 2000–2026 |
+| [IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=43) | [`TCAD`](https://papervault.top/#/advanced?q=SO%3DTCAD&run=1) | 6,022 | 79 | 2000–2026 |
+| [ACM Transactions on Computer Systems](https://tocs.acm.org/) | [`TOCS`](https://papervault.top/#/advanced?q=SO%3DTOCS&run=1) | 282 | 1 | 2000–2026 |
+| [ACM Transactions on Storage](https://tos.acm.org/) | [`TOS`](https://papervault.top/#/advanced?q=SO%3DTOS&run=1) | 559 | 6 | 2005–2026 |
+| [IEEE Transactions on Parallel and Distributed Systems](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=71) | [`TPDS`](https://papervault.top/#/advanced?q=SO%3DTPDS&run=1) | 4,974 | 61 | 2000–2026 |
+
+</details>
+
+
+<details>
+<summary><b>计算机网络 · Computer Networks</b> (7 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [IEEE Conference on Computer Communications](https://infocom2026.ieee-infocom.org/) | [`INFOCOM`](https://papervault.top/#/advanced?q=SO%3DINFOCOM&run=1) | 7,923 | 55 | 2002–2026 |
+| [IEEE Journal on Selected Areas in Communications](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=49) | [`JSAC`](https://papervault.top/#/advanced?q=SO%3DJSAC&run=1) | 5,874 | 72 | 2000–2026 |
+| [International Conference on Mobile Computing and Networking](https://www.sigmobile.org/mobicom/) | [`MOBICOM`](https://papervault.top/#/advanced?q=SO%3DMOBICOM&run=1) | 2,285 | 29 | 2000–2025 |
+| [USENIX Symposium on Networked Systems Design and Implementation](https://www.usenix.org/conferences) | [`NSDI`](https://papervault.top/#/advanced?q=SO%3DNSDI&run=1) | 1,326 | 37 | 2004–2026 |
+| [ACM SIGCOMM Conference](https://www.sigcomm.org/) | [`SIGCOMM`](https://papervault.top/#/advanced?q=SO%3DSIGCOMM&run=1) | 2,627 | 23 | 2000–2026 |
+| [IEEE Transactions on Mobile Computing](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=7755) | [`TMC`](https://papervault.top/#/advanced?q=SO%3DTMC&run=1) | 6,243 | 78 | 2002–2026 |
+| [IEEE/ACM Transactions on Networking](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=90) | [`TON`](https://papervault.top/#/advanced?q=SO%3DTON&run=1) | 4,577 | 43 | 2000–2026 |
+
+</details>
+
+
+<details>
+<summary><b>网络与信息安全 · Network & Information Security</b> (9 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [ACM SIGSAC Conference on Computer and Communications Security](https://www.sigsac.org/ccs.html) | [`CCS`](https://papervault.top/#/advanced?q=SO%3DCCS&run=1) | 5,175 | 211 | 2000–2025 |
+| [Annual International Cryptology Conference](https://iacr.org/conferences/) | [`CRYPTO`](https://papervault.top/#/advanced?q=SO%3DCRYPTO&run=1) | 1,886 | 4 | 2000–2026 |
+| [Annual International Conference on the Theory and Applications of Cryptographic Techniques](https://iacr.org/conferences/) | [`EUROCRYPT`](https://papervault.top/#/advanced?q=SO%3DEUROCRYPT&run=1) | 1,602 | 1 | 2000–2026 |
+| [Journal of Cryptology](https://link.springer.com/journal/145) | [`JOC`](https://papervault.top/#/advanced?q=SO%3DJOC&run=1) | 704 | 1 | 2000–2026 |
+| [Network and Distributed System Security Symposium](https://www.ndss-symposium.org/) | [`NDSS`](https://papervault.top/#/advanced?q=SO%3DNDSS&run=1) | 1,718 | 91 | 2000–2026 |
+| [IEEE Symposium on Security and Privacy](https://www.ieee-security.org/TC/SP-Index.html) | [`SP`](https://papervault.top/#/advanced?q=SO%3DSP&run=1) | 2,353 | 164 | 2000–2026 |
+| [IEEE Transactions on Dependable and Secure Computing](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8858) | [`TDSC`](https://papervault.top/#/advanced?q=SO%3DTDSC&run=1) | 3,079 | 85 | 2004–2026 |
+| [IEEE Transactions on Information Forensics and Security](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=10206) | [`TIFS`](https://papervault.top/#/advanced?q=SO%3DTIFS&run=1) | 5,489 | 326 | 2006–2026 |
+| [USENIX Security Symposium](https://www.usenix.org/conferences) | [`USS`](https://papervault.top/#/advanced?q=SO%3DUSS&run=1) | 4,109 | 221 | 2000–2026 |
+
+</details>
+
+
+<details>
+<summary><b>软件工程/系统软件/程序设计语言 · Software Engineering / Systems / PL</b> (14 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [International Conference on Automated Software Engineering](https://conf.researchr.org/home/ase-2026) | [`ASE`](https://papervault.top/#/advanced?q=SO%3DASE&run=1) | 3,305 | 237 | 2000–2025 |
+| [International Symposium on Formal Methods](https://www.fmeurope.org/) | [`FM`](https://papervault.top/#/advanced?q=SO%3DFM&run=1) | 846 | 15 | 2001–2026 |
+| [ACM International Conference on the Foundations of Software Engineering](https://www2.sigsoft.org/event/) | [`FSE`](https://papervault.top/#/advanced?q=SO%3DFSE&run=1) | 2,798 | 120 | 2000–2023 |
+| [International Conference on Software Engineering](https://www.icse-conferences.org/) | [`ICSE`](https://papervault.top/#/advanced?q=SO%3DICSE&run=1) | 7,738 | 276 | 2000–2026 |
+| [International Symposium on Software Testing and Analysis](https://www.issta.org/) | [`ISSTA`](https://papervault.top/#/advanced?q=SO%3DISSTA&run=1) | 1,342 | 80 | 2000–2024 |
+| [ACM SIGPLAN International Conference on Object-Oriented Programming, Systems, Languages, and Applications](https://www.sigplan.org/Conferences/OOPSLA/) | [`OOPSLA`](https://papervault.top/#/advanced?q=SO%3DOOPSLA&run=1) | 870 | 0 | 2000–2016 |
+| [USENIX Symposium on Operating Systems Design and Implementation](https://www.usenix.org/conferences) | [`OSDI`](https://papervault.top/#/advanced?q=SO%3DOSDI&run=1) | 957 | 48 | 2000–2026 |
+| [ACM SIGPLAN Conference on Programming Language Design and Implementation](https://www.sigplan.org/Conferences/PLDI/) | [`PLDI`](https://papervault.top/#/advanced?q=SO%3DPLDI&run=1) | 1,214 | 30 | 2000–2022 |
+| [ACM SIGPLAN Symposium on Principles of Programming Languages](https://www.sigplan.org/Conferences/POPL/) | [`POPL`](https://papervault.top/#/advanced?q=SO%3DPOPL&run=1) | 802 | 2 | 2000–2017 |
+| [ACM Symposium on Operating Systems Principles](https://www.sigops.org/) | [`SOSP`](https://papervault.top/#/advanced?q=SO%3DSOSP&run=1) | 766 | 23 | 2001–2026 |
+| [ACM Transactions on Programming Languages and Systems](https://toplas.acm.org/) | [`TOPLAS`](https://papervault.top/#/advanced?q=SO%3DTOPLAS&run=1) | 576 | 10 | 2000–2026 |
+| [ACM Transactions on Software Engineering and Methodology](https://tosem.acm.org/) | [`TOSEM`](https://papervault.top/#/advanced?q=SO%3DTOSEM&run=1) | 1,306 | 124 | 2000–2026 |
+| [IEEE Transactions on Services Computing](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4624) | [`TSC`](https://papervault.top/#/advanced?q=SO%3DTSC&run=1) | 2,253 | 24 | 2008–2026 |
+| [IEEE Transactions on Software Engineering](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=32) | [`TSE`](https://papervault.top/#/advanced?q=SO%3DTSE&run=1) | 2,679 | 150 | 2000–2026 |
+
+</details>
+
+
+<details>
+<summary><b>数据库/数据挖掘/内容检索 · Database / Data Mining / IR</b> (15 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [ACM International Conference on Information and Knowledge Management](https://www.cikm.org/) | [`CIKM`](https://papervault.top/#/advanced?q=SO%3DCIKM&run=1) | 9,843 | 948 | 2000–2025 |
+| [European Conference on Information Retrieval](https://www.bcs.org/membership-and-registrations/member-communities/information-retrieval-specialist-group/conferences-and-events/european-conference-on-information-retrieval/) | [`ECIR`](https://papervault.top/#/advanced?q=SO%3DECIR&run=1) | 2,707 | 262 | 2002–2026 |
+| [IEEE International Conference on Data Engineering](https://www.icde.org/) | [`ICDE`](https://papervault.top/#/advanced?q=SO%3DICDE&run=1) | 5,895 | 316 | 2000–2026 |
+| [IEEE International Conference on Data Mining](https://www.computer.org/csdl/conference/icdm) | [`ICDM`](https://papervault.top/#/advanced?q=SO%3DICDM&run=1) | 5,043 | 324 | 2001–2025 |
+| [ACM SIGKDD Conference on Knowledge Discovery and Data Mining](https://www.kdd.org/) | [`KDD`](https://papervault.top/#/advanced?q=SO%3DKDD&run=1) | 8,503 | 1,595 | 2000–2026 |
+| [ACM Conference on Recommender Systems](https://recsys.acm.org/) | [`RECSYS`](https://papervault.top/#/advanced?q=SO%3DRECSYS&run=1) | 2,639 | 203 | 2007–2025 |
+| [International ACM SIGIR Conference on Research and Development in Information Retrieval](https://sigir.org/) | [`SIGIR`](https://papervault.top/#/advanced?q=SO%3DSIGIR&run=1) | 7,299 | 968 | 2000–2026 |
+| [ACM SIGMOD International Conference on Management of Data](https://sigmod.org/) | [`SIGMOD`](https://papervault.top/#/advanced?q=SO%3DSIGMOD&run=1) | 3,877 | 67 | 2000–2022 |
+| [IEEE Transactions on Knowledge and Data Engineering](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=69) | [`TKDE`](https://papervault.top/#/advanced?q=SO%3DTKDE&run=1) | 5,326 | 257 | 2000–2025 |
+| [ACM Transactions on Database Systems](https://tods.acm.org/) | [`TODS`](https://papervault.top/#/advanced?q=SO%3DTODS&run=1) | 610 | 3 | 2000–2026 |
+| [ACM Transactions on Information Systems](https://tois.acm.org/) | [`TOIS`](https://papervault.top/#/advanced?q=SO%3DTOIS&run=1) | 1,079 | 164 | 2000–2025 |
+| [International Conference on Very Large Data Bases](https://www.vldb.org/) | [`VLDB`](https://papervault.top/#/advanced?q=SO%3DVLDB&run=1) | 4,733 | 307 | 2008–2026 |
+| [The VLDB Journal](https://link.springer.com/journal/780) | [`VLDBJ`](https://papervault.top/#/advanced?q=SO%3DVLDBJ&run=1) | 1,117 | 24 | 2000–2026 |
+| [ACM International Conference on Web Search and Data Mining](https://www.wsdm-conference.org/) | [`WSDM`](https://papervault.top/#/advanced?q=SO%3DWSDM&run=1) | 2,181 | 319 | 2008–2026 |
+| [The Web Conference](https://thewebconf.org/) | [`WWW`](https://papervault.top/#/advanced?q=SO%3DWWW&run=1) | 6,616 | 946 | 2001–2026 |
+
+</details>
+
+
+<details>
+<summary><b>计算机科学理论 · Theoretical Computer Science</b> (10 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [International Conference on Algorithmic Learning Theory](https://www.learningtheory.org/) | [`ALT`](https://papervault.top/#/advanced?q=SO%3DALT&run=1) | 903 | 10 | 2000–2025 |
+| [International Conference on Computer Aided Verification](https://d30vxygbb7t252.cloudfront.net/) | [`CAV`](https://papervault.top/#/advanced?q=SO%3DCAV&run=1) | 1,706 | 77 | 2000–2026 |
+| [Conference on Learning Theory](https://www.learningtheory.org/) | [`COLT`](https://papervault.top/#/advanced?q=SO%3DCOLT&run=1) | 2,172 | 32 | 2001–2026 |
+| [IEEE Annual Symposium on Foundations of Computer Science](https://www.computer.org/csdl/conference/focs) | [`FOCS`](https://papervault.top/#/advanced?q=SO%3DFOCS&run=1) | 2,333 | 6 | 2000–2025 |
+| [Information and Computation](https://www.sciencedirect.com/journal/information-and-computation) | [`IANDC`](https://papervault.top/#/advanced?q=SO%3DIANDC&run=1) | 2,173 | 13 | 2000–2026 |
+| [ACM/IEEE Symposium on Logic in Computer Science](https://lics.info/) | [`LICS`](https://papervault.top/#/advanced?q=SO%3DLICS&run=1) | 1,712 | 10 | 2000–2026 |
+| [SIAM Journal on Computing](https://epubs.siam.org/journal/sjcatx) | [`SICOMP`](https://papervault.top/#/advanced?q=SO%3DSICOMP&run=1) | 1,908 | 1 | 2000–2026 |
+| [ACM-SIAM Symposium on Discrete Algorithms](https://www.siam.org/conferences-events/siam-conferences/soda/) | [`SODA`](https://papervault.top/#/advanced?q=SO%3DSODA&run=1) | 4,169 | 10 | 2000–2026 |
+| [ACM Symposium on Theory of Computing](https://www.sigact.org/) | [`STOC`](https://papervault.top/#/advanced?q=SO%3DSTOC&run=1) | 2,966 | 4 | 2000–2026 |
+| [IEEE Transactions on Information Theory](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=18) | [`TIT`](https://papervault.top/#/advanced?q=SO%3DTIT&run=1) | 11,919 | 85 | 2000–2026 |
+
+</details>
+
+
+<details>
+<summary><b>计算机图形学与多媒体 · Computer Graphics & Multimedia</b> (11 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [British Machine Vision Conference](https://www.bmva.org/bmvc) | [`BMVC`](https://papervault.top/#/advanced?q=SO%3DBMVC&run=1) | 4,490 | 601 | 2000–2025 |
+| [IEEE International Conference on Multimedia and Expo](https://ieeeicme.org/) | [`ICME`](https://papervault.top/#/advanced?q=SO%3DICME&run=1) | 9,809 | 548 | 2000–2025 |
+| [IEEE Visualization Conference](https://ieeevis.org/) | [`IEEEVIS`](https://papervault.top/#/advanced?q=SO%3DIEEEVIS&run=1) | 1,165 | 41 | 2000–2024 |
+| [International Conference on Medical Image Computing and Computer-Assisted Intervention](https://www.miccai.org/) | [`MICCAI`](https://papervault.top/#/advanced?q=SO%3DMICCAI&run=1) | 12,956 | 3,441 | 2000–2026 |
+| [ACM International Conference on Multimedia](https://www.acmmm.org/) | [`MM`](https://papervault.top/#/advanced?q=SO%3DMM&run=1) | 12,124 | 1,945 | 2000–2025 |
+| [ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques](https://www.siggraph.org/) | [`SIGGRAPH`](https://papervault.top/#/advanced?q=SO%3DSIGGRAPH&run=1) | 1,098 | 134 | 2000–2026 |
+| [IEEE Transactions on Image Processing](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=83) | [`TIP`](https://papervault.top/#/advanced?q=SO%3DTIP&run=1) | 9,926 | 1,194 | 2000–2026 |
+| [IEEE Transactions on Multimedia](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6046) | [`TMM`](https://papervault.top/#/advanced?q=SO%3DTMM&run=1) | 6,318 | 584 | 2000–2026 |
+| [ACM Transactions on Graphics](https://tog.acm.org/) | [`TOG`](https://papervault.top/#/advanced?q=SO%3DTOG&run=1) | 5,027 | 300 | 2000–2026 |
+| [IEEE Transactions on Visualization and Computer Graphics](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=2945) | [`TVCG`](https://papervault.top/#/advanced?q=SO%3DTVCG&run=1) | 6,787 | 304 | 2000–2026 |
+| [IEEE Conference on Virtual Reality and 3D User Interfaces](https://ieeevr.org/) | [`VR`](https://papervault.top/#/advanced?q=SO%3DVR&run=1) | 2,837 | 21 | 2000–2026 |
+
+</details>
+
+
+<details>
+<summary><b>人工智能 · Artificial Intelligence</b> (23 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [AAAI Conference on Artificial Intelligence](https://aaai.org/conference/aaai/) | [`AAAI`](https://papervault.top/#/advanced?q=SO%3DAAAI&run=1) | 27,838 | 5,635 | 2000–2026 |
+| [Annual Meeting of the Association for Computational Linguistics](https://aclanthology.org/venues/acl/) | [`ACL`](https://papervault.top/#/advanced?q=SO%3DACL&run=1) | 20,060 | 6,339 | 2000–2026 |
+| [Artificial Intelligence](https://www.sciencedirect.com/journal/artificial-intelligence) | [`AI`](https://papervault.top/#/advanced?q=SO%3DAI&run=1) | 1,977 | 41 | 2000–2026 |
+| [International Conference on Artificial Intelligence and Statistics](https://www.aistats.org/) | [`AISTATS`](https://papervault.top/#/advanced?q=SO%3DAISTATS&run=1) | 4,378 | 949 | 2001–2025 |
+| [International Conference on Computational Linguistics](https://aclanthology.org/venues/coling/) | [`COLING`](https://papervault.top/#/advanced?q=SO%3DCOLING&run=1) | 4,999 | 1,087 | 2000–2025 |
+| [IEEE/CVF Conference on Computer Vision and Pattern Recognition](https://cvpr.thecvf.com/) | [`CVPR`](https://papervault.top/#/advanced?q=SO%3DCVPR&run=1) | 22,548 | 8,306 | 2013–2026 |
+| [Conference of the European Chapter of the Association for Computational Linguistics](https://aclanthology.org/venues/eacl/) | [`EACL`](https://papervault.top/#/advanced?q=SO%3DEACL&run=1) | 3,254 | 753 | 2003–2026 |
+| [European Conference on Computer Vision](https://eccv.ecva.net/) | [`ECCV`](https://papervault.top/#/advanced?q=SO%3DECCV&run=1) | 3,009 | 1,262 | 2018–2024 |
+| [Conference on Empirical Methods in Natural Language Processing](https://aclanthology.org/venues/emnlp/) | [`EMNLP`](https://papervault.top/#/advanced?q=SO%3DEMNLP&run=1) | 21,389 | 6,685 | 2000–2026 |
+| [IEEE/CVF International Conference on Computer Vision](https://iccv.thecvf.com/) | [`ICCV`](https://papervault.top/#/advanced?q=SO%3DICCV&run=1) | 9,172 | 3,625 | 2013–2025 |
+| [International Conference on Learning Representations](https://iclr.cc/) | [`ICLR`](https://papervault.top/#/advanced?q=SO%3DICLR&run=1) | 22,262 | 10,021 | 2019–2026 |
+| [International Conference on Machine Learning](https://icml.cc/) | [`ICML`](https://papervault.top/#/advanced?q=SO%3DICML&run=1) | 15,843 | 7,809 | 2003–2025 |
+| [International Joint Conference on Artificial Intelligence](https://www.ijcai.org/) | [`IJCAI`](https://papervault.top/#/advanced?q=SO%3DIJCAI&run=1) | 16,928 | 2,083 | 1969–2026 |
+| [International Journal of Computer Vision](https://link.springer.com/journal/11263) | [`IJCV`](https://papervault.top/#/advanced?q=SO%3DIJCV&run=1) | 3,355 | 613 | 2000–2026 |
+| [Journal of Machine Learning Research](https://www.jmlr.org/) | [`JMLR`](https://papervault.top/#/advanced?q=SO%3DJMLR&run=1) | 4,115 | 609 | 2000–2026 |
+| [Machine Learning](https://link.springer.com/journal/10994) | [`MLJ`](https://papervault.top/#/advanced?q=SO%3DMLJ&run=1) | 1,869 | 119 | 2000–2026 |
+| [Conference on Machine Learning and Systems](https://mlsys.org/) | [`MLSYS`](https://papervault.top/#/advanced?q=SO%3DMLSYS&run=1) | 448 | 133 | 2019–2026 |
+| [Annual Conference of the North American Chapter of the Association for Computational Linguistics](https://aclanthology.org/venues/naacl/) | [`NAACL`](https://papervault.top/#/advanced?q=SO%3DNAACL&run=1) | 6,297 | 2,138 | 2000–2025 |
+| [Conference on Neural Information Processing Systems (NeurIPS)](https://neurips.cc/) | [`NIPS`](https://papervault.top/#/advanced?q=SO%3DNIPS&run=1) | 28,687 | 14,346 | 2000–2025 |
+| [IEEE Transactions on Neural Networks and Learning Systems](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=5962385) | [`TNNLS`](https://papervault.top/#/advanced?q=SO%3DTNNLS&run=1) | 8,852 | 744 | 2000–2025 |
+| [IEEE Transactions on Pattern Analysis and Machine Intelligence](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=34) | [`TPAMI`](https://papervault.top/#/advanced?q=SO%3DTPAMI&run=1) | 7,729 | 1,251 | 2000–2026 |
+| [Conference on Uncertainty in Artificial Intelligence](https://www.auai.org/) | [`UAI`](https://papervault.top/#/advanced?q=SO%3DUAI&run=1) | 3,010 | 390 | 2000–2025 |
+| [IEEE/CVF Winter Conference on Applications of Computer Vision](https://wacv.thecvf.com/) | [`WACV`](https://papervault.top/#/advanced?q=SO%3DWACV&run=1) | 4,435 | 1,434 | 2020–2026 |
+
+</details>
+
+
+<details>
+<summary><b>人机交互与普适计算 · Human-Computer Interaction & Ubicomp</b> (5 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [ACM CHI Conference on Human Factors in Computing Systems](https://chi.acm.org/) | [`CHI`](https://papervault.top/#/advanced?q=SO%3DCHI&run=1) | 13,498 | 153 | 2000–2026 |
+| [ACM Conference on Computer-Supported Cooperative Work and Social Computing](https://cscw.acm.org/) | [`CSCW`](https://papervault.top/#/advanced?q=SO%3DCSCW&run=1) | 1,362 | 0 | 2000–2017 |
+| [ACM Transactions on Computer-Human Interaction](https://tochi.acm.org/) | [`TOCHI`](https://papervault.top/#/advanced?q=SO%3DTOCHI&run=1) | 927 | 6 | 2000–2026 |
+| [ACM International Joint Conference on Pervasive and Ubiquitous Computing](https://www.ubicomp.org/) | [`UBICOMP`](https://papervault.top/#/advanced?q=SO%3DUBICOMP&run=1) | 1,368 | 1 | 2000–2019 |
+| [ACM Symposium on User Interface Software and Technology](https://uist.acm.org/) | [`UIST`](https://papervault.top/#/advanced?q=SO%3DUIST&run=1) | 2,076 | 36 | 2000–2026 |
+
+</details>
+
+
+<details>
+<summary><b>语音 · Speech</b> (3 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [IEEE International Conference on Acoustics, Speech, and Signal Processing](https://ieeeicassp.org/) | [`ICASSP`](https://papervault.top/#/advanced?q=SO%3DICASSP&run=1) | 41,441 | 2,009 | 2000–2025 |
+| [Annual Conference of the International Speech Communication Association (Interspeech)](https://www.isca-archive.org/) | [`INTERSPEECH`](https://papervault.top/#/advanced?q=SO%3DINTERSPEECH&run=1) | 23,989 | 983 | 2000–2026 |
+| [IEEE/ACM Transactions on Audio, Speech, and Language Processing](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6570655) | [`TASLP`](https://papervault.top/#/advanced?q=SO%3DTASLP&run=1) | 4,612 | 195 | 2000–2024 |
+
+</details>
+
+
+<details>
+<summary><b>交叉/综合/新兴 · Interdisciplinary / Comprehensive / Emerging</b> (6 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [Bioinformatics](https://academic.oup.com/bioinformatics) | [`BIOINFORMATICS`](https://papervault.top/#/advanced?q=SO%3DBIOINFORMATICS&run=1) | 18,398 | 5,553 | 2000–2026 |
+| [International Semantic Web Conference](https://iswc2026.semanticweb.org/) | [`ISWC`](https://papervault.top/#/advanced?q=SO%3DISWC&run=1) | 585 | 21 | 2003–2022 |
+| [Journal of the ACM](https://jacm.acm.org/) | [`JACM`](https://papervault.top/#/advanced?q=SO%3DJACM&run=1) | 1,042 | 11 | 2000–2026 |
+| [Proceedings of the IEEE](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=5) | [`PROCIEEE`](https://papervault.top/#/advanced?q=SO%3DPROCIEEE&run=1) | 3,628 | 14 | 2000–2026 |
+| [IEEE Real-Time Systems Symposium](https://rtss.org/) | [`RTSS`](https://papervault.top/#/advanced?q=SO%3DRTSS&run=1) | 1,147 | 8 | 2000–2025 |
+| [SCIENCE CHINA Information Sciences](https://www.sciengine.com/SCIS/home) | [`SCIS`](https://papervault.top/#/advanced?q=SO%3DSCIS&run=1) | 5,663 | 59 | 2001–2026 |
+
+</details>
+
+
+<details>
+<summary><b>其他 · Others</b> (9 个系列 / series)</summary>
+
+| 刊物全称 · Publication | 缩写 · Acronym | 论文数 · Papers | 含代码 · With code | 收录年份 · Years |
+|---|---|---:|---:|---|
+| [Computers, Environment and Urban Systems](https://www.sciencedirect.com/journal/computers-environment-and-urban-systems) | [`CEUS`](https://papervault.top/#/advanced?q=SO%3DCEUS&run=1) | 1,737 | 7 | 2003–2026 |
+| [GeoInformatica](https://link.springer.com/journal/10707) | [`GEOINFORMATICA`](https://papervault.top/#/advanced?q=SO%3DGEOINFORMATICA&run=1) | 751 | 1 | 1997–2026 |
+| [IEEE International Geoscience and Remote Sensing Symposium](https://www.grss-ieee.org/) | [`IGARSS`](https://papervault.top/#/advanced?q=SO%3DIGARSS&run=1) | 36,023 | 109 | 2002–2024 |
+| [International Journal of Applied Earth Observation and Geoinformation](https://www.sciencedirect.com/journal/international-journal-of-applied-earth-observation-and-geoinformation) | [`IJAEO`](https://papervault.top/#/advanced?q=SO%3DIJAEO&run=1) | 4,655 | 118 | 2007–2026 |
+| [International Journal of Geographical Information Science](https://www.tandfonline.com/journals/tgis20) | [`IJGIS`](https://papervault.top/#/advanced?q=SO%3DIJGIS&run=1) | 2,981 | 1 | 1987–2026 |
+| [Journal of Spatial Information Science](https://josis.org/index.php/josis) | [`JOSIS`](https://papervault.top/#/advanced?q=SO%3DJOSIS&run=1) | 139 | 0 | 2010–2020 |
+| [IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4609443) | [`JSTARS`](https://papervault.top/#/advanced?q=SO%3DJSTARS&run=1) | 7,934 | 74 | 2008–2026 |
+| [ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems](https://sigspatial.org/) | [`SIGSPATIAL`](https://papervault.top/#/advanced?q=SO%3DSIGSPATIAL&run=1) | 2,875 | 60 | 2000–2025 |
+| [Transactions in GIS](https://onlinelibrary.wiley.com/journal/14679671) | [`TGIS`](https://papervault.top/#/advanced?q=SO%3DTGIS&run=1) | 1,911 | 5 | 1996–2026 |
+
+</details>
+
+<!-- hf-publication-catalog-end -->
+
+---
+
 ## ⬇️ 获取方式 · How to download
 
 下面四种方式任选其一即可，**无需克隆 GitHub 仓库**。Pick any one of the four options below — **no GitHub clone is required**.

@@ -1,4 +1,4 @@
-"""Mirror the PaperVault README, main cache and README charts to ModelScope."""
+"""Mirror PaperVault artifacts and a ModelScope-specific dataset card."""
 
 from __future__ import annotations
 
@@ -37,6 +37,99 @@ class LocalFile:
     local_path: Path
     size: int
     sha256: str
+
+
+MODELSCOPE_VIEWER_NOTE = """ModelScope 镜像发布论文主缓存、README、仓库配置与统计图；摘要/PWC 进度和 Wayback 检查点不属于公开镜像内容。Hugging Face 权威源另提供 Dataset Viewer、Parquet 视图及摘要回填进度。The ModelScope mirror publishes the main paper cache, README, repository configuration and charts. Abstract/PWC progress ledgers and Wayback checkpoints are not mirrored; the authoritative Hugging Face dataset additionally provides its Dataset Viewer, Parquet view and abstract-backfill progress."""
+
+MODELSCOPE_DOWNLOAD = """## ⬇️ 获取方式 · How to download
+
+ModelScope 镜像中的 `cache/cache.jsonl.gz` 与 Hugging Face 权威源的主缓存一致，无需克隆 GitHub 仓库。The main cache in this ModelScope mirror is identical to the authoritative Hugging Face artifact; no GitHub clone is required.
+
+#### 方式 A · Option A — `ms-hub`（推荐 / recommended）
+
+```bash
+pip install modelscope-hub
+
+ms-hub download youngfish42/PaperVault cache/cache.jsonl.gz \
+    --repo-type dataset --local-dir ./data
+```
+
+#### 方式 B · Option B — `modelscope_hub` Python SDK
+
+```python
+from modelscope_hub import HubApi
+import gzip, json
+
+api = HubApi()
+path = api.download_file(
+    repo_id="youngfish42/PaperVault",
+    repo_type="dataset",
+    file_path="cache/cache.jsonl.gz",
+    revision="master",
+)
+
+with gzip.open(path, "rt", encoding="utf-8") as f:
+    for line in f:
+        record = json.loads(line)
+        # 在这里处理一条记录 · do something with the record
+```
+
+#### 其他渠道 · Other channels
+
+需要 Hugging Face Dataset Viewer、自动 Parquet 视图或摘要回填进度时，请访问 [Hugging Face 权威数据集](https://huggingface.co/datasets/youngfish42/PaperVault)。For the Hugging Face Dataset Viewer, auto-generated Parquet view or abstract-backfill progress, visit the [authoritative Hugging Face dataset](https://huggingface.co/datasets/youngfish42/PaperVault).
+
+> 💡 文件压缩后约 120 MB（会随数据持续增长），解压后是 GB 级 JSONL 流，请按行流式读取，不要整体载入内存。The file is ~120 MB compressed (and growing) and decompresses to a multi-GB JSONL stream. Stream it line-by-line rather than loading the whole thing into memory."""
+
+MODELSCOPE_CADENCE = """## 🔁 更新节奏 · Update cadence
+
+Hugging Face 是权威数据源，ModelScope 是每日发布镜像。镜像工作流从固定 HF 提交获取 README、主缓存、可选仓库配置和四张统计图，按大小与 SHA-256 跳过未变化文件并验证上传结果，也支持手动 dry-run。Hugging Face is the authoritative source, while ModelScope is the daily publication mirror. The workflow downloads the README, main cache, optional repository configuration and four charts from a pinned HF revision, skips unchanged files using size and SHA-256, verifies uploads, and supports manual dry runs.
+
+每日镜像 · Daily mirror: **[modelscope.cn/datasets/youngfish42/PaperVault](https://www.modelscope.cn/datasets/youngfish42/PaperVault)**"""
+
+
+def _strip_dataset_frontmatter(content: str) -> str:
+    if not content.startswith("---\n"):
+        raise RuntimeError("HF README is missing YAML front matter")
+    end = content.find("\n---\n", 4)
+    if end == -1:
+        raise RuntimeError("HF README has unterminated YAML front matter")
+    return content[end + 5 :]
+
+
+def _replace_section(content: str, *, start: str, end: str, replacement: str) -> str:
+    start_idx = content.find(start)
+    end_idx = content.find(end, start_idx + len(start)) if start_idx != -1 else -1
+    if start_idx == -1 or end_idx == -1:
+        raise RuntimeError(f"HF README section not found: {start} -> {end}")
+    return content[:start_idx] + replacement + content[end_idx:]
+
+
+def render_modelscope_readme(content: str) -> str:
+    content = _strip_dataset_frontmatter(content)
+    content = "\n".join(
+        line
+        for line in content.splitlines()
+        if not line.startswith("| `cache/abstract_backfill_progress.jsonl.gz`")
+    )
+    content = _replace_section(
+        content,
+        start="Hugging Face 会自动为",
+        end="### 📐 字段 Schema",
+        replacement=MODELSCOPE_VIEWER_NOTE + "\n\n",
+    )
+    content = _replace_section(
+        content,
+        start="## ⬇️ 获取方式 · How to download",
+        end="## 🔁 更新节奏 · Update cadence",
+        replacement=MODELSCOPE_DOWNLOAD + "\n\n---\n\n",
+    )
+    content = _replace_section(
+        content,
+        start="## 🔁 更新节奏 · Update cadence",
+        end="## 🌐 线上服务 · Live Service",
+        replacement=MODELSCOPE_CADENCE + "\n\n---\n\n",
+    )
+    return content.lstrip()
 
 
 def _sha256(path: Path) -> str:
@@ -352,6 +445,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             source_repo=args.source_repo,
             token=os.getenv("HF_TOKEN"),
             snapshot_dir=snapshot_dir,
+        )
+        readme_path = snapshot_dir / README_PATH
+        readme_path.write_text(
+            render_modelscope_readme(readme_path.read_text(encoding="utf-8")),
+            encoding="utf-8",
         )
         files, cache_rows = collect_local_files(snapshot_dir)
         print(f"[+] HF revision {source_revision}: {len(files)} mirror files, {cache_rows} papers")
