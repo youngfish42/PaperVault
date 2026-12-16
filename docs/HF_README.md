@@ -33,6 +33,8 @@ PaperVault 是一份**持续自动更新**的统一论文元数据库，覆盖�
 > 🌐 源仓库 / Source: **[github.com/youngfish42/PaperVault](https://github.com/youngfish42/PaperVault)** — Web UI、REST API、采集流水线、Issues / PRs 全部在那里 · Web UI, REST API, crawling pipelines and issues/PRs all live there.
 >
 > 🌐 在线搜索 / Live search: **[papervault.top](https://papervault.top)** — 直接使用 Web 检索界面，无需下载数据 · Use the web search UI directly without downloading the dataset.
+>
+> 🪞 镜像 / Mirror: **[modelscope.cn/datasets/youngfish42/PaperVault](https://www.modelscope.cn/datasets/youngfish42/PaperVault)** — 每日从 Hugging Face 同步 README、主缓存、仓库配置与统计图 · Daily mirror of the README, main cache, repository configuration and charts from Hugging Face.
 
 ---
 
@@ -95,7 +97,7 @@ Hugging Face 会自动为 `cache.jsonl.gz` 生成 Parquet 视图，也可直接�
 
 ## ⬇️ 获取方式 · How to download
 
-下面三种方式任选其一即可，**无需克隆 GitHub 仓库**。Pick any one of the three options below — **no GitHub clone is required**.
+下面四种方式任选其一即可，**无需克隆 GitHub 仓库**。Pick any one of the four options below — **no GitHub clone is required**.
 
 #### 方式 A · Option A — `huggingface_hub`（推荐 / recommended）
 
@@ -133,21 +135,31 @@ huggingface-cli download youngfish42/PaperVault \
     cache/cache.jsonl.gz --repo-type dataset --local-dir ./data
 ```
 
+#### 方式 D · Option D — ModelScope 镜像 · `ms-hub`
+
+```bash
+pip install modelscope-hub
+
+ms-hub download youngfish42/PaperVault cache/cache.jsonl.gz \
+    --repo-type dataset --local-dir ./data
+```
+
 > 💡 文件压缩后约 120 MB（会随数据持续增长），解压后是 GB 级 JSONL 流，请按行流式读取，不要整体载入内存。The file is ~120 MB compressed (and growing) and decompresses to a multi-GB JSONL stream. Stream it line-by-line rather than loading the whole thing into memory.
 
 ---
 
 ## 🔁 更新节奏 · Update cadence
 
-数据集由三个 GitHub Actions 工作流负责重建并推送到本 Hub 仓库 / The dataset is rebuilt and pushed to this Hub repo by three GitHub Actions workflows：
+三个 GitHub Actions 工作流负责重建并推送到本 Hub 仓库，另一个工作流每日将发布内容镜像到 ModelScope / Three GitHub Actions workflows rebuild and push this Hub repo, while a fourth mirrors the published content to ModelScope every day：
 
 | 工作流 Workflow | 触发节奏 Schedule | 推送的内容 What it pushes |
 |---|---|---|
 | `collect_papers` | 每月 15 号 16:00 UTC + 手动触发 · 15th of every month at 16:00 UTC + `workflow_dispatch` | 增量抓取新发现的会议/年份组合 · Incremental crawl of newly-discovered conference/year combinations |
 | `backfill_abstracts` | 每月 1 号 00:00 UTC + 手动触发 · 1st of every month at 00:00 UTC + `workflow_dispatch` | 为已有论文回填 `paper_abstract` · Adds `paper_abstract` for papers that were collected without one |
 | `update_readme` | 每天 00:20 UTC + 手动触发 · Daily at 00:20 UTC + `workflow_dispatch` | 每日从最新 HF 缓存刷新 GitHub 中英文 README 与统计，并同步 HF README；当输入参数 `mode=force` 时执行全量重建 · Refreshes both GitHub READMEs and statistics from the latest HF cache every day, then syncs the HF README; performs a full rebuild only when invoked with `mode=force` |
+| `sync_modelscope` | 每天 + 手动触发 · Daily + `workflow_dispatch` | 将 README、主缓存、可选仓库配置与四张统计图镜像到 ModelScope；支持 dry-run · Mirrors the README, main cache, optional repository configuration and four charts to ModelScope, with dry-run support |
 
-每次推送都使用 Hugging Face 的 `parent_commit` 乐观锁机制，避免并发覆盖。Each push uses Hugging Face's `parent_commit` optimistic-lock mechanism to avoid silently overwriting concurrent updates.
+每次推送到 Hugging Face 时都使用 `parent_commit` 乐观锁机制，避免并发覆盖；ModelScope 镜像从固定 HF 提交下载，并通过大小与 SHA-256 跳过未变化文件及验证上传结果。Each Hugging Face push uses the `parent_commit` optimistic-lock mechanism to avoid silently overwriting concurrent updates. The ModelScope mirror downloads a pinned HF revision and uses file size and SHA-256 to skip unchanged files and verify uploads.
 
 ---
 
@@ -165,6 +177,8 @@ No need to download the dataset — try the web search directly:
 如果你需要完整的搜索 Web UI（智能搜索 + Web of Science 风格的高级查询 DSL）、REST API（`/api/v1/*`）、抓取 / 合并 / 摘要回填流水线源码、收录会议范围、统计仪表盘、项目截图或贡献指南，请前往 GitHub 项目仓库。If you are looking for the full search Web UI (smart search + Web-of-Science-style advanced query DSL), the REST API (`/api/v1/*`), the crawling / merging / abstract-backfill pipelines source code, conference coverage, statistics dashboards, screenshots or contribution guidelines, please visit the GitHub repository.
 
 👉 **[github.com/youngfish42/PaperVault](https://github.com/youngfish42/PaperVault)**
+
+每日镜像 · Daily mirror: **[modelscope.cn/datasets/youngfish42/PaperVault](https://www.modelscope.cn/datasets/youngfish42/PaperVault)**
 
 ---
 

@@ -14,4 +14,4 @@
 
 4. 让智能体调用 `search_papers`。
 
-完整参数、DSL 示例和结果展示约定见 `SKILL.md`。Skill 本身不包含会持续更新的论文缓存；缓存仍由 PaperVault 仓库或 Hugging Face Dataset 提供。
+完整参数、DSL 示例和结果展示约定见 `SKILL.md`。Skill 本身不包含会持续更新的论文缓存；缓存可由 PaperVault 仓库、[Hugging Face Dataset（权威源）](https://huggingface.co/datasets/youngfish42/PaperVault)或 [ModelScope Dataset（每日镜像）](https://www.modelscope.cn/datasets/youngfish42/PaperVault)获取。

@@ -7,6 +7,9 @@
 <p align="center">
   🌐 Live site：<a href="https://papervault.top"><strong>papervault.top</strong></a>
 </p>
+<p align="center">
+  📦 Dataset：<a href="https://huggingface.co/datasets/youngfish42/PaperVault"><strong>Hugging Face</strong></a> · <a href="https://www.modelscope.cn/datasets/youngfish42/PaperVault"><strong>ModelScope</strong></a>
+</p>
 
 <p align="center">
   <a href="https://papervault.top"><img src="./pics/screenshot/web.en.jpg" alt="PaperVault web search UI" width="850" /></a>
@@ -38,9 +41,9 @@ PaperVault aggregates paper metadata from top-tier conferences and journals scat
 - For the latest corpus scale and coverage, see [Data Statistics](#bar_chart-data-statistics) and [Coverage](#open_book-coverage) below.
 
 ### How to access the corpus
-- Data is continuously published as gzip-compressed JSON Lines on the Hugging Face Dataset [`youngfish42/PaperVault`](https://huggingface.co/datasets/youngfish42/PaperVault).
-- Data-only consumption: download `cache/cache.jsonl.gz` via `huggingface-cli`, or read it directly through Hugging Face's auto-generated Parquet view — no need to clone this repository.
-- In-project usage: every entry script fetches the latest cache from Hugging Face on startup and writes back when finished; developers only need to set `HF_TOKEN` and `PAPERVAULT_HF_REPO_ID`.
+- Data is continuously published as gzip-compressed JSON Lines on the Hugging Face Dataset [`youngfish42/PaperVault`](https://huggingface.co/datasets/youngfish42/PaperVault), with a daily mirror on [ModelScope](https://www.modelscope.cn/datasets/youngfish42/PaperVault).
+- Data-only consumption: download `cache/cache.jsonl.gz` via `huggingface-cli` or `ms-hub`, or read it directly through Hugging Face's auto-generated Parquet view — no need to clone this repository.
+- In-project usage: every entry script fetches the latest cache from Hugging Face on startup and writes back when finished; developers only need to set `HF_TOKEN` and `PAPERVAULT_HF_REPO_ID`. ModelScope is a publication mirror and is not used for runtime reads or writes.
 - Full commands, code samples and offline mode are documented in the [Dataset Access](#inbox_tray-dataset-access) section below.
 
 ### Search service at a glance
@@ -84,11 +87,13 @@ PaperVault aggregates paper metadata from top-tier conferences and journals scat
 
 ## :inbox_tray: Dataset Access
 
-The core data artifact `cache/cache.jsonl.gz` (papers with titles, authors, abstracts, links, and code URLs) is published as a companion dataset on Hugging Face:
+The core data artifact `cache/cache.jsonl.gz` (papers with titles, authors, abstracts, links, and code URLs) is published as a companion dataset on Hugging Face and mirrored to ModelScope every day:
 
-> 📦 **Hugging Face Dataset: [`youngfish42/PaperVault`](https://huggingface.co/datasets/youngfish42/PaperVault)**
+> 📦 **Hugging Face Dataset (authoritative source): [`youngfish42/PaperVault`](https://huggingface.co/datasets/youngfish42/PaperVault)**
 >
-> Published as gzip-compressed JSON Lines (`cache/cache.jsonl.gz`); Hugging Face automatically materialises a Parquet view of the dataset that can be consumed via its Datasets / Parquet APIs.
+> 📦 **ModelScope Dataset (daily mirror): [`youngfish42/PaperVault`](https://www.modelscope.cn/datasets/youngfish42/PaperVault)**
+>
+> Both platforms provide the main cache as gzip-compressed JSON Lines (`cache/cache.jsonl.gz`), together with the README, repository configuration and charts. Hugging Face also materialises a Parquet view that can be consumed via its Datasets / Parquet APIs. The mirror workflow runs daily.
 
 ### Option 1: Download the dataset only (recommended for getting started)
 
@@ -99,6 +104,15 @@ pip install huggingface_hub
 
 huggingface-cli download youngfish42/PaperVault \
     cache/cache.jsonl.gz --repo-type dataset --local-dir .
+```
+
+You can also download the same file from the ModelScope mirror:
+
+```bash
+pip install modelscope-hub
+
+ms-hub download youngfish42/PaperVault cache/cache.jsonl.gz \
+    --repo-type dataset --local-dir .
 ```
 
 Read example:
