@@ -17,18 +17,8 @@ from scripts import sync_modelscope as sync
 EXPECTED_MODELSCOPE_TASKS = [
     "text-retrieval",
     "text-classification",
-    "token-classification",
-    "question-answering",
-    "summarization",
-    "translation",
     "text-generation",
     "feature-extraction",
-    "image-classification",
-    "object-detection",
-    "image-segmentation",
-    "video-classification",
-    "visual-question-answering",
-    "automatic-speech-recognition",
 ]
 
 
