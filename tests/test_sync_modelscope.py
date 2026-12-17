@@ -165,7 +165,7 @@ def test_render_modelscope_readme_uses_platform_specific_content():
         }
     ]
     assert "task_categories:" not in rendered
-    assert "tasks:" not in metadata
+    assert "tasks" not in metadata
     assert "abstract_backfill_progress" not in rendered
     assert "Dataset Viewer 与" not in rendered
     assert "datasets.load_dataset" not in rendered
