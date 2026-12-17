@@ -4784,8 +4784,8 @@ z
    </g>
    <g id="patch_20">
     <path d="M 231.982812 255.976854 
-L 251.198119 255.976854 
-L 251.198119 273.607192 
+L 251.20443 255.976854 
+L 251.20443 273.607192 
 L 231.982812 273.607192 
 z
 " clip-path="url(#p0d3432667f)" style="fill: #8c8c8c"/>
@@ -5288,13 +5288,13 @@ z
     </g>
    </g>
    <g id="text_32">
-    <!-- 9,134 -->
-    <g style="fill: #444444" transform="translate(255.279523 267.34296) scale(0.09 -0.09)">
+    <!-- 9,137 -->
+    <g style="fill: #444444" transform="translate(255.285834 267.34296) scale(0.09 -0.09)">
      <use xlink:href="#NotoSansCJKjp-Regular-39"/>
      <use xlink:href="#NotoSansCJKjp-Regular-2c" transform="translate(55.499985 0)"/>
      <use xlink:href="#NotoSansCJKjp-Regular-31" transform="translate(83.299973 0)"/>
      <use xlink:href="#NotoSansCJKjp-Regular-33" transform="translate(138.799957 0)"/>
-     <use xlink:href="#NotoSansCJKjp-Regular-34" transform="translate(194.299942 0)"/>
+     <use xlink:href="#NotoSansCJKjp-Regular-37" transform="translate(194.299942 0)"/>
     </g>
    </g>
    <g id="text_33">
