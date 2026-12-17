@@ -23,11 +23,11 @@
 
 | Publication | Category | Last updated | Recently added | Papers indexed |
 |---|---|---|---:|---:|
+| [`ICSE2026`](https://papervault.top/#/advanced?q=SO%3DICSE%20AND%20PY%3D2026&run=1) | Software Engineering / Systems / PL | 2026-12-18 | 321 | 393 |
 | [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI%20AND%20PY%3D2025&run=1) | Computer Graphics & Multimedia | 2026-12-08 | 28 | 1,888 |
 | [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR%20AND%20PY%3D2026&run=1) | Artificial Intelligence | 2026-11-28 | 58 | 5,409 |
 | [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC%20AND%20PY%3D2026&run=1) | Theoretical Computer Science | 2026-11-28 | 19 | 69 |
 | [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2026&run=1) | Others | 2026-11-17 | 15 | 98 |
-| [`AI2026`](https://papervault.top/#/advanced?q=SO%3DAI%20AND%20PY%3D2026&run=1) | Artificial Intelligence | 2026-11-12 | 23 | 105 |
 
 <!-- recent-publications-end -->
 
@@ -57,9 +57,9 @@ PaperVault aggregates paper metadata from top-tier conferences and journals scat
 
 <!-- recent-update-start -->
 
-- 📅 **Last Updated**: 2026-12-08
-- 🆕 **New Papers This Update**: 28
-- 📊 **Database Scale**: 717,581 papers / 129 publication series / 680,028 with abstracts / 107,177 with code
+- 📅 **Last Updated**: 2026-12-18
+- 🆕 **New Papers This Update**: 321
+- 📊 **Database Scale**: 717,902 papers / 129 publication series / 680,028 with abstracts / 107,177 with code
 
 <!-- recent-update-end -->
 

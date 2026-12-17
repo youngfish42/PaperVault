@@ -1,8 +1,14 @@
 {
-  "last_update": "2026-12-08",
-  "new_papers": 28,
+  "last_update": "2026-12-18",
+  "new_papers": 321,
   "new_conferences": 0,
   "recent_publications": [
+    {
+      "conf": "ICSE2026",
+      "updated_at": "2026-12-18",
+      "new_papers": 321,
+      "paper_count": 393
+    },
     {
       "conf": "MICCAI2025",
       "updated_at": "2026-12-08",
@@ -26,12 +32,6 @@
       "updated_at": "2026-11-17",
       "new_papers": 15,
       "paper_count": 98
-    },
-    {
-      "conf": "AI2026",
-      "updated_at": "2026-11-12",
-      "new_papers": 23,
-      "paper_count": 105
     }
   ]
 }

@@ -4672,8 +4672,8 @@ z
    </g>
    <g id="patch_6">
     <path d="M 231.982812 167.82516 
-L 289.733918 167.82516 
-L 289.733918 185.455498 
+L 290.40921 167.82516 
+L 290.40921 185.455498 
 L 231.982812 185.455498 
 z
 " clip-path="url(#p0d3432667f)" style="fill: #dd8452; opacity: 0.26"/>
@@ -5108,8 +5108,8 @@ z
     </g>
    </g>
    <g id="text_25">
-    <!-- 27,452 -->
-    <g style="fill: #1a1a1a" transform="translate(293.815322 179.555173) scale(0.1 -0.1)">
+    <!-- 27,773 -->
+    <g style="fill: #1a1a1a" transform="translate(294.490613 179.555173) scale(0.1 -0.1)">
      <defs>
       <path id="NotoSansCJKjp-Bold-37" d="M 1190 0 
 L 2138 0 
@@ -5121,35 +5121,13 @@ L 2451 3949
 C 1549 2694 1274 1645 1190 0 
 z
 " transform="scale(0.015625)"/>
-      <path id="NotoSansCJKjp-Bold-34" d="M 2157 0 
-L 3034 0 
-L 3034 1229 
-L 3597 1229 
-L 3597 1946 
-L 3034 1946 
-L 3034 4742 
-L 1901 4742 
-L 134 1869 
-L 134 1229 
-L 2157 1229 
-L 2157 0 
-z
-M 2157 1946 
-L 1050 1946 
-L 1786 3123 
-C 1920 3379 2048 3642 2163 3898 
-L 2195 3898 
-C 2176 3616 2157 3187 2157 2912 
-L 2157 1946 
-z
-" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#NotoSansCJKjp-Bold-32"/>
      <use xlink:href="#NotoSansCJKjp-Bold-37" transform="translate(58.999985 0)"/>
      <use xlink:href="#NotoSansCJKjp-Bold-2c" transform="translate(117.999969 0)"/>
-     <use xlink:href="#NotoSansCJKjp-Bold-34" transform="translate(150.499954 0)"/>
-     <use xlink:href="#NotoSansCJKjp-Bold-35" transform="translate(209.499939 0)"/>
-     <use xlink:href="#NotoSansCJKjp-Bold-32" transform="translate(268.499924 0)"/>
+     <use xlink:href="#NotoSansCJKjp-Bold-37" transform="translate(150.499954 0)"/>
+     <use xlink:href="#NotoSansCJKjp-Bold-37" transform="translate(209.499939 0)"/>
+     <use xlink:href="#NotoSansCJKjp-Bold-33" transform="translate(268.499924 0)"/>
     </g>
    </g>
    <g id="text_26">
@@ -5189,6 +5167,30 @@ z
    <g id="text_27">
     <!-- 67,468 -->
     <g style="fill: #1a1a1a" transform="translate(377.997467 208.939071) scale(0.1 -0.1)">
+     <defs>
+      <path id="NotoSansCJKjp-Bold-34" d="M 2157 0 
+L 3034 0 
+L 3034 1229 
+L 3597 1229 
+L 3597 1946 
+L 3034 1946 
+L 3034 4742 
+L 1901 4742 
+L 134 1869 
+L 134 1229 
+L 2157 1229 
+L 2157 0 
+z
+M 2157 1946 
+L 1050 1946 
+L 1786 3123 
+C 1920 3379 2048 3642 2163 3898 
+L 2195 3898 
+C 2176 3616 2157 3187 2157 2912 
+L 2157 1946 
+z
+" transform="scale(0.015625)"/>
+     </defs>
      <use xlink:href="#NotoSansCJKjp-Bold-36"/>
      <use xlink:href="#NotoSansCJKjp-Bold-37" transform="translate(58.999985 0)"/>
      <use xlink:href="#NotoSansCJKjp-Bold-2c" transform="translate(117.999969 0)"/>

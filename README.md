@@ -23,11 +23,11 @@
 
 | 刊物 | 分类 | 最近更新 | 最近新增 | 累计收录 |
 |---|---|---|---:|---:|
+| [`ICSE2026`](https://papervault.top/#/advanced?q=SO%3DICSE%20AND%20PY%3D2026&run=1) | 软件工程/系统软件/程序设计语言 | 2026-12-18 | 321 篇 | 393 篇 |
 | [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI%20AND%20PY%3D2025&run=1) | 计算机图形学与多媒体 | 2026-12-08 | 28 篇 | 1,888 篇 |
 | [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR%20AND%20PY%3D2026&run=1) | 人工智能 | 2026-11-28 | 58 篇 | 5,409 篇 |
 | [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC%20AND%20PY%3D2026&run=1) | 计算机科学理论 | 2026-11-28 | 19 篇 | 69 篇 |
 | [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2026&run=1) | 其他 | 2026-11-17 | 15 篇 | 98 篇 |
-| [`AI2026`](https://papervault.top/#/advanced?q=SO%3DAI%20AND%20PY%3D2026&run=1) | 人工智能 | 2026-11-12 | 23 篇 | 105 篇 |
 
 <!-- recent-publications-end -->
 
@@ -57,9 +57,9 @@ PaperVault 把分散在 ACL Anthology、OpenReview、CVF Open Access、NeurIPS P
 
 <!-- recent-update-start -->
 
-- 📅 **最近更新日期**: 2026-12-08
-- 🆕 **本次新增论文**: 28 篇
-- 📊 **数据库规模**: 717,581 篇论文 / 129 个刊物系列 / 680,028 篇含摘要 / 107,177 篇含开源代码
+- 📅 **最近更新日期**: 2026-12-18
+- 🆕 **本次新增论文**: 321 篇
+- 📊 **数据库规模**: 717,902 篇论文 / 129 个刊物系列 / 680,028 篇含摘要 / 107,177 篇含开源代码
 
 <!-- recent-update-end -->
 
