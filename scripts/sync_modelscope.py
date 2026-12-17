@@ -41,12 +41,38 @@ class LocalFile:
 
 
 MODELSCOPE_FRONTMATTER = """---
-tasks:
-  - text-retrieval
-  - text-classification
-  - text-generation
-  - feature-extraction
 license: GPL-3.0
+pretty_name: PaperVault
+size_categories:
+  - 100K<n<1M
+tags:
+  - papers
+  - academic
+  - bibliography
+  - nlp
+  - computer-vision
+  - machine-learning
+text:
+  text-classification:
+    languages:
+      - en
+  text-generation:
+    languages:
+      - en
+  feature-extraction:
+    languages:
+      - en
+  sentence-similarity:
+    languages:
+      - en
+  fill-mask:
+    languages:
+      - en
+configs:
+  - config_name: papers
+    data_files:
+      - split: train
+        path: "cache/cache.jsonl.gz"
 ---
 
 """
