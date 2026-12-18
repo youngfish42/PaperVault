@@ -4760,8 +4760,8 @@ z
    </g>
    <g id="patch_17">
     <path d="M 231.982812 167.82516 
-L 234.381044 167.82516 
-L 234.381044 185.455498 
+L 234.397874 167.82516 
+L 234.397874 185.455498 
 L 231.982812 185.455498 
 z
 " clip-path="url(#p0d3432667f)" style="fill: #dd8452"/>
@@ -5131,8 +5131,8 @@ z
     </g>
    </g>
    <g id="text_26">
-    <!-- 1,140 -->
-    <g style="fill: #444444" transform="translate(238.462448 179.191267) scale(0.09 -0.09)">
+    <!-- 1,148 -->
+    <g style="fill: #444444" transform="translate(238.479278 179.191267) scale(0.09 -0.09)">
      <defs>
       <path id="NotoSansCJKjp-Regular-34" d="M 2176 0 
 L 2726 0 
@@ -5161,7 +5161,7 @@ z
      <use xlink:href="#NotoSansCJKjp-Regular-2c" transform="translate(55.499985 0)"/>
      <use xlink:href="#NotoSansCJKjp-Regular-31" transform="translate(83.299973 0)"/>
      <use xlink:href="#NotoSansCJKjp-Regular-34" transform="translate(138.799957 0)"/>
-     <use xlink:href="#NotoSansCJKjp-Regular-30" transform="translate(194.299942 0)"/>
+     <use xlink:href="#NotoSansCJKjp-Regular-38" transform="translate(194.299942 0)"/>
     </g>
    </g>
    <g id="text_27">
