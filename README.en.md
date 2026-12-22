@@ -59,7 +59,7 @@ PaperVault aggregates paper metadata from top-tier conferences and journals scat
 
 - 📅 **Last Updated**: 2026-12-18
 - 🆕 **New Papers This Update**: 321
-- 📊 **Database Scale**: 717,902 papers / 129 publication series / 680,095 with abstracts / 107,243 with code
+- 📊 **Database Scale**: 717,902 papers / 129 publication series / 680,095 with abstracts / 107,245 with code
 
 <!-- recent-update-end -->
 
