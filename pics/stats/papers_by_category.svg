@@ -4792,8 +4792,8 @@ z
    </g>
    <g id="patch_21">
     <path d="M 231.982812 285.360752 
-L 396.57725 285.360752 
-L 396.57725 302.99109 
+L 396.585665 285.360752 
+L 396.585665 302.99109 
 L 231.982812 302.99109 
 z
 " clip-path="url(#p0d3432667f)" style="fill: #e3a018"/>
@@ -4808,8 +4808,8 @@ z
    </g>
    <g id="patch_23">
     <path d="M 231.982812 344.128547 
-L 238.710484 344.128547 
-L 238.710484 361.758886 
+L 238.723106 344.128547 
+L 238.723106 361.758886 
 L 231.982812 361.758886 
 z
 " clip-path="url(#p0d3432667f)" style="fill: #a0c4e8"/>
@@ -5310,14 +5310,14 @@ z
     </g>
    </g>
    <g id="text_34">
-    <!-- 78,240 -->
-    <g style="fill: #444444" transform="translate(400.658654 296.726858) scale(0.09 -0.09)">
+    <!-- 78,244 -->
+    <g style="fill: #444444" transform="translate(400.667069 296.726858) scale(0.09 -0.09)">
      <use xlink:href="#NotoSansCJKjp-Regular-37"/>
      <use xlink:href="#NotoSansCJKjp-Regular-38" transform="translate(55.499985 0)"/>
      <use xlink:href="#NotoSansCJKjp-Regular-2c" transform="translate(110.999969 0)"/>
      <use xlink:href="#NotoSansCJKjp-Regular-32" transform="translate(138.799957 0)"/>
      <use xlink:href="#NotoSansCJKjp-Regular-34" transform="translate(194.299942 0)"/>
-     <use xlink:href="#NotoSansCJKjp-Regular-30" transform="translate(249.799927 0)"/>
+     <use xlink:href="#NotoSansCJKjp-Regular-34" transform="translate(249.799927 0)"/>
     </g>
    </g>
    <g id="text_35">
@@ -5351,13 +5351,13 @@ z
     </g>
    </g>
    <g id="text_38">
-    <!-- 3,198 -->
-    <g style="fill: #444444" transform="translate(242.791887 355.494654) scale(0.09 -0.09)">
+    <!-- 3,204 -->
+    <g style="fill: #444444" transform="translate(242.80451 355.494654) scale(0.09 -0.09)">
      <use xlink:href="#NotoSansCJKjp-Regular-33"/>
      <use xlink:href="#NotoSansCJKjp-Regular-2c" transform="translate(55.499985 0)"/>
-     <use xlink:href="#NotoSansCJKjp-Regular-31" transform="translate(83.299973 0)"/>
-     <use xlink:href="#NotoSansCJKjp-Regular-39" transform="translate(138.799957 0)"/>
-     <use xlink:href="#NotoSansCJKjp-Regular-38" transform="translate(194.299942 0)"/>
+     <use xlink:href="#NotoSansCJKjp-Regular-32" transform="translate(83.299973 0)"/>
+     <use xlink:href="#NotoSansCJKjp-Regular-30" transform="translate(138.799957 0)"/>
+     <use xlink:href="#NotoSansCJKjp-Regular-34" transform="translate(194.299942 0)"/>
     </g>
    </g>
    <g id="text_39">

@@ -1737,38 +1737,14 @@ z
     </g>
    </g>
    <g id="text_9">
-    <!-- 107,245 -->
+    <!-- 107,255 -->
     <g style="fill: #dd8452" transform="translate(733.675 69.5825) scale(0.32 -0.32)">
-     <defs>
-      <path id="NotoSansCJKjp-Black-34" d="M 2144 0 
-L 3206 0 
-L 3206 1190 
-L 3731 1190 
-L 3731 2054 
-L 3206 2054 
-L 3206 4768 
-L 1798 4768 
-L 141 1978 
-L 141 1190 
-L 2144 1190 
-L 2144 0 
-z
-M 2144 2054 
-L 1229 2054 
-L 1773 2995 
-C 1907 3264 2035 3539 2157 3814 
-L 2182 3814 
-C 2170 3507 2144 3053 2144 2752 
-L 2144 2054 
-z
-" transform="scale(0.015625)"/>
-     </defs>
      <use xlink:href="#NotoSansCJKjp-Black-31"/>
      <use xlink:href="#NotoSansCJKjp-Black-30" transform="translate(60.899994 0)"/>
      <use xlink:href="#NotoSansCJKjp-Black-37" transform="translate(121.799988 0)"/>
      <use xlink:href="#NotoSansCJKjp-Black-2c" transform="translate(182.699982 0)"/>
      <use xlink:href="#NotoSansCJKjp-Black-32" transform="translate(217.799973 0)"/>
-     <use xlink:href="#NotoSansCJKjp-Black-34" transform="translate(278.699966 0)"/>
+     <use xlink:href="#NotoSansCJKjp-Black-35" transform="translate(278.699966 0)"/>
      <use xlink:href="#NotoSansCJKjp-Black-35" transform="translate(339.59996 0)"/>
     </g>
    </g>
