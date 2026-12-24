@@ -29,6 +29,8 @@ CHART_PATHS = (
 REQUIRED_PATHS = (README_PATH, CACHE_PATH, *CHART_PATHS, LOADER_PATH)
 OPTIONAL_PATHS = (GITATTRIBUTES_PATH,)
 MIRROR_PATHS = (*REQUIRED_PATHS, *OPTIONAL_PATHS)
+LFS_PATHS = (CACHE_PATH, *CHART_PATHS)
+LFS_ATTRIBUTES = "filter=lfs diff=lfs merge=lfs -text"
 DEFAULT_TARGET_REPO = "youngfish42/PaperVault"
 
 
@@ -195,6 +197,15 @@ def render_modelscope_readme(content: str) -> str:
         replacement=MODELSCOPE_CADENCE + "\n\n---\n\n",
     )
     return MODELSCOPE_FRONTMATTER + content.lstrip()
+
+
+def render_modelscope_gitattributes(content: str) -> str:
+    lines = content.splitlines()
+    for relative_path in LFS_PATHS:
+        rule = f'"/{relative_path}" {LFS_ATTRIBUTES}'
+        if rule not in lines:
+            lines.append(rule)
+    return "\n".join(lines) + "\n"
 
 
 def _sha256(path: Path) -> str:
@@ -517,6 +528,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             encoding="utf-8",
         )
         (snapshot_dir / LOADER_PATH).write_text(MODELSCOPE_LOADER, encoding="utf-8")
+        gitattributes_path = snapshot_dir / GITATTRIBUTES_PATH
+        if gitattributes_path.is_file():
+            gitattributes_path.write_text(
+                render_modelscope_gitattributes(
+                    gitattributes_path.read_text(encoding="utf-8")
+                ),
+                encoding="utf-8",
+            )
         files, cache_rows = collect_local_files(snapshot_dir)
         print(f"[+] HF revision {source_revision}: {len(files)} mirror files, {cache_rows} papers")
 

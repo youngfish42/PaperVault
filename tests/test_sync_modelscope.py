@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import logging
 import shutil
@@ -176,6 +177,17 @@ def test_render_modelscope_readme_uses_platform_specific_content():
     assert "dataset-card:hf-" not in rendered
 
 
+def test_render_modelscope_gitattributes_predeclares_lfs_paths_idempotently():
+    source = '*.gz filter=lfs diff=lfs merge=lfs -text\n# existing comment\n'
+
+    rendered = sync.render_modelscope_gitattributes(source)
+
+    assert rendered.startswith(source)
+    for relative_path in sync.LFS_PATHS:
+        assert rendered.count(f'"/{relative_path}" {sync.LFS_ATTRIBUTES}') == 1
+    assert sync.render_modelscope_gitattributes(rendered) == rendered
+
+
 def test_modelscope_loader_is_nonempty_valid_python():
     assert sync.MODELSCOPE_LOADER.strip()
     compile(sync.MODELSCOPE_LOADER, sync.LOADER_PATH, "exec")
@@ -328,9 +340,18 @@ def test_safe_exception_message_redacts_urls_and_credentials():
 
 
 class FakeModelScopeApi:
-    def __init__(self, remote=None, *, apply_uploads=True, fail_auth=False, fail_upload=False):
+    def __init__(
+        self,
+        remote=None,
+        *,
+        apply_uploads=True,
+        auto_track_lfs=False,
+        fail_auth=False,
+        fail_upload=False,
+    ):
         self.remote = remote or {}
         self.apply_uploads = apply_uploads
+        self.auto_track_lfs = auto_track_lfs
         self.fail_auth = fail_auth
         self.fail_upload = fail_upload
         self.uploads = []
@@ -367,6 +388,24 @@ class FakeModelScopeApi:
                 sync._sha256(path),
             )
             self.remote[relative] = _remote(local)
+        if self.auto_track_lfs:
+            attributes_path = Path(kwargs["folder_path"]) / sync.GITATTRIBUTES_PATH
+            raw_attributes = attributes_path.read_bytes()
+            newline = "\r\n" if b"\r\n" in raw_attributes else "\n"
+            lines = raw_attributes.decode("utf-8").splitlines()
+            for path in Path(kwargs["folder_path"]).rglob("*.svg"):
+                relative = path.relative_to(kwargs["folder_path"]).as_posix()
+                rule = f'"/{relative}" {sync.LFS_ATTRIBUTES}'
+                if rule not in lines:
+                    lines.append(rule)
+            content = (newline.join(lines) + newline).encode("utf-8")
+            self.remote[sync.GITATTRIBUTES_PATH] = SimpleNamespace(
+                path=sync.GITATTRIBUTES_PATH,
+                size=len(content),
+                sha256=hashlib.sha256(content).hexdigest(),
+                lfs=None,
+                is_dir=False,
+            )
 
 
 def _install_fake_modelscope(monkeypatch, api):
@@ -420,6 +459,26 @@ def test_main_uploads_changes_and_verifies_remote(tmp_path, monkeypatch, capsys)
     assert (tmp_path / "staging" / sync.LOADER_PATH).read_text(encoding="utf-8") == sync.MODELSCOPE_LOADER
 
 
+def test_main_predeclares_lfs_rules_for_modelscope(tmp_path, monkeypatch, capsys):
+    api = FakeModelScopeApi(auto_track_lfs=True)
+    _install_fake_modelscope(monkeypatch, api)
+    _mock_hf_download(monkeypatch)
+    _set_main_env(monkeypatch)
+
+    first_result = sync.main(["--work-dir", str(tmp_path)])
+    second_result = sync.main(["--work-dir", str(tmp_path)])
+
+    assert first_result == 0
+    assert second_result == 0
+    assert len(api.uploads) == 1
+    assert "no upload needed" in capsys.readouterr().out
+    attributes = (tmp_path / "snapshot" / sync.GITATTRIBUTES_PATH).read_text(
+        encoding="utf-8"
+    )
+    for relative_path in sync.LFS_PATHS:
+        assert f'"/{relative_path}" {sync.LFS_ATTRIBUTES}' in attributes
+
+
 def test_main_write_only_token_does_not_require_whoami(tmp_path, monkeypatch):
     api = FakeModelScopeApi()
     _install_fake_modelscope(monkeypatch, api)
@@ -459,6 +518,13 @@ def test_main_noop_does_not_create_empty_commit(tmp_path, monkeypatch, capsys):
     readme_path = expected / "README.md"
     readme_path.write_text(
         sync.render_modelscope_readme(readme_path.read_text(encoding="utf-8")),
+        encoding="utf-8",
+    )
+    gitattributes_path = expected / sync.GITATTRIBUTES_PATH
+    gitattributes_path.write_text(
+        sync.render_modelscope_gitattributes(
+            gitattributes_path.read_text(encoding="utf-8")
+        ),
         encoding="utf-8",
     )
     local_files, _ = sync.collect_local_files(expected)
