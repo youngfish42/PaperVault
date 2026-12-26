@@ -1,0 +1,64 @@
+name: Sync ModelScope
+
+env:
+  PYTHON_VERSION: "3.10"
+
+on:
+  schedule:
+    # 每天北京时间 11:47（UTC 03:37）镜像一次 HF 固定提交快照。
+    - cron: "37 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "仅下载并比较文件，不写入 ModelScope"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: papervault-modelscope-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      PAPERVAULT_HF_REPO_ID: ${{ vars.PAPERVAULT_HF_REPO_ID }}
+      MODELSCOPE_API_TOKEN: ${{ secrets.MODELSCOPE_API_TOKEN }}
+      MODELSCOPE_REPO_ID: ${{ vars.MODELSCOPE_REPO_ID || 'youngfish42/PaperVault' }}
+      MODELSCOPE_SYNC_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      HF_HUB_DISABLE_XET: "1"
+      GIT_LFS_SKIP_SMUDGE: "1"
+    steps:
+      - name: Checkout (no LFS)
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-modelscope-sync-v1
+
+      - name: Install hub clients
+        run: |
+          python -m pip install --upgrade pip
+          pip install "huggingface_hub>=0.34,<2" "modelscope-hub>=0.7,<1"
+
+      - name: Mirror HF README, main cache and charts
+        run: |
+          args=(--work-dir "$RUNNER_TEMP/modelscope-sync")
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python scripts/sync_modelscope.py "${args[@]}"
