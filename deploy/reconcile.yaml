@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: papervault-release, namespace: papervault}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: papervault-release, namespace: papervault}
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [papervault]
+    verbs: [get, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: papervault-release, namespace: papervault}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: papervault-release}
+subjects:
+  - {kind: ServiceAccount, name: papervault-release, namespace: papervault}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: papervault-release, namespace: papervault}
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 120
+      backoffLimit: 1
+      template:
+        spec:
+          serviceAccountName: papervault-release
+          restartPolicy: Never
+          dnsPolicy: Default
+          nodeSelector: {kubernetes.io/hostname: turn-kor1}
+          tolerations:
+            - {key: node.kubernetes.io/role, value: edge, effect: NoSchedule}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: release
+              image: python:3.12-alpine
+              command: ["python", "-B", "/scripts/reconcile.py"]
+              resources:
+                requests: {cpu: 10m, memory: 24Mi}
+                limits: {cpu: 200m, memory: 96Mi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              volumeMounts:
+                - {name: script, mountPath: /scripts, readOnly: true}
+          volumes:
+            - name: script
+              configMap: {name: papervault-release}

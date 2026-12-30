@@ -1,0 +1,81 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: papervault-caddy, namespace: papervault}
+spec:
+  storageClassName: local-path
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: 100Mi}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: papervault-caddy, namespace: papervault}
+data:
+  Caddyfile: |
+    {
+      admin off
+      servers {
+        protocols h1 h2
+      }
+      http_port 8080
+      https_port 8443
+    }
+    http://papervault.top, http://www.papervault.top {
+      redir https://papervault.top{uri} permanent
+    }
+    https://www.papervault.top {
+      redir https://papervault.top{uri} permanent
+    }
+    https://papervault.top {
+      reverse_proxy http://{$PAPERVAULT_SERVICE_HOST}
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: papervault-caddy, namespace: papervault}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: papervault-caddy}
+  template:
+    metadata:
+      labels: {app: papervault-caddy}
+    spec:
+      nodeSelector: {kubernetes.io/hostname: turn-kor1}
+      tolerations:
+        - {key: node.kubernetes.io/role, value: edge, effect: NoSchedule}
+      dnsPolicy: Default
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: caddy
+          image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {cpu: 500m, memory: 192Mi}
+          readinessProbe:
+            tcpSocket: {port: 8443}
+          volumeMounts:
+            - {name: config, mountPath: /etc/caddy, readOnly: true}
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: config
+          configMap: {name: papervault-caddy}
+        - name: data
+          persistentVolumeClaim: {claimName: papervault-caddy}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: papervault-caddy, namespace: papervault}
+spec:
+  selector: {app: papervault-caddy}
+  ports:
+    - {name: http, port: 80, targetPort: 8080}
+    - {name: https, port: 443, targetPort: 8443}
