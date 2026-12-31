@@ -1,37 +1,37 @@
 {
-  "last_update": "2026-12-18",
-  "new_papers": 321,
-  "new_conferences": 0,
+  "last_update": "2027-01-01",
+  "new_papers": 150,
+  "new_conferences": 13,
   "recent_publications": [
     {
-      "conf": "ICSE2026",
-      "updated_at": "2026-12-18",
-      "new_papers": 321,
-      "paper_count": 393
+      "conf": "CEUS2027",
+      "updated_at": "2027-01-01",
+      "new_papers": 49,
+      "paper_count": 49
     },
     {
-      "conf": "MICCAI2025",
-      "updated_at": "2026-12-08",
+      "conf": "TC2027",
+      "updated_at": "2027-01-01",
+      "new_papers": 33,
+      "paper_count": 33
+    },
+    {
+      "conf": "TIP2027",
+      "updated_at": "2027-01-01",
       "new_papers": 28,
-      "paper_count": 1888
+      "paper_count": 28
     },
     {
-      "conf": "ICLR2026",
-      "updated_at": "2026-11-28",
-      "new_papers": 58,
-      "paper_count": 5409
-    },
-    {
-      "conf": "IANDC2026",
-      "updated_at": "2026-11-28",
-      "new_papers": 19,
-      "paper_count": 69
-    },
-    {
-      "conf": "CEUS2026",
-      "updated_at": "2026-11-17",
+      "conf": "AI2027",
+      "updated_at": "2027-01-01",
       "new_papers": 15,
-      "paper_count": 98
+      "paper_count": 15
+    },
+    {
+      "conf": "TPDS2027",
+      "updated_at": "2027-01-01",
+      "new_papers": 10,
+      "paper_count": 10
     }
   ]
 }

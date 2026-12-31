@@ -21587,7 +21587,7 @@
     },
     "DBLP::https://dblp.org/db/conf/icmcs/icme2026.html": {
       "name": "ICME2026",
-      "ts": "2026-11-28T10:08:48",
+      "ts": "2027-01-01T07:33:32",
       "empty": true
     },
     "DBLP::https://dblp.org/db/conf/isca/isca2026.html": {
@@ -23676,7 +23676,7 @@
     },
     "DBLP::https://dblp.org/db/journals/staeors/staeors18.html": {
       "name": "JSTARS2025",
-      "ts": "2026-11-28T10:11:02",
+      "ts": "2027-01-01T07:46:15",
       "empty": true
     },
     "DBLP::https://dblp.org/db/journals/staeors/staeors19.html": {
@@ -24342,6 +24342,62 @@
     "DBLP::https://dblp.org/db/conf/icse/icse2026.html": {
       "name": "ICSE2026",
       "ts": "2026-12-18T06:06:49"
+    },
+    "NeurIPS::https://proceedings.mlsys.org/paper/2027": {
+      "name": "MLSys2027",
+      "ts": "2027-01-01T07:27:19"
+    },
+    "DBLP::https://dblp.org/db/journals/tip/tip36.html": {
+      "name": "TIP2027",
+      "ts": "2027-01-01T07:31:28"
+    },
+    "DBLP::https://dblp.org/db/journals/ijcv/ijcv135.html": {
+      "name": "IJCV2027",
+      "ts": "2027-01-01T07:32:30"
+    },
+    "DBLP::https://dblp.org/db/journals/ai/ai362.html": {
+      "name": "AI2027",
+      "ts": "2027-01-01T07:34:35"
+    },
+    "DBLP::https://dblp.org/db/journals/ai/ai363.html": {
+      "name": "AI2027",
+      "ts": "2027-01-01T07:35:37"
+    },
+    "DBLP::https://dblp.org/db/journals/ml/ml116.html": {
+      "name": "MLJ2027",
+      "ts": "2027-01-01T07:36:40"
+    },
+    "DBLP::https://dblp.org/db/journals/tc/tc76.html": {
+      "name": "TC2027",
+      "ts": "2027-01-01T07:37:43"
+    },
+    "DBLP::https://dblp.org/db/journals/tpds/tpds38.html": {
+      "name": "TPDS2027",
+      "ts": "2027-01-01T07:38:57"
+    },
+    "DBLP::https://dblp.org/db/journals/vldb/vldb36.html": {
+      "name": "VLDBJ2027",
+      "ts": "2027-01-01T07:39:59"
+    },
+    "DBLP::https://dblp.org/db/journals/joc/joc40.html": {
+      "name": "JOC2027",
+      "ts": "2027-01-01T07:41:02"
+    },
+    "DBLP::https://dblp.org/db/journals/iandc/iandc314.html": {
+      "name": "IANDC2027",
+      "ts": "2027-01-01T07:42:05"
+    },
+    "DBLP::https://dblp.org/db/journals/urban/urban131.html": {
+      "name": "CEUS2027",
+      "ts": "2027-01-01T07:43:08"
+    },
+    "DBLP::https://dblp.org/db/journals/urban/urban132.html": {
+      "name": "CEUS2027",
+      "ts": "2027-01-01T07:44:11"
+    },
+    "DBLP::https://dblp.org/db/journals/urban/urban133.html": {
+      "name": "CEUS2027",
+      "ts": "2027-01-01T07:45:13"
     }
   }
 }

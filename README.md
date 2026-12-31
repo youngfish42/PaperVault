@@ -23,11 +23,11 @@
 
 | 刊物 | 分类 | 最近更新 | 最近新增 | 累计收录 |
 |---|---|---|---:|---:|
-| [`ICSE2026`](https://papervault.top/#/advanced?q=SO%3DICSE%20AND%20PY%3D2026&run=1) | 软件工程/系统软件/程序设计语言 | 2026-12-18 | 321 篇 | 393 篇 |
-| [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI%20AND%20PY%3D2025&run=1) | 计算机图形学与多媒体 | 2026-12-08 | 28 篇 | 1,888 篇 |
-| [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR%20AND%20PY%3D2026&run=1) | 人工智能 | 2026-11-28 | 58 篇 | 5,409 篇 |
-| [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC%20AND%20PY%3D2026&run=1) | 计算机科学理论 | 2026-11-28 | 19 篇 | 69 篇 |
-| [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2026&run=1) | 其他 | 2026-11-17 | 15 篇 | 98 篇 |
+| [`CEUS2027`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2027&run=1) | 其他 | 2027-01-01 | 49 篇 | 49 篇 |
+| [`TC2027`](https://papervault.top/#/advanced?q=SO%3DTC%20AND%20PY%3D2027&run=1) | 计算机体系结构/高性能计算/存储系统 | 2027-01-01 | 33 篇 | 33 篇 |
+| [`TIP2027`](https://papervault.top/#/advanced?q=SO%3DTIP%20AND%20PY%3D2027&run=1) | 计算机图形学与多媒体 | 2027-01-01 | 28 篇 | 28 篇 |
+| [`AI2027`](https://papervault.top/#/advanced?q=SO%3DAI%20AND%20PY%3D2027&run=1) | 人工智能 | 2027-01-01 | 15 篇 | 15 篇 |
+| [`TPDS2027`](https://papervault.top/#/advanced?q=SO%3DTPDS%20AND%20PY%3D2027&run=1) | 计算机体系结构/高性能计算/存储系统 | 2027-01-01 | 10 篇 | 10 篇 |
 
 <!-- recent-publications-end -->
 
@@ -57,9 +57,10 @@ PaperVault 把分散在 ACL Anthology、OpenReview、CVF Open Access、NeurIPS P
 
 <!-- recent-update-start -->
 
-- 📅 **最近更新日期**: 2026-12-18
-- 🆕 **本次新增论文**: 321 篇
-- 📊 **数据库规模**: 717,902 篇论文 / 129 个刊物系列 / 680,095 篇含摘要 / 107,487 篇含开源代码
+- 📅 **最近更新日期**: 2027-01-01
+- 🆕 **本次新增论文**: 150 篇
+- 📢 **本次新增会议**: 13 个
+- 📊 **数据库规模**: 718,052 篇论文 / 129 个刊物系列 / 680,095 篇含摘要 / 107,906 篇含开源代码
 
 <!-- recent-update-end -->
 
@@ -193,11 +194,11 @@ Google Analytics、Search Console 与 Baidu Analytics 均为可选项，仓库�
 - **PPOPP** 2001-2026 (24 届)
 - **SC** 2000-2025 (26 届)
 - **TACO** 2004-2026 (23 届)
-- **TC** 2000-2026 (27 届)
+- **TC** 2000-2027 (28 届)
 - **TCAD** 2000-2026 (27 届)
 - **TOCS** 2000-2026 (27 届)
 - **TOS** 2005-2026 (21 届)
-- **TPDS** 2000-2026 (25 届)
+- **TPDS** 2000-2027 (26 届)
 
 </details>
 <details>
@@ -218,7 +219,7 @@ Google Analytics、Search Console 与 Baidu Analytics 均为可选项，仓库�
 - **CCS** 2000-2025 (26 届)
 - **CRYPTO** 2000-2026 (27 届)
 - **EUROCRYPT** 2000-2026 (27 届)
-- **JOC** 2000-2026 (27 届)
+- **JOC** 2000-2027 (28 届)
 - **NDSS** 2000-2026 (27 届)
 - **SP** 2000-2026 (27 届)
 - **TDSC** 2004-2026 (23 届)
@@ -260,7 +261,7 @@ Google Analytics、Search Console 与 Baidu Analytics 均为可选项，仓库�
 - **TODS** 2000-2026 (27 届)
 - **TOIS** 2000-2025 (23 届)
 - **VLDB** 2008-2026 (19 届)
-- **VLDBJ** 2000-2026 (27 届)
+- **VLDBJ** 2000-2027 (28 届)
 - **WSDM** 2008-2026 (19 届)
 - **WWW** 2001-2026 (26 届)
 
@@ -272,7 +273,7 @@ Google Analytics、Search Console 与 Baidu Analytics 均为可选项，仓库�
 - **CAV** 2000-2026 (27 届)
 - **COLT** 2000-2026 (25 届)
 - **FOCS** 2000-2025 (26 届)
-- **IANDC** 2000-2026 (27 届)
+- **IANDC** 2000-2027 (28 届)
 - **LICS** 2000-2026 (27 届)
 - **SICOMP** 2000-2026 (26 届)
 - **SODA** 2000-2026 (27 届)
@@ -289,7 +290,7 @@ Google Analytics、Search Console 与 Baidu Analytics 均为可选项，仓库�
 - **MICCAI** 2000-2026 (27 届)
 - **MM** 2000-2025 (26 届)
 - **SIGGRAPH** 2000-2026 (14 届)
-- **TIP** 2000-2026 (27 届)
+- **TIP** 2000-2027 (28 届)
 - **TMM** 2000-2026 (27 届)
 - **TOG** 2000-2026 (25 届)
 - **TVCG** 2000-2026 (27 届)
@@ -301,7 +302,7 @@ Google Analytics、Search Console 与 Baidu Analytics 均为可选项，仓库�
 
 - **AAAI** 2000-2026 (24 届)
 - **ACL** 2000-2026 (27 届)
-- **AI** 2000-2026 (27 届)
+- **AI** 2000-2027 (28 届)
 - **AISTATS** 2001-2025 (16 届)
 - **COLING** 2000-2025 (14 届)
 - **CVPR** 2013-2026 (14 届)
@@ -312,10 +313,10 @@ Google Analytics、Search Console 与 Baidu Analytics 均为可选项，仓库�
 - **ICLR** 2019-2026 (8 届)
 - **ICML** 2000-2025 (26 届)
 - **IJCAI** 1969-2026 (35 届)
-- **IJCV** 2000-2026 (27 届)
+- **IJCV** 2000-2027 (28 届)
 - **JMLR** 2000-2026 (26 届)
-- **MLJ** 2000-2026 (27 届)
-- **MLSYS** 2019-2026 (8 届)
+- **MLJ** 2000-2027 (28 届)
+- **MLSYS** 2019-2027 (9 届)
 - **NAACL** 2000-2025 (18 届)
 - **NIPS** 2000-2025 (26 届)
 - **TNNLS** 2000-2025 (26 届)
@@ -356,7 +357,7 @@ Google Analytics、Search Console 与 Baidu Analytics 均为可选项，仓库�
 <details>
 <summary><b>其他</b> (9 个系列)</summary>
 
-- **CEUS** 2003-2026 (24 届)
+- **CEUS** 2003-2027 (25 届)
 - **GEOINFORMATICA** 1997-2026 (30 届)
 - **IGARSS** 2002-2024 (23 届)
 - **IJAEO** 2007-2026 (20 届)

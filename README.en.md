@@ -23,11 +23,11 @@
 
 | Publication | Category | Last updated | Recently added | Papers indexed |
 |---|---|---|---:|---:|
-| [`ICSE2026`](https://papervault.top/#/advanced?q=SO%3DICSE%20AND%20PY%3D2026&run=1) | Software Engineering / Systems / PL | 2026-12-18 | 321 | 393 |
-| [`MICCAI2025`](https://papervault.top/#/advanced?q=SO%3DMICCAI%20AND%20PY%3D2025&run=1) | Computer Graphics & Multimedia | 2026-12-08 | 28 | 1,888 |
-| [`ICLR2026`](https://papervault.top/#/advanced?q=SO%3DICLR%20AND%20PY%3D2026&run=1) | Artificial Intelligence | 2026-11-28 | 58 | 5,409 |
-| [`IANDC2026`](https://papervault.top/#/advanced?q=SO%3DIANDC%20AND%20PY%3D2026&run=1) | Theoretical Computer Science | 2026-11-28 | 19 | 69 |
-| [`CEUS2026`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2026&run=1) | Others | 2026-11-17 | 15 | 98 |
+| [`CEUS2027`](https://papervault.top/#/advanced?q=SO%3DCEUS%20AND%20PY%3D2027&run=1) | Others | 2027-01-01 | 49 | 49 |
+| [`TC2027`](https://papervault.top/#/advanced?q=SO%3DTC%20AND%20PY%3D2027&run=1) | Computer Architecture / HPC / Storage | 2027-01-01 | 33 | 33 |
+| [`TIP2027`](https://papervault.top/#/advanced?q=SO%3DTIP%20AND%20PY%3D2027&run=1) | Computer Graphics & Multimedia | 2027-01-01 | 28 | 28 |
+| [`AI2027`](https://papervault.top/#/advanced?q=SO%3DAI%20AND%20PY%3D2027&run=1) | Artificial Intelligence | 2027-01-01 | 15 | 15 |
+| [`TPDS2027`](https://papervault.top/#/advanced?q=SO%3DTPDS%20AND%20PY%3D2027&run=1) | Computer Architecture / HPC / Storage | 2027-01-01 | 10 | 10 |
 
 <!-- recent-publications-end -->
 
@@ -57,9 +57,10 @@ PaperVault aggregates paper metadata from top-tier conferences and journals scat
 
 <!-- recent-update-start -->
 
-- 📅 **Last Updated**: 2026-12-18
-- 🆕 **New Papers This Update**: 321
-- 📊 **Database Scale**: 717,902 papers / 129 publication series / 680,095 with abstracts / 107,487 with code
+- 📅 **Last Updated**: 2027-01-01
+- 🆕 **New Papers This Update**: 150
+- 📢 **New Conferences This Update**: 13
+- 📊 **Database Scale**: 718,052 papers / 129 publication series / 680,095 with abstracts / 107,906 with code
 
 <!-- recent-update-end -->
 
@@ -193,11 +194,11 @@ Google Analytics, Search Console, and Baidu Analytics are optional, and the comm
 - **PPOPP** 2001-2026 (24 editions)
 - **SC** 2000-2025 (26 editions)
 - **TACO** 2004-2026 (23 editions)
-- **TC** 2000-2026 (27 editions)
+- **TC** 2000-2027 (28 editions)
 - **TCAD** 2000-2026 (27 editions)
 - **TOCS** 2000-2026 (27 editions)
 - **TOS** 2005-2026 (21 editions)
-- **TPDS** 2000-2026 (25 editions)
+- **TPDS** 2000-2027 (26 editions)
 
 </details>
 <details>
@@ -218,7 +219,7 @@ Google Analytics, Search Console, and Baidu Analytics are optional, and the comm
 - **CCS** 2000-2025 (26 editions)
 - **CRYPTO** 2000-2026 (27 editions)
 - **EUROCRYPT** 2000-2026 (27 editions)
-- **JOC** 2000-2026 (27 editions)
+- **JOC** 2000-2027 (28 editions)
 - **NDSS** 2000-2026 (27 editions)
 - **SP** 2000-2026 (27 editions)
 - **TDSC** 2004-2026 (23 editions)
@@ -260,7 +261,7 @@ Google Analytics, Search Console, and Baidu Analytics are optional, and the comm
 - **TODS** 2000-2026 (27 editions)
 - **TOIS** 2000-2025 (23 editions)
 - **VLDB** 2008-2026 (19 editions)
-- **VLDBJ** 2000-2026 (27 editions)
+- **VLDBJ** 2000-2027 (28 editions)
 - **WSDM** 2008-2026 (19 editions)
 - **WWW** 2001-2026 (26 editions)
 
@@ -272,7 +273,7 @@ Google Analytics, Search Console, and Baidu Analytics are optional, and the comm
 - **CAV** 2000-2026 (27 editions)
 - **COLT** 2000-2026 (25 editions)
 - **FOCS** 2000-2025 (26 editions)
-- **IANDC** 2000-2026 (27 editions)
+- **IANDC** 2000-2027 (28 editions)
 - **LICS** 2000-2026 (27 editions)
 - **SICOMP** 2000-2026 (26 editions)
 - **SODA** 2000-2026 (27 editions)
@@ -289,7 +290,7 @@ Google Analytics, Search Console, and Baidu Analytics are optional, and the comm
 - **MICCAI** 2000-2026 (27 editions)
 - **MM** 2000-2025 (26 editions)
 - **SIGGRAPH** 2000-2026 (14 editions)
-- **TIP** 2000-2026 (27 editions)
+- **TIP** 2000-2027 (28 editions)
 - **TMM** 2000-2026 (27 editions)
 - **TOG** 2000-2026 (25 editions)
 - **TVCG** 2000-2026 (27 editions)
@@ -301,7 +302,7 @@ Google Analytics, Search Console, and Baidu Analytics are optional, and the comm
 
 - **AAAI** 2000-2026 (24 editions)
 - **ACL** 2000-2026 (27 editions)
-- **AI** 2000-2026 (27 editions)
+- **AI** 2000-2027 (28 editions)
 - **AISTATS** 2001-2025 (16 editions)
 - **COLING** 2000-2025 (14 editions)
 - **CVPR** 2013-2026 (14 editions)
@@ -312,10 +313,10 @@ Google Analytics, Search Console, and Baidu Analytics are optional, and the comm
 - **ICLR** 2019-2026 (8 editions)
 - **ICML** 2000-2025 (26 editions)
 - **IJCAI** 1969-2026 (35 editions)
-- **IJCV** 2000-2026 (27 editions)
+- **IJCV** 2000-2027 (28 editions)
 - **JMLR** 2000-2026 (26 editions)
-- **MLJ** 2000-2026 (27 editions)
-- **MLSYS** 2019-2026 (8 editions)
+- **MLJ** 2000-2027 (28 editions)
+- **MLSYS** 2019-2027 (9 editions)
 - **NAACL** 2000-2025 (18 editions)
 - **NIPS** 2000-2025 (26 editions)
 - **TNNLS** 2000-2025 (26 editions)
@@ -356,7 +357,7 @@ Google Analytics, Search Console, and Baidu Analytics are optional, and the comm
 <details>
 <summary><b>Others</b> (9 series)</summary>
 
-- **CEUS** 2003-2026 (24 editions)
+- **CEUS** 2003-2027 (25 editions)
 - **GEOINFORMATICA** 1997-2026 (30 editions)
 - **IGARSS** 2002-2024 (23 editions)
 - **IJAEO** 2007-2026 (20 editions)
