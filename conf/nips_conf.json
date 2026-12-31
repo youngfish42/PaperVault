@@ -134,5 +134,9 @@
     {
         "name": "MLSys2026",
         "url": "https://proceedings.mlsys.org/paper/2026"
+    },
+    {
+        "name": "MLSys2027",
+        "url": "https://proceedings.mlsys.org/paper/2027"
     }
 ]

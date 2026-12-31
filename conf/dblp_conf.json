@@ -6588,6 +6588,10 @@
         "url": "https://dblp.org/db/journals/tip/tip35.html"
     },
     {
+        "name": "TIP2027",
+        "url": "https://dblp.org/db/journals/tip/tip36.html"
+    },
+    {
         "name": "TPAMI2023",
         "url": "https://dblp.org/db/journals/pami/pami45.html"
     },
@@ -6650,6 +6654,10 @@
     {
         "name": "IJCV2026",
         "url": "https://dblp.org/db/journals/ijcv/ijcv134.html"
+    },
+    {
+        "name": "IJCV2027",
+        "url": "https://dblp.org/db/journals/ijcv/ijcv135.html"
     },
     {
         "name": "TNNLS2023",
@@ -8796,6 +8804,14 @@
         "url": "https://dblp.org/db/journals/ai/ai361.html"
     },
     {
+        "name": "AI2027",
+        "url": "https://dblp.org/db/journals/ai/ai362.html"
+    },
+    {
+        "name": "AI2027",
+        "url": "https://dblp.org/db/journals/ai/ai363.html"
+    },
+    {
         "name": "MLJ2000",
         "url": "https://dblp.org/db/journals/ml/ml41.html"
     },
@@ -9104,6 +9120,10 @@
         "url": "https://dblp.org/db/journals/ml/ml115.html"
     },
     {
+        "name": "MLJ2027",
+        "url": "https://dblp.org/db/journals/ml/ml116.html"
+    },
+    {
         "name": "TCAD2000",
         "url": "https://dblp.org/db/journals/tcad/tcad19.html"
     },
@@ -9320,6 +9340,10 @@
         "url": "https://dblp.org/db/journals/tc/tc75.html"
     },
     {
+        "name": "TC2027",
+        "url": "https://dblp.org/db/journals/tc/tc76.html"
+    },
+    {
         "name": "WWW2026",
         "url": "https://dblp.org/db/conf/www/www2026.html"
     },
@@ -9522,6 +9546,10 @@
     {
         "name": "TPDS2026",
         "url": "https://dblp.org/db/journals/tpds/tpds37.html"
+    },
+    {
+        "name": "TPDS2027",
+        "url": "https://dblp.org/db/journals/tpds/tpds38.html"
     },
     {
         "name": "ALT2000",
@@ -17716,6 +17744,10 @@
         "url": "https://dblp.org/db/journals/vldb/vldb35.html"
     },
     {
+        "name": "VLDBJ2027",
+        "url": "https://dblp.org/db/journals/vldb/vldb36.html"
+    },
+    {
         "name": "TOCS2000",
         "url": "https://dblp.org/db/journals/tocs/tocs18.html"
     },
@@ -18514,6 +18546,10 @@
     {
         "name": "JOC2026",
         "url": "https://dblp.org/db/journals/joc/joc39.html"
+    },
+    {
+        "name": "JOC2027",
+        "url": "https://dblp.org/db/journals/joc/joc40.html"
     },
     {
         "name": "TOPLAS2000",
@@ -19646,6 +19682,10 @@
     {
         "name": "IANDC2026",
         "url": "https://dblp.org/db/journals/iandc/iandc313.html"
+    },
+    {
+        "name": "IANDC2027",
+        "url": "https://dblp.org/db/journals/iandc/iandc314.html"
     },
     {
         "name": "SICOMP2000",
@@ -22594,6 +22634,18 @@
     {
         "name": "CEUS2026",
         "url": "https://dblp.org/db/journals/urban/urban130.html"
+    },
+    {
+        "name": "CEUS2027",
+        "url": "https://dblp.org/db/journals/urban/urban131.html"
+    },
+    {
+        "name": "CEUS2027",
+        "url": "https://dblp.org/db/journals/urban/urban132.html"
+    },
+    {
+        "name": "CEUS2027",
+        "url": "https://dblp.org/db/journals/urban/urban133.html"
     },
     {
         "name": "GeoInformatica1997",
