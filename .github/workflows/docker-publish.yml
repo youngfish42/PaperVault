@@ -33,6 +33,7 @@ env:
 jobs:
   build-and-push:
     name: Build & push image
+    timeout-minutes: 60
     runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAPERVAULT_HARU_RUNNER == 'true' && 'papervault-haru' || 'ubuntu-latest' }}
     permissions:
       contents: read
@@ -41,6 +42,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3

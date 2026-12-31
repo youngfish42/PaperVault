@@ -51,14 +51,20 @@ on:
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   backend:
     name: Backend (lint + tests)
+    timeout-minutes: 45
     runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAPERVAULT_HARU_RUNNER == 'true' && 'papervault-haru' || 'ubuntu-latest' }}
     env:
       PAPERVAULT_OFFLINE: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python 3.10
         uses: actions/setup-python@v5
@@ -77,12 +83,15 @@ jobs:
 
   frontend:
     name: Frontend (type-check + lint)
+    timeout-minutes: 45
     runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAPERVAULT_HARU_RUNNER == 'true' && 'papervault-haru' || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: web-vue
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Node 20
         uses: actions/setup-node@v4
@@ -102,9 +111,12 @@ jobs:
 
   docker:
     name: Docker build
+    timeout-minutes: 45
     runs-on: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAPERVAULT_HARU_RUNNER == 'true' && 'papervault-haru' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Build production image
         run: docker build --tag papervault:ci .
