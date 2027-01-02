@@ -172,9 +172,10 @@ def _resolve_provider(req) -> _ResolvedProvider:
     ).rstrip("/")
 
     base_url = _first_non_empty(req.base_url, configured_base).rstrip("/")
-    if preset.key == "infron" and base_url != configured_base and not (req.api_key or "").strip():
+    request_key = (req.api_key or "").strip()
+    if preset.env_key_var and base_url != configured_base and not request_key:
         raise ApiError(
-            "A different Infron base URL requires a request API key.",
+            "A different base URL requires a request API key.",
             status_code=400,
             code="BAD_REQUEST",
         )
@@ -201,7 +202,7 @@ def _resolve_provider(req) -> _ResolvedProvider:
             code="BAD_REQUEST",
         )
 
-    api_key = (req.api_key or os.environ.get(preset.env_key_var, "")).strip()
+    api_key = request_key or os.environ.get(preset.env_key_var, "").strip()
     if not api_key:
         api_key = _legacy_key_fallback(preset.key)
 

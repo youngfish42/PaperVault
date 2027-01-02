@@ -73,6 +73,27 @@ def test_infron_uses_a_dedicated_key_and_qualified_model(monkeypatch):
     assert resolved.protocol == "openai-compatible"
 
 
+@pytest.mark.parametrize("provider", ["openai", "deepseek", "anthropic", "qwen", "glm", "stepfun", "infron"])
+def test_server_key_is_bound_to_configured_endpoint(monkeypatch, provider):
+    preset = suggest.get_preset(provider)
+    monkeypatch.setenv(preset.env_key_var, "server-key")
+    monkeypatch.setenv(preset.env_base_var, "https://gateway.example/v1/")
+    args = dict(query="x", provider=provider, max_keywords=5)
+    resolved = suggest._resolve_provider(suggest.SuggestionRequest(**args))
+    assert resolved.base_url == "https://gateway.example/v1"
+    assert resolved.api_key == "server-key"
+
+    for url in (preset.base_url, "https://other.example/v1"):
+        for key in ("", "  "):
+            with pytest.raises(ApiError) as exc:
+                suggest._resolve_provider(suggest.SuggestionRequest(**args, base_url=url, api_key=key))
+            assert exc.value.code == "BAD_REQUEST"
+            assert "server-key" not in exc.value.message
+
+        own_key = suggest.SuggestionRequest(**args, base_url=url, api_key="request-key")
+        assert suggest._resolve_provider(own_key).api_key == "request-key"
+
+
 def test_infron_override_uses_the_matching_key(monkeypatch):
     monkeypatch.setenv("INFRON_API_KEY", "server-key")
     monkeypatch.setenv("INFRON_API_BASE", "https://gateway.example/v1/")

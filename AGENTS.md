@@ -307,7 +307,8 @@ Each provider preset in `papervault/services/ai_providers.py` declares its own e
 - `QWEN_API_KEY` / `QWEN_API_BASE` / `PAPERVAULT_QWEN_MODEL` - Alibaba DashScope OpenAI-compat mode
 - `GLM_API_KEY` / `GLM_API_BASE` / `PAPERVAULT_GLM_MODEL` - Zhipu BigModel
 - `STEPFUN_API_KEY` / `STEPFUN_BASE_URL` / `PAPERVAULT_STEPFUN_MODEL` - StepFun `step_plan` endpoint (Anthropic Messages compatible, **not** OpenAI-compat)
-- `INFRON_API_KEY` / `INFRON_API_BASE` / `PAPERVAULT_INFRON_MODEL` - [Infron](https://infron.ai/docs/frameworks-and-integrations/openai-sdk) uses Chat Completions with a qualified model ID such as `qwen/qwen3.6-plus`. Requests using a different base URL must supply their own key.
+- `INFRON_API_KEY` / `INFRON_API_BASE` / `PAPERVAULT_INFRON_MODEL` - [Infron](https://infron.ai/docs/frameworks-and-integrations/openai-sdk) uses Chat Completions with a qualified model ID such as `qwen/qwen3.6-plus`.
+- Server keys stay bound to their configured endpoints for all presets. The browser omits a prefilled catalog URL when using a server key. An override requires a request key.
 - `PAPERVAULT_SUGGEST_PROVIDER` - Optional server-side default provider key (`openai` / `deepseek` / `anthropic` / `qwen` / `glm` / `stepfun` / `infron` / `custom`). Empty by default; the request payload / legacy detection takes precedence
 - `PAPERVAULT_OPENAI_TEMPERATURE` / `PAPERVAULT_OPENAI_MAX_KEYWORDS` - Prompt-shaping defaults for `suggest_keywords`
 
