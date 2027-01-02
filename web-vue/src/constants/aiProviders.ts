@@ -125,6 +125,21 @@ export const AI_PROVIDER_PRESETS: Record<string, AiProviderPreset> = {
     envModelVar: 'PAPERVAULT_STEPFUN_MODEL',
     requiresMaxTokens: true
   },
+  infron: {
+    key: 'infron',
+    label: 'Infron',
+    protocol: 'openai-compatible',
+    baseUrl: 'https://llm.onerouter.pro/v1',
+    model: 'qwen/qwen3.6-plus',
+    note: '请选择支持 JSON 输出的对话模型，保留模型名中的供应商前缀。',
+    labelEn: 'Infron',
+    noteEn:
+      'Choose a chat model with JSON output and keep the provider prefix in the model ID.',
+    envKeyVar: 'INFRON_API_KEY',
+    envBaseVar: 'INFRON_API_BASE',
+    envModelVar: 'PAPERVAULT_INFRON_MODEL',
+    requiresMaxTokens: false
+  },
   custom: {
     key: 'custom',
     label: '自定义 / OpenAI 兼容',
@@ -157,6 +172,7 @@ export function getAiProvidersInOrder(): AiProviderPreset[] {
     AI_PROVIDER_PRESETS.qwen,
     AI_PROVIDER_PRESETS.glm,
     AI_PROVIDER_PRESETS.stepfun,
+    AI_PROVIDER_PRESETS.infron,
     AI_PROVIDER_PRESETS.custom
   ]
 }

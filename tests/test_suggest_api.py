@@ -22,6 +22,7 @@ def app_with_sample(monkeypatch, tmp_path):
         "STEPFUN_API_KEY",
         "QWEN_API_KEY",
         "GLM_API_KEY",
+        "INFRON_API_KEY",
     ):
         monkeypatch.delenv(v, raising=False)
 
@@ -59,7 +60,12 @@ def test_list_providers_endpoint(client):
     keys = [it["key"] for it in body["items"]]
     assert "openai" in keys
     assert "stepfun" in keys
-    assert "custom" in keys
+    assert keys[-1] == "custom"
+
+    infron = next(it for it in body["items"] if it["key"] == "infron")
+    assert infron["protocol"] == "openai-compatible"
+    assert infron["model"] == "qwen/qwen3.6-plus"
+    assert infron["env_key_var"] == "INFRON_API_KEY"
 
     stepfun = next(it for it in body["items"] if it["key"] == "stepfun")
     assert stepfun["protocol"] == "anthropic"

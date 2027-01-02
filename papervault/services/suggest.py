@@ -165,12 +165,20 @@ def _resolve_provider(req) -> _ResolvedProvider:
         if legacy is not None:
             preset = get_preset(legacy)
 
-    base_url = _first_non_empty(
-        req.base_url,
+    configured_base = _first_non_empty(
         _settings_attr(settings, preset.key, _SETTINGS_BASE_URL_ATTRS),
         os.environ.get(preset.env_base_var, "") if preset.env_base_var else "",
         preset.base_url if preset.key != "custom" else "",
     ).rstrip("/")
+
+    base_url = _first_non_empty(req.base_url, configured_base).rstrip("/")
+    request_key = (req.api_key or "").strip()
+    if preset.env_key_var and base_url != configured_base and not request_key:
+        raise ApiError(
+            "A different base URL requires a request API key.",
+            status_code=400,
+            code="BAD_REQUEST",
+        )
 
     model = _first_non_empty(
         req.model,
@@ -194,7 +202,7 @@ def _resolve_provider(req) -> _ResolvedProvider:
             code="BAD_REQUEST",
         )
 
-    api_key = (req.api_key or os.environ.get(preset.env_key_var, "")).strip()
+    api_key = request_key or os.environ.get(preset.env_key_var, "").strip()
     if not api_key:
         api_key = _legacy_key_fallback(preset.key)
 

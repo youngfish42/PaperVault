@@ -15,7 +15,7 @@
  * timing, and echoed model/provider. It never writes back to storage.
  */
 
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import {
   getAiProvidersInOrder,
@@ -73,19 +73,23 @@ onMounted(async () => {
     console.error('listAiProviders failed; using static catalog', err)
   }
   const loaded = loadAiSettings()
-  Object.assign(form, loaded)
+  const savedPreset = providers.value.find(p => p.key === loaded.provider)
+  Object.assign(
+    form,
+    savedPreset ? mergePresetDefaults(loaded, savedPreset) : loaded
+  )
   apiKey.value = loadApiKey()
 })
 
-watch(
-  () => form.provider,
-  newKey => {
-    if (!newKey) return
-    const p = providers.value.find(x => x.key === newKey)
-    if (!p) return
-    Object.assign(form, mergePresetDefaults(form, p))
-  }
-)
+// Only an explicit selection should replace the saved connection fields.
+const handleProviderChange = (): void => {
+  const selected = preset.value
+  if (!selected) return
+  form.baseUrl = selected.baseUrl
+  form.model = selected.model
+  form.protocol = selected.protocol
+  apiKey.value = ''
+}
 
 let savedTimer: number | null = null
 
@@ -190,7 +194,12 @@ const handleTest = async (): Promise<void> => {
 
     <el-form :label-position="'top'" class="pv-ai-form">
       <el-form-item :label="t('settings.aiSuggest.form.provider')">
-        <el-select v-model="form.provider" filterable style="width: 100%">
+        <el-select
+          v-model="form.provider"
+          filterable
+          style="width: 100%"
+          @change="handleProviderChange"
+        >
           <el-option
             v-for="p in providers"
             :key="p.key"

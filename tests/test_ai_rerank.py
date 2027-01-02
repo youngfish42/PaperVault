@@ -84,6 +84,9 @@ def app_with_sample(monkeypatch, tmp_path, fake_papers):
         "STEPFUN_API_KEY",
         "QWEN_API_KEY",
         "GLM_API_KEY",
+        "INFRON_API_KEY",
+        "INFRON_API_BASE",
+        "PAPERVAULT_INFRON_MODEL",
         "PAPERVAULT_OPENAI_MODEL",
         "PAPERVAULT_DEEPSEEK_BASE_URL",
         "PAPERVAULT_DEEPSEEK_MODEL",
@@ -118,7 +121,8 @@ def _code(resp_body):
     return resp_body["error"]["code"]
 
 
-def test_rerank_dispatches_openai_with_request_keys(client, monkeypatch):
+@pytest.mark.parametrize("provider", ["openai", "infron"])
+def test_rerank_dispatches_openai_with_request_keys(client, monkeypatch, provider):
     monkeypatch.setattr(
         rerank, "call_openai_compatible",
         lambda **kwargs: ai_clients.ChatResult(
@@ -135,14 +139,14 @@ def test_rerank_dispatches_openai_with_request_keys(client, monkeypatch):
         json={
             "query": "time series llm",
             "paper_ids": ["aaaa1111aaaa1111", "bbbb2222bbbb2222"],
-            "provider": "openai",
+            "provider": provider,
             "api_key": "sk-from-ui",
             "temperature": 0.1,
         },
     )
     assert resp.status_code == 200
     body = resp.get_json()
-    assert body["provider"] == "openai"
+    assert body["provider"] == provider
     assert body["protocol"] == "openai-compatible"
     # Score 9.1 normalised to 0.91; 2.3 to 0.23.
     assert body["ordered"][0]["paper_id"] == "aaaa1111aaaa1111"

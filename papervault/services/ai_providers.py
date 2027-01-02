@@ -130,6 +130,19 @@ _PRESETS: Dict[str, ProviderPreset] = {
         label_en="StepFun",
         note_en="StepFun's step_plan endpoint is Anthropic Messages API compatible (not OpenAI).",
     ),
+    "infron": ProviderPreset(
+        key="infron",
+        label="Infron",
+        protocol=PROTOCOL_OPENAI,
+        base_url="https://llm.onerouter.pro/v1",
+        model="qwen/qwen3.6-plus",
+        note="请选择支持 JSON 输出的对话模型，保留模型名中的供应商前缀。",
+        env_key_var="INFRON_API_KEY",
+        env_base_var="INFRON_API_BASE",
+        env_model_var="PAPERVAULT_INFRON_MODEL",
+        label_en="Infron",
+        note_en="Choose a chat model with JSON output and keep the provider prefix in the model ID.",
+    ),
     "custom": ProviderPreset(
         key="custom",
         label="自定义 / OpenAI 兼容",
@@ -157,7 +170,9 @@ def get_preset(key: Optional[str]) -> ProviderPreset:
 def get_all_presets() -> List[ProviderPreset]:
     """Return presets in a stable order (custom last) for UI dropdowns."""
 
-    ordered_keys = ["openai", "deepseek", "anthropic", "qwen", "glm", "stepfun", "custom"]
+    ordered_keys = [
+        "openai", "deepseek", "anthropic", "qwen", "glm", "stepfun", "infron", "custom"
+    ]
     return [_PRESETS[k] for k in ordered_keys]
 
 

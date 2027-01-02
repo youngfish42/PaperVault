@@ -14,7 +14,10 @@
  * absent provider the same way, so the round-trip is lossless.
  */
 
-import type { AiProviderPreset } from '@/constants/aiProviders'
+import {
+  getAiProviderPreset,
+  type AiProviderPreset
+} from '@/constants/aiProviders'
 
 const SETTINGS_KEY = 'papervault.ai.settings.v1'
 const API_KEY_KEY = 'papervault.ai.apiKey.v1'
@@ -154,9 +157,15 @@ export function toApiPayload(
 ): SuggestApiPayload {
   const payload: SuggestApiPayload = {}
   if (settings.provider) payload.provider = settings.provider
-  if (settings.baseUrl) payload.base_url = settings.baseUrl
+  // A prefilled URL must not override a deployment's endpoint for its own key.
+  const preset = getAiProviderPreset(settings.provider)
+  const baseUrl = settings.baseUrl.trim()
+  const key = apiKey.trim()
+  if (baseUrl && (key || baseUrl.replace(/\/+$/, '') !== preset.baseUrl)) {
+    payload.base_url = baseUrl
+  }
   if (settings.model) payload.model = settings.model
-  if (apiKey) payload.api_key = apiKey
+  if (key) payload.api_key = key
   if (settings.protocol) payload.protocol = settings.protocol
   if (settings.temperature != null) payload.temperature = settings.temperature
   if (settings.maxKeywords != null) payload.max_keywords = settings.maxKeywords
