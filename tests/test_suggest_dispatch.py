@@ -25,6 +25,9 @@ def _clear_env(monkeypatch):
         "STEPFUN_API_KEY",
         "QWEN_API_KEY",
         "GLM_API_KEY",
+        "INFRON_API_KEY",
+        "INFRON_API_BASE",
+        "PAPERVAULT_INFRON_MODEL",
         "PAPERVAULT_SUGGEST_PROVIDER",
     ):
         monkeypatch.delenv(v, raising=False)
@@ -52,6 +55,47 @@ def test_resolve_anthropic_native_uses_anthropic_base_url(monkeypatch):
     assert resolved.preset.key == "anthropic"
     assert resolved.base_url == "https://api.anthropic.com"
     assert resolved.model == "claude-haiku-4-5"
+
+
+def test_infron_uses_a_dedicated_key_and_qualified_model(monkeypatch):
+    req = suggest.SuggestionRequest(query="x", provider="infron", max_keywords=5)
+    monkeypatch.setenv("OPENAI_API_KEY", "direct-key")
+    with pytest.raises(ApiError) as exc:
+        suggest._resolve_provider(req)
+    assert exc.value.code == "LLM_NOT_CONFIGURED"
+    assert "INFRON_API_KEY" in exc.value.message
+
+    monkeypatch.setenv("INFRON_API_KEY", "gateway-key")
+    resolved = suggest._resolve_provider(req)
+    assert resolved.api_key == "gateway-key"
+    assert resolved.base_url == "https://llm.onerouter.pro/v1"
+    assert resolved.model == "qwen/qwen3.6-plus"
+    assert resolved.protocol == "openai-compatible"
+
+
+def test_infron_override_uses_the_matching_key(monkeypatch):
+    monkeypatch.setenv("INFRON_API_KEY", "server-key")
+    monkeypatch.setenv("INFRON_API_BASE", "https://gateway.example/v1/")
+    monkeypatch.setenv("PAPERVAULT_INFRON_MODEL", "vendor/chat")
+    req = suggest.SuggestionRequest(
+        query="x", provider="infron", base_url="https://gateway.example/v1", max_keywords=5
+    )
+    resolved = suggest._resolve_provider(req)
+    assert resolved.api_key == "server-key"
+    assert resolved.model == "vendor/chat"
+
+    override = suggest.SuggestionRequest(
+        query="x", provider="infron", base_url="https://other.example/v1", max_keywords=5
+    )
+    with pytest.raises(ApiError) as exc:
+        suggest._resolve_provider(override)
+    assert exc.value.code == "BAD_REQUEST"
+
+    request = suggest.SuggestionRequest(
+        query="x", provider="infron", base_url="https://other.example/v1",
+        api_key="request-key", max_keywords=5,
+    )
+    assert suggest._resolve_provider(request).api_key == "request-key"
 
 
 def test_request_overrides_win_over_env(monkeypatch):
